@@ -76,7 +76,7 @@ function AuthGate() {
   return (
     <>
       <header className="topbar">
-        <strong className="topbar-brand">Agrilog</strong>
+        <strong className="topbar-brand">Stremma</strong>
         <span className="topbar-name">{user.fullName}</span>
         <button type="button" className="secondary" onClick={handleLogout}>
           Αποσύνδεση

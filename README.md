@@ -1,4 +1,4 @@
-# Agrilog
+# Stremma
 
 Εφαρμογή διαχείρισης αγροτικών χωραφιών (όνομα, καλλιέργεια, στρέμματα).
 
@@ -17,10 +17,10 @@
 
 ```bash
 cd Backend
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=agrilog_db;Username=postgres;Password=ΟΚΩΔΙΚΟΣ_ΣΟΥ"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=stremma_db;Username=postgres;Password=ΟΚΩΔΙΚΟΣ_ΣΟΥ"
 ```
 
-Η βάση `agrilog_db` και ο πίνακας δημιουργούνται αυτόματα με την πρώτη εκκίνηση (Development).
+Η βάση `stremma_db` και ο πίνακας δημιουργούνται αυτόματα με την πρώτη εκκίνηση (Development).
 
 ## Εκκίνηση
 

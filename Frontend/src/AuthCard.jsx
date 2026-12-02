@@ -105,7 +105,7 @@ function AuthCard({ notice, onSuccess }) {
   return (
     <div className="auth">
       <main className="auth-card">
-        <a className="auth-brand" href="/" aria-label="Agrilog, αρχική σελίδα">
+        <a className="auth-brand" href="/" aria-label="Stremma, αρχική σελίδα">
           <span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 20v-7" />
@@ -113,7 +113,7 @@ function AuthCard({ notice, onSuccess }) {
               <path d="M12 16c0-2.8-2.2-5-5-5H6v1c0 2.8 2.2 5 5 5h1Z" />
             </svg>
           </span>
-          Agrilog
+          Stremma
         </a>
 
         <h1>{TEXTS[step].title}</h1>

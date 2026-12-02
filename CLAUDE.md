@@ -1,4 +1,4 @@
-# Agrilog
+# Stremma
 
 ## Τι είναι
 Web εφαρμογή (ψηφιακό τεφτέρι) για αγρότες: διαχείριση χωραφιών, συγκομιδών, εσόδων/εξόδων, εργασιών και ψεκασμών. Την φτιάχνει φοιτητής Πληροφορικής (3ο έτος) ως project για το βιογραφικό του. Την έμπνευση έδωσε το χειρόγραφο τετράδιο του πατέρα του, που κατέγραφε: χωράφια (πόσα, πού, ηλικία καλλιέργειας, στρέμματα, καλλιέργεια), ποσότητα παραγωγής και τιμή πώλησης, εργασίες, έξοδα.
@@ -25,7 +25,7 @@ Web εφαρμογή (ψηφιακό τεφτέρι) για αγρότες: δι
 - Backend (από `Backend/`): `dotnet run --launch-profile http` → http://localhost:5008, Swagger στο `/swagger`.
 - Frontend (από `Frontend/`): `npm install` και μετά `npm run dev` → http://localhost:5173/ (landing) και `/app/` (εφαρμογή).
 - Ο κωδικός της βάσης ΔΕΝ είναι στο repo. Ορίζεται τοπικά:
-  `dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=agrilog_db;Username=postgres;Password=..."`
+  `dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=stremma_db;Username=postgres;Password=..."`
   Το `appsettings.json` έχει placeholder `CHANGE_ME`. Η βάση και οι πίνακες δημιουργούνται αυτόματα στο Development.
 - Αν το PowerShell μπλοκάρει το npm: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
 
@@ -33,7 +33,7 @@ Web εφαρμογή (ψηφιακό τεφτέρι) για αγρότες: δι
 - Swagger: στο `Backend.csproj` είναι καρφωμένο το `Microsoft.OpenApi` 1.6.22 και έχει αφαιρεθεί το `Microsoft.AspNetCore.OpenApi`. Αλλιώς το Swagger UI δεν φορτώνει.
 - Αλλαγές στο σχήμα της βάσης γίνονται μόνο με migration (`dotnet ef migrations add ...`).
 - Ποτέ κωδικοί ή κλειδιά στο repo. Ένας παλιός κωδικός βάσης υπάρχει στο ιστορικό του git και πρέπει να αλλαχτεί αν χρησιμοποιείται αλλού.
-- Το landing υπόσχεται λειτουργίες που δεν υπάρχουν ακόμα (offline, εξαγωγή CSV, έσοδα και έξοδα σε τρία κλικ). Η φόρμα επικοινωνίας είναι demo και δεν στέλνει email, και το info@agrilog.gr είναι δείγμα. Να μην δημοσιευτεί πριν υλοποιηθούν.
+- Το landing υπόσχεται λειτουργίες που δεν υπάρχουν ακόμα (offline, εξαγωγή CSV, έσοδα και έξοδα σε τρία κλικ). Η φόρμα επικοινωνίας είναι demo και δεν στέλνει email, και το info@stremma.gr είναι δείγμα. Να μην δημοσιευτεί πριν υλοποιηθούν.
 
 ## Git
 - Repo: https://github.com/FotisMatzaris/Project
