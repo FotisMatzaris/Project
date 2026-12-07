@@ -19,8 +19,10 @@ export default defineConfig({
     // Οι κλήσεις προς /api προωθούνται στο backend, χωρίς προβλήματα CORS/https.
     proxy: {
       '/api': {
-        target: 'http://localhost:5008',
-        changeOrigin: true,
+                target: 'http://localhost:5008',
+        // false: το backend βλέπει ότι ο browser είναι στο localhost:5173.
+        // Χρειάζεται για τη σύνδεση με Google (η διεύθυνση επιστροφής πρέπει να είναι η 5173).
+        changeOrigin: false,
       },
     },
   },

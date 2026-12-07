@@ -61,6 +61,8 @@ export const checkEmail = (email) => post(`${AUTH}/check`, { email })
 export const register = (input) => post(`${AUTH}/register`, input)
 export const login = (input) => post(`${AUTH}/login`, input)
 export const logout = () => post(`${AUTH}/logout`)
+// Η σύνδεση με Google δεν είναι fetch: ο browser πηγαίνει ο ίδιος σε αυτή τη διεύθυνση.
+export const googleLoginUrl = (sharedComputer) => `${AUTH}/google?shared=${sharedComputer}`
 
 // Χωράφια
 export const getFields = () => request(FIELDS)

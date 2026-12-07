@@ -79,6 +79,13 @@
   font-size: 15px;
 }
 
+.auth-info {
+  margin: 0 0 16px;
+  color: var(--auth-muted);
+  text-align: center;
+  font-size: 15px;
+}
+
 .auth-field {
   margin-top: 16px;
 }
@@ -162,6 +169,48 @@
 
 .auth button.auth-submit:hover:not(:disabled) {
   background: var(--auth-green-dark);
+}
+
+/* «ή» ανάμεσα στο email και στο κουμπί της Google, με γραμμή δεξιά και αριστερά. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--auth-muted);
+  font-size: 14px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--auth-border);
+}
+
+/* Κουμπί Google: λευκό με περίγραμμα, όπως ορίζουν οι οδηγίες της Google. */
+.auth button.auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  border: 1px solid oklch(62% 0.015 240);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--auth-text);
+  font-weight: 600;
+}
+
+.auth button.auth-google:hover:not(:disabled) {
+  background: oklch(97% 0.004 240);
+}
+
+.auth button.auth-google svg {
+  width: 20px;
+  height: 20px;
 }
 
 .auth button.auth-eye,

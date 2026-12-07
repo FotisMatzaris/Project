@@ -4,14 +4,38 @@ import App from './App.jsx'
 import AuthCard from './AuthCard.jsx'
 import './Auth.css'
 
+// Μηνύματα όταν η σύνδεση με Google γυρνάει με πρόβλημα (/app/?google=...).
+const GOOGLE_MESSAGES = {
+  failed: 'Η σύνδεση με Google δεν ολοκληρώθηκε. Δοκίμασε ξανά.',
+  exists: 'Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδέσου με τον κωδικό σου.',
+  locked: 'Πολλές λάθος προσπάθειες. Δοκίμασε ξανά σε 5 λεπτά.',
+  unavailable: 'Η σύνδεση με Google δεν είναι διαθέσιμη αυτή τη στιγμή.',
+}
+
+// Διαβάζει το ?google=... που έστειλε το backend και επιστρέφει το μήνυμα.
+function googleMessage() {
+  const code = new URLSearchParams(window.location.search).get('google')
+  if (!code) return ''
+  return GOOGLE_MESSAGES[code] ?? GOOGLE_MESSAGES.failed
+}
+
+// Σβήνει το ?google=... από τη διεύθυνση, ώστε να μην ξαναβγεί το μήνυμα με F5.
+function clearGoogleParam() {
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has('google')) return
+  url.searchParams.delete('google')
+  window.history.replaceState(null, '', url.pathname + url.search)
+}
+
 // Αποφασίζει τι βλέπει ο χρήστης: την κάρτα σύνδεσης ή την εφαρμογή.
 function AuthGate() {
   const [status, setStatus] = useState('loading') // loading | guest | user | error
   const [user, setUser] = useState(null)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(googleMessage)
 
   useEffect(() => {
     let cancelled = false
+    clearGoogleParam()
 
     setUnauthorizedHandler(() => {
       setUser(null)

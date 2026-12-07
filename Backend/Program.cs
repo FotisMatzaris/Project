@@ -4,6 +4,7 @@ using Backend.Endpoints;
 using Backend.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,9 +36,60 @@ builder.Services
     .AddSignInManager()
     .AddEntityFrameworkStores<AppDbContext>();
 
+
 // Η σύνδεση κρατιέται σε cookie που δεν το διαβάζει η JavaScript (HttpOnly).
-builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
+var authentication = builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme);
+authentication.AddIdentityCookies();
 builder.Services.AddAuthorization();
+
+// Σύνδεση με Google. Ενεργοποιείται μόνο αν υπάρχουν τα κλειδιά στα user-secrets.
+var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
+var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
+{
+    authentication.AddGoogle(options =>
+    {
+        options.ClientId = googleClientId;
+        options.ClientSecret = googleClientSecret;
+
+        // Η απάντηση της Google μπαίνει πρώτα σε ένα προσωρινό cookie ("external").
+        // Το AuthEndpoints το διαβάζει και αποφασίζει ποιον χρήστη θα συνδέσει.
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+
+        // Πρέπει να είναι ίδιο με το "Authorized redirect URI" στο Google Cloud.
+        options.CallbackPath = "/api/auth/google/callback";
+
+        // Η Google μάς λέει αν έχει επιβεβαιώσει ότι το email ανήκει στον χρήστη.
+        options.ClaimActions.MapJsonKey("email_verified", "email_verified");
+
+        // Cookie που προστατεύει από πλαστές απαντήσεις (CSRF). Lax: φτάνει κανονικά
+        // όταν η Google μάς στέλνει πίσω τον χρήστη, και δουλεύει και χωρίς https τοπικά.
+        options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+        options.CorrelationCookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;
+
+        // Αν ο χρήστης πατήσει «Ακύρωση» στη Google ή κάτι αποτύχει,
+        // γυρνάει στην κάρτα σύνδεσης με μήνυμα, αντί για σελίδα σφάλματος.
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.Response.Redirect("/app/?google=failed");
+            context.HandleResponse();
+            return Task.CompletedTask;
+        };
+    });
+}
+
+builder.Services.ConfigureExternalCookie(options =>
+{
+    options.Cookie.Name = "stremma_external";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(5);
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
