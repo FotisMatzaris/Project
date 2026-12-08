@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using Backend.Data;
 using Backend.Endpoints;
 using Backend.Models;
+using Backend.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
@@ -115,6 +116,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// Αποστολή email μέσω Brevo. Το ApiKey έρχεται από τα user-secrets, τα υπόλοιπα από το appsettings.json.
+builder.Services.Configure<BrevoOptions>(builder.Configuration.GetSection("Brevo"));
+builder.Services.AddHttpClient<BrevoEmailSender>(client =>
+{
+    client.BaseAddress = new Uri("https://api.brevo.com/v3/");
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
+
 // Όριο: 20 προσπάθειες το λεπτό ανά διεύθυνση IP στα endpoints των λογαριασμών.
 builder.Services.AddRateLimiter(options =>
 {
@@ -125,6 +134,14 @@ builder.Services.AddRateLimiter(options =>
         {
             PermitLimit = 20,
             Window = TimeSpan.FromMinutes(1)
+        }));
+        // Όριο: 5 αιτήματα παρουσίασης ανά 15 λεπτά ανά διεύθυνση IP (κάθε αίτημα = ένα email σε σένα).
+    options.AddPolicy("contact", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(15)
         }));
 });
 
@@ -167,5 +184,6 @@ app.UseAuthorization();
 
 app.MapAuthEndpoints();
 app.MapFieldEndpoints();
+app.MapContactEndpoints();
 
 app.Run();
