@@ -292,3 +292,16 @@
     padding: 28px 20px;
   }
 }
+
+.auth-legal {
+  margin: 20px 0 0;
+  color: var(--auth-muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-legal a {
+  color: var(--auth-green-dark);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

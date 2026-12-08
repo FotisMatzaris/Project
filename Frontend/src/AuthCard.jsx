@@ -248,6 +248,12 @@ function AuthCard({ notice, onSuccess }) {
             Άλλαξε email
           </button>
         )}
+     
+     <p className="auth-legal">
+          Δες πώς προστατεύουμε τα δεδομένα σου στην{' '}
+          <a href="/privacy/" target="_blank" rel="noopener">πολιτική απορρήτου</a>.
+        </p>
+        
       </main>
     </div>
   )
