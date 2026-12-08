@@ -477,6 +477,86 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
   .header-actions .login-btn{display:none}.signup-btn{padding:0 14px}.menu-btn{width:46px;height:46px}
   .mock-period{display:none}.service-card p{font-size:16px}
 }
+
+/* ---------- Επικοινωνία: κάρτα «Ζήτησε παρουσίαση» ---------- */
+/* Δύο ίσες στήλες, ίδιο ύψος (stretch) */
+@media (min-width:981px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+.callback-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lift)}
+.callback-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent-soft);z-index:0}
+.callback-card > *{position:relative;z-index:1}
+.callback-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px;font-weight:600}
+.callback-badge .icon{--is:16px}
+.callback-card h3{margin-top:16px;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
+.callback-card > p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--muted-strong);max-width:42ch}
+.callback-steps{list-style:none;margin:22px 0 auto;padding:0;display:grid;gap:12px}
+.callback-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--muted-strong)}
+.callback-steps b{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soil);color:#fff;font-size:14px}
+.callback-steps strong{color:var(--fg)}
+.callback-card > .btn{margin-top:24px}
+.callback-alt{margin-top:14px;text-align:center;font-size:15px;color:var(--muted-strong)}
+.callback-alt a{color:var(--accent-ink);font-weight:600}
+
+/* ---------- Αναδυόμενο παράθυρο φόρμας ---------- */
+.contact-dialog{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:24px;background:var(--surface);color:var(--fg);box-shadow:0 30px 80px -20px oklch(20% .04 150 / .45);overflow:hidden}
+.contact-dialog[open]{display:flex;flex-direction:column;animation:cd-in .26s var(--ease)}
+.contact-dialog::backdrop{background:oklch(22% .03 150 / .55);backdrop-filter:blur(4px)}
+@keyframes cd-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.cd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 6px}
+.cd-head h2{margin-top:6px;font-size:clamp(26px,3vw,32px);letter-spacing:-.035em}
+.cd-close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.cd-close:hover{background:var(--bg)}
+.cd-form{display:flex;flex-direction:column;min-height:0;flex:1}
+.cd-desc{padding:0 28px;font-size:15.5px;line-height:1.6;color:var(--muted-strong)}
+.cd-body{overflow-y:auto;padding:18px 28px 20px;display:grid;gap:18px}
+.cd-body fieldset{border:0;margin:0;padding:0;min-width:0}
+.cd-body legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:600}
+.req{color:var(--expense-ink)}
+.opt{font-weight:400;color:var(--muted)}
+.hint{font-size:13.5px;color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--border-strong);border-radius:99px;background:var(--surface);font-size:15px;font-weight:500;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.pick label:hover span{border-color:oklch(70% .05 150)}
+.pick input:checked + span{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.pick input[type="checkbox"]:checked + span::before{content:"✓";margin-right:6px;font-weight:700}
+.pick input:focus-visible + span{outline:2px solid var(--accent-ink);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px !important;font-weight:400 !important;line-height:1.5;cursor:pointer}
+.consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--accent-strong)}
+.consent a{color:var(--accent-ink);font-weight:600}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.cd-server-err{padding:10px 14px;border:1px solid var(--expense);border-radius:10px;background:var(--expense-soft)}
+.cd-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 28px 22px;border-top:1px solid var(--border);background:var(--surface)}
+.cd-foot .btn[type="submit"]{min-width:200px}
+.cd-foot .btn[disabled]{opacity:.7;cursor:progress}
+
+/* Επιτυχία */
+.cd-done{padding:12px 28px 32px;text-align:center}
+.cd-done:focus{outline:none}
+.cd-done-ico{width:64px;height:64px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);animation:cd-pop .4s var(--ease)}
+.cd-done-ico .icon{--is:32px;stroke-width:2.4}
+@keyframes cd-pop{from{transform:scale(.6);opacity:0}}
+.cd-done h2{margin-top:16px;font-size:28px;letter-spacing:-.03em}
+.cd-done p{margin-top:10px;font-size:16.5px;color:var(--muted-strong)}
+.cd-done strong{color:var(--fg)}
+.cd-done-small{font-size:15px !important}
+.cd-done-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* Κινητό: το παράθυρο γίνεται «φύλλο» από κάτω */
+@media (max-width:640px){
+  .callback-card{padding:22px}
+  .contact-dialog{width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .contact-dialog[open]{animation:cd-up .3s var(--ease)}
+  @keyframes cd-up{from{transform:translateY(40px);opacity:.5}}
+  .cd-head{padding:20px 20px 4px}
+  .cd-desc{padding:0 20px}
+  .cd-body{padding:16px 20px 18px}
+  .cd-foot{padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
+  .cd-foot .btn{flex:1}
+  .cd-foot .btn[type="submit"]{flex:2;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.contact-dialog[open],.cd-done-ico{animation:none}}
+
 </style>
 </head>
 <body>
@@ -494,6 +574,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
   <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V7"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 16c3 0 5-2 5-5-3 0-5 2-5 5Z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -706,34 +787,140 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+ <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="shell contact-grid">
       <div class="contact-copy">
         <p class="eyebrow">Επικοινωνία</p>
         <h2 id="contact-title">Ας μιλήσουμε για την εκμετάλλευσή σου.</h2>
-        <p>Θέλεις να δεις πώς θα δουλέψει το Stremma στα δικά σου χωράφια; Γράψε μας — απαντάμε συνήθως εντός μίας εργάσιμης ημέρας.</p>
+        <p>Θέλεις να δεις πώς θα δουλέψει το Stremma στα δικά σου χωράφια; Ζήτησε μια δωρεάν παρουσίαση ή γράψε μας όποτε θέλεις.</p>
         <div class="contact-list">
-          <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span>Email</span><a href="mailto:info@stremma.gr">info@stremma.gr</a></div></div>
+          <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span>Email</span><a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a></div></div>
           <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><span>Περιοχή</span><strong>Καλή, Πέλλας</strong></div></div>
           <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><div><span>Δοκιμή</span><a href="/app/?auth=login">Άνοιξε την εφαρμογή</a></div></div>
         </div>
       </div>
-      <div class="contact-card">
-        <h3>Στείλε μας μήνυμα</h3>
-        <p>Πες μας τι καλλιεργείς και πώς να σε βρούμε.</p>
-        <div class="form-success" id="form-success" role="status" tabindex="-1" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Ευχαριστούμε!</strong> Το μήνυμα καταχωρήθηκε. Σε αυτή τη δοκιμαστική έκδοση δεν αποστέλλεται πραγματικό email.</div></div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="field-row">
-            <div class="field"><label for="contact-name">Όνομα</label><input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" hidden></p></div>
-            <div class="field"><label for="contact-email">Κινητό ή email</label><input id="contact-email" name="contact" type="text" aria-describedby="err-email"><p class="err" id="err-email" hidden></p></div>
-          </div>
-          <div class="field"><label for="contact-message">Μήνυμα (προαιρετικό)</label><textarea id="contact-message" name="message" rows="4" aria-describedby="err-message"></textarea><p class="err" id="err-message" hidden></p></div>
-          <button class="btn btn-primary btn-block" type="submit">Αποστολή μηνύματος <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          <p class="form-note">Δοκιμαστική φόρμα — δεν αποστέλλεται πραγματικό email. Για άμεση επικοινωνία: <a href="mailto:info@stremma.gr">info@stremma.gr</a>.</p>
-        </form>
+
+      <div class="callback-card">
+        <span class="callback-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Δωρεάν · χωρίς δέσμευση</span>
+        <h3>Ζήτησε μια δωρεάν παρουσίαση.</h3>
+        <p>Σε 15 λεπτά σου δείχνουμε πώς οργανώνει το Stremma τα έξοδα, τα έσοδα και τη συγκομιδή της δικής σου εκμετάλλευσης.</p>
+        <ol class="callback-steps">
+          <li><b>1</b><span><strong>Συμπληρώνεις</strong> τα στοιχεία σου, σε λιγότερο από ένα λεπτό.</span></li>
+          <li><b>2</b><span><strong>Επικοινωνούμε μαζί σου</strong> μέσα σε μία εργάσιμη, την ώρα που σε βολεύει.</span></li>
+          <li><b>3</b><span><strong>Το στήνουμε μαζί</strong>, με τα δικά σου χωράφια και τις καλλιέργειες.</span></li>
+        </ol>
+        <button class="btn btn-primary btn-lg btn-block" type="button" data-contact-open>Θέλω να με πάρετε τηλέφωνο <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <p class="callback-alt">ή γράψε μας στο <a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a></p>
       </div>
     </div>
   </section>
+
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="cd-title" aria-describedby="cd-desc">
+    <div class="cd-head">
+      <div>
+        <p class="eyebrow">Επικοινωνία</p>
+        <h2 id="cd-title">Ας γνωριστούμε.</h2>
+      </div>
+      <button class="cd-close" type="button" data-contact-close aria-label="Κλείσιμο"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <form class="cd-form" id="contact-form" novalidate>
+      <p class="cd-desc" id="cd-desc">Συμπλήρωσε τα στοιχεία σου και θα επικοινωνήσουμε μαζί σου για να κλείσουμε την παρουσίαση. Τα πεδία με <span aria-hidden="true">*</span><span class="sr-only">αστερίσκο</span> είναι υποχρεωτικά.</p>
+
+      <div class="cd-body">
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-first">Όνομα <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-first" name="firstName" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="cf-first-err">
+            <p class="err" id="cf-first-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-last">Επίθετο <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-last" name="lastName" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="cf-last-err">
+            <p class="err" id="cf-last-err" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err" placeholder="onoma@example.gr">
+          <p class="err" id="cf-email-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-phone">Τηλέφωνο <span class="opt">(προαιρετικό)</span></label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="cf-phone-hint cf-phone-err" placeholder="69xx xxx xxx">
+          <p class="hint" id="cf-phone-hint">Αν το αφήσεις, σε καλούμε. Αλλιώς σου γράφουμε στο email.</p>
+          <p class="err" id="cf-phone-err" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Πότε σε βολεύει να σε καλέσουμε;</legend>
+          <div class="pick">
+            <label><input type="radio" name="time" value="any" checked><span>Οποτεδήποτε</span></label>
+            <label><input type="radio" name="time" value="morning"><span>Πρωί</span></label>
+            <label><input type="radio" name="time" value="noon"><span>Μεσημέρι</span></label>
+            <label><input type="radio" name="time" value="evening"><span>Απόγευμα</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Τι καλλιεργείς; <span class="opt">(προαιρετικό)</span></legend>
+          <div class="pick">
+            <label><input type="checkbox" name="crops" value="olives"><span>Ελιές</span></label>
+            <label><input type="checkbox" name="crops" value="vines"><span>Αμπέλι</span></label>
+            <label><input type="checkbox" name="crops" value="trees"><span>Δέντρα</span></label>
+            <label><input type="checkbox" name="crops" value="kiwi"><span>Ακτινίδια</span></label>
+            <label><input type="checkbox" name="crops" value="cereals"><span>Σιτηρά</span></label>
+            <label><input type="checkbox" name="crops" value="vegetables"><span>Λαχανικά</span></label>
+            <label><input type="checkbox" name="crops" value="other"><span>Άλλο</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-area">Περιοχή <span class="opt">(προαιρετικό)</span></label>
+            <input id="cf-area" name="area" type="text" autocomplete="address-level2" maxlength="80" placeholder="π.χ. Γιαννιτσά">
+          </div>
+          <div class="field">
+            <label for="cf-size">Περίπου στρέμματα <span class="opt">(προαιρετικό)</span></label>
+            <input id="cf-size" name="stremmata" type="text" inputmode="decimal" maxlength="8" placeholder="π.χ. 40">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-message">Κάτι που θέλεις να μας πεις; <span class="opt">(προαιρετικό)</span></label>
+          <textarea id="cf-message" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <!-- Παγίδα για bots: κρυμμένο πεδίο που ο άνθρωπος δεν βλέπει -->
+        <div class="hp" aria-hidden="true"><label for="cf-website">Ιστοσελίδα</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" name="consent" id="cf-consent" aria-describedby="cf-consent-err"><span>Συμφωνώ να επικοινωνήσετε μαζί μου γι' αυτό το αίτημα. Δες την <a href="/privacy/" target="_blank" rel="noopener">πολιτική απορρήτου</a>.</span></label>
+          <p class="err" id="cf-consent-err" hidden></p>
+        </div>
+        <p class="err cd-server-err" id="cf-server-err" role="alert" hidden></p>
+      </div>
+
+      <div class="cd-foot">
+        <button class="btn btn-outline" type="button" data-contact-close>Άκυρο</button>
+        <button class="btn btn-primary" type="submit" id="cf-submit">Στείλε το αίτημα <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </form>
+
+    <div class="cd-done" id="contact-done" hidden tabindex="-1">
+      <span class="cd-done-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 id="cd-done-title">Ευχαριστούμε, το λάβαμε!</h2>
+      <p><span data-done-how></span> <strong data-done-contact></strong>, συνήθως μέσα σε μία εργάσιμη.</p>
+      <p class="cd-done-small">Μέχρι τότε, μπορείς να ρίξεις μια ματιά στην εφαρμογή.</p>
+      <div class="cd-done-actions">
+        <a class="btn btn-outline" href="/app/?auth=signup">Δοκίμασε την εφαρμογή</a>
+        <button class="btn btn-primary" type="button" data-contact-close>Κλείσιμο</button>
+      </div>
+    </div>
+  </dialog>
+
 </main>
 
 <footer class="site-footer">
@@ -821,61 +1008,111 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     if (window.innerWidth > 900) closeMenu(false);
   });
 
+  // ---------- Φόρμα επικοινωνίας (αναδυόμενο παράθυρο) ----------
+  const dialog = document.getElementById('contact-dialog');
   const form = document.getElementById('contact-form');
-  const success = document.getElementById('form-success');
+  const done = document.getElementById('contact-done');
+  const submitBtn = document.getElementById('cf-submit');
+  const serverErr = document.getElementById('cf-server-err');
+  let opener = null;
+
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const PHONE_RE = /^(?:\+30|0030)?[26]\d{9}$/;
   const fields = {
-    name: document.getElementById('contact-name'),
-    email: document.getElementById('contact-email'),
-    message: document.getElementById('contact-message')
+    first: { input: document.getElementById('cf-first'), err: document.getElementById('cf-first-err'),
+      check: v => v.trim().length >= 2 ? '' : 'Γράψε το όνομά σου.' },
+    last: { input: document.getElementById('cf-last'), err: document.getElementById('cf-last-err'),
+      check: v => v.trim().length >= 2 ? '' : 'Γράψε το επίθετό σου.' },
+    email: { input: document.getElementById('cf-email'), err: document.getElementById('cf-email-err'),
+      check: v => !v.trim() ? 'Γράψε το email σου.' : EMAIL_RE.test(v.trim()) ? '' : 'Αυτό το email δεν φαίνεται σωστό (π.χ. onoma@example.gr).' },
+    phone: { input: document.getElementById('cf-phone'), err: document.getElementById('cf-phone-err'),
+      check: v => !v.trim() || PHONE_RE.test(v.replace(/[\s\-().]/g, '')) ? '' : 'Γράψε τηλέφωνο με 10 ψηφία (π.χ. 69xx xxx xxx) ή άφησέ το κενό.' },
+    consent: { input: document.getElementById('cf-consent'), err: document.getElementById('cf-consent-err'),
+      check: (_, el) => el.checked ? '' : 'Χρειαζόμαστε τη συγκατάθεσή σου για να επικοινωνήσουμε μαζί σου.' },
   };
-  const errors = {
-    name: document.getElementById('err-name'),
-    email: document.getElementById('err-email'),
-    message: document.getElementById('err-message')
+  const show = (f, msg) => {
+    f.err.textContent = msg;
+    f.err.hidden = !msg;
+    if (msg) f.input.setAttribute('aria-invalid', 'true'); else f.input.removeAttribute('aria-invalid');
   };
-  const rules = {
-    name: { valid: value => value.trim().length >= 2, message: 'Γράψε το όνομά σου.' },
-    email: { valid: value => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim()) || /^(?:\+30)?[26]\d{9}$/.test(value.replace(/[\s-]/g, '')), message: 'Γράψε ένα κινητό με 10 ψηφία ή ένα έγκυρο email.' },
-    message: { valid: () => true, message: '' }
-  };
-
-  const setError = (key, message) => {
-    errors[key].textContent = message;
-    errors[key].hidden = false;
-    fields[key].setAttribute('aria-invalid', 'true');
-  };
-  const clearError = (key) => {
-    errors[key].hidden = true;
-    fields[key].removeAttribute('aria-invalid');
-  };
-
-  Object.keys(fields).forEach(key => {
-    fields[key].addEventListener('input', () => {
-      if (!errors[key].hidden) clearError(key);
-    });
+  Object.values(fields).forEach(f => {
+    f.input.addEventListener(f.input.type === 'checkbox' ? 'change' : 'input', () => { if (!f.err.hidden) show(f, f.check(f.input.value, f.input)); });
+    if (f.input.type !== 'checkbox') f.input.addEventListener('blur', () => { if (f.input.value) show(f, f.check(f.input.value, f.input)); });
   });
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    success.hidden = true;
-    let firstInvalid = null;
-    Object.keys(rules).forEach(key => {
-      const value = fields[key].value;
-      if (rules[key].valid(value)) {
-        clearError(key);
-      } else {
-        setError(key, rules[key].message);
-        if (!firstInvalid) firstInvalid = fields[key];
+  const openContact = (ev) => {
+    opener = ev.currentTarget;
+    form.hidden = false; done.hidden = true; serverErr.hidden = true;
+    dialog.showModal();
+    fields.first.input.focus();
+  };
+  document.querySelectorAll('[data-contact-open]').forEach(b => b.addEventListener('click', openContact));
+  dialog.addEventListener('click', ev => {
+    if (ev.target.closest('[data-contact-close]') || ev.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    serverErr.hidden = true;
+    let first = null;
+    Object.values(fields).forEach(f => { const m = f.check(f.input.value, f.input); show(f, m); if (m && !first) first = f.input; });
+    if (first) { first.focus(); return; }
+
+    const data = new FormData(form);
+    const payload = {
+      firstName: data.get('firstName').trim(),
+      lastName: data.get('lastName').trim(),
+      email: data.get('email').trim(),
+      phone: data.get('phone').trim(),
+      preferredTime: data.get('time'),
+      crops: data.getAll('crops'),
+      area: data.get('area').trim(),
+      stremmata: data.get('stremmata').trim(),
+      message: data.get('message').trim(),
+      website: data.get('website'), // παγίδα: πρέπει να είναι κενό
+      consent: fields.consent.input.checked,
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Αποστολή…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 400) {
+        // Ο server βρήκε λάθη: τα δείχνουμε κάτω από τα αντίστοιχα πεδία.
+        const problem = await res.json().catch(() => ({}));
+        const keyToField = { firstName: 'first', lastName: 'last', email: 'email', phone: 'phone', consent: 'consent' };
+        let firstBad = null;
+        Object.entries(problem.errors || {}).forEach(([key, messages]) => {
+          const f = fields[keyToField[key]];
+          if (f) { show(f, messages[0]); if (!firstBad) firstBad = f.input; }
+        });
+        if (firstBad) { firstBad.focus(); return; }
+        throw new Error('validation');
       }
-    });
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
+      if (res.status === 429) {
+        serverErr.textContent = 'Έστειλες πολλά αιτήματα σε λίγο χρόνο. Δοκίμασε ξανά σε 15 λεπτά ή γράψε μας στο stremma.app@gmail.com.';
+        serverErr.hidden = false;
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      done.querySelector('[data-done-how]').textContent = payload.phone ? 'Θα σε καλέσουμε στο' : 'Θα σου γράψουμε στο';
+      done.querySelector('[data-done-contact]').textContent = payload.phone || payload.email;
+      form.reset();
+      form.hidden = true; done.hidden = false; done.focus();
+    } catch {
+      serverErr.textContent = 'Το αίτημα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο ή γράψε μας στο stremma.app@gmail.com.';
+      serverErr.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Στείλε το αίτημα <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
     }
-    form.reset();
-    success.hidden = false;
-    success.focus({ preventScroll: true });
-    success.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 })();
 </script>
