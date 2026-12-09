@@ -124,6 +124,15 @@ builder.Services.AddHttpClient<BrevoEmailSender>(client =>
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 
+
+// Newsletter: λίστα και επιβεβαίωση (double opt-in) στο Brevo, με το ίδιο κλειδί.
+builder.Services.Configure<NewsletterOptions>(builder.Configuration.GetSection("Newsletter"));
+builder.Services.AddHttpClient<BrevoContactsClient>(client =>
+{
+    client.BaseAddress = new Uri("https://api.brevo.com/v3/");
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
+
 // Όριο: 20 προσπάθειες το λεπτό ανά διεύθυνση IP στα endpoints των λογαριασμών.
 builder.Services.AddRateLimiter(options =>
 {
@@ -135,8 +144,8 @@ builder.Services.AddRateLimiter(options =>
             PermitLimit = 20,
             Window = TimeSpan.FromMinutes(1)
         }));
-        // Όριο: 5 αιτήματα παρουσίασης ανά 15 λεπτά ανά διεύθυνση IP (κάθε αίτημα = ένα email σε σένα).
-    options.AddPolicy("contact", context => RateLimitPartition.GetFixedWindowLimiter(
+        // Όριο: 5 εγγραφές στο newsletter ανά 15 λεπτά ανά διεύθυνση IP (κάθε εγγραφή = ένα email επιβεβαίωσης).
+    options.AddPolicy("newsletter", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions
         {
@@ -185,5 +194,6 @@ app.UseAuthorization();
 app.MapAuthEndpoints();
 app.MapFieldEndpoints();
 app.MapContactEndpoints();
+app.MapNewsletterEndpoints();
 
 app.Run();

@@ -557,6 +557,49 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
 }
 @media (prefers-reduced-motion:reduce){.contact-dialog[open],.cd-done-ico{animation:none}}
 
+/* ---------- Newsletter ---------- */
+.newsletter{padding:88px 0;background:oklch(96.2% .007 240);border-top:1px solid var(--border)}
+.nl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+
+.nl-eyebrow{gap:14px}
+.nl-eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.nl-copy h2{margin-top:16px;font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spacing:-.04em;color:var(--fg)}
+.nl-copy p:not(.eyebrow){margin-top:20px;font-size:15.5px;line-height:1.7;color:var(--muted-strong);max-width:48ch}
+
+.nl-card{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lift)}
+.nl-form{display:grid;gap:14px}
+.nl-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.nl-fields .err:empty,.nl-form > .err:empty{display:none}
+.nl-fields label{white-space:nowrap}
+.nl-fields .opt{font-size:12.5px}
+.nl-form > .err{margin-top:-6px;font-size:14px;line-height:1.4;color:var(--expense-ink)}
+
+.nl-consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--muted-strong);cursor:pointer}
+.nl-consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent-strong)}
+.nl-consent input[aria-invalid="true"]{outline:2px solid var(--expense);outline-offset:2px}
+.nl-consent a{color:var(--accent-ink);font-weight:600}
+
+.nl-submit{justify-self:start;min-height:52px;padding:0 26px;border-radius:999px;box-shadow:0 12px 24px -14px oklch(45% .13 150 / .7)}
+.nl-submit[disabled]{opacity:.7;cursor:progress}
+
+.nl-done{display:flex;gap:14px;align-items:flex-start;outline:none}
+.nl-done[hidden]{display:none}
+.nl-done-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-strong);color:#fff}
+.nl-done-icon .icon{--is:20px}
+.nl-done-title{font-size:18px;font-weight:700;color:var(--fg)}
+.nl-done p:not(.nl-done-title){margin-top:6px;font-size:15px;line-height:1.6;color:var(--muted-strong)}
+.nl-done strong{color:var(--fg);overflow-wrap:anywhere}
+
+@media (max-width:1180px){
+  .nl-grid{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+  .newsletter{padding:64px 0}
+  .nl-card{padding:22px 18px}
+  .nl-fields{grid-template-columns:1fr}
+  .nl-submit{justify-self:stretch}
+}
+
 </style>
 </head>
 <body>
@@ -921,6 +964,63 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     </div>
   </dialog>
 
+  <section class="newsletter" id="newsletter" aria-labelledby="nl-title">
+    <div class="shell nl-grid">
+      <div class="nl-copy">
+        <p class="eyebrow nl-eyebrow">Newsletter</p>
+        <h2 id="nl-title">Τα νέα του Stremma, <span class="hl">απευθείας στο email σου.</span></h2>
+        <p>Νέες λειτουργίες της εφαρμογής, πρακτικές συμβουλές για να κρατάς τα οικονομικά της εκμετάλλευσής σου σε τάξη και ό,τι αλλάζει για τον αγρότη. Ένα χρήσιμο email τον μήνα, χωρίς περιττά μηνύματα.</p>
+      </div>
+
+      <div class="nl-card">
+        <form class="nl-form" id="nl-form" novalidate>
+          <div class="nl-fields">
+            <div class="field">
+              <label for="nl-email">Email</label>
+              <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="onoma@example.gr" required aria-describedby="nl-email-err">
+              <p class="err" id="nl-email-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="nl-name">Όνομα <span class="opt">(προαιρετικό)</span></label>
+              <input id="nl-name" name="name" type="text" autocomplete="given-name" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="nl-crop">Καλλιέργεια <span class="opt">(προαιρετικό)</span></label>
+              <input id="nl-crop" name="crop" type="text" maxlength="60" placeholder="π.χ. Ελιές">
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <label class="nl-consent">
+            <input type="checkbox" id="nl-consent" name="consent" aria-describedby="nl-consent-err">
+            <span>Θέλω να λαμβάνω το newsletter του Stremma. Θα λάβω email επιβεβαίωσης και μπορώ να διαγραφώ με ένα κλικ. <a href="/privacy/">Πολιτική απορρήτου</a>.</span>
+          </label>
+          <p class="err" id="nl-consent-err" role="alert"></p>
+          <p class="err nl-server-err" id="nl-server-err" role="alert"></p>
+
+          <button class="btn btn-primary nl-submit" type="submit" id="nl-submit">Θέλω να ενημερώνομαι <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </form>
+
+        <div class="nl-done" id="nl-done" hidden tabindex="-1">
+          <span class="nl-done-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div>
+            <p class="nl-done-title">Σχεδόν έτοιμο!</p>
+            <p>Σου στείλαμε email στο <strong data-nl-email></strong>. Πάτα «Επιβεβαίωση εγγραφής» μέσα σε αυτό για να ολοκληρωθεί η εγγραφή. Αν δεν το βρίσκεις, κοίτα και στα ανεπιθύμητα.</p>
+          </div>
+        </div>
+
+        <div class="nl-done" id="nl-confirmed" hidden tabindex="-1">
+          <span class="nl-done-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div>
+            <p class="nl-done-title">Η εγγραφή σου επιβεβαιώθηκε!</p>
+            <p>Ευχαριστούμε! Θα σου στέλνουμε ένα email τον μήνα. Μπορείς να διαγραφείς όποτε θέλεις από τον σύνδεσμο στο τέλος κάθε email.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -1114,6 +1214,101 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
       submitBtn.innerHTML = 'Στείλε το αίτημα <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
     }
   });
+
+  // ---------- Newsletter (double opt-in μέσω Brevo) ----------
+  const nlForm = document.getElementById('nl-form');
+  const nlDone = document.getElementById('nl-done');
+  const nlConfirmed = document.getElementById('nl-confirmed');
+  const nlSubmit = document.getElementById('nl-submit');
+  const nlServerErr = document.getElementById('nl-server-err');
+  const NL_EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  const nlFields = {
+    email: { input: document.getElementById('nl-email'), err: document.getElementById('nl-email-err'),
+      check: el => !el.value.trim() ? 'Γράψε το email σου.'
+        : NL_EMAIL_RE.test(el.value.trim()) ? '' : 'Αυτό το email δεν φαίνεται σωστό (π.χ. onoma@example.gr).' },
+    consent: { input: document.getElementById('nl-consent'), err: document.getElementById('nl-consent-err'),
+      check: el => el.checked ? '' : 'Τσέκαρε το κουτάκι για να σε γράψουμε στο newsletter.' },
+  };
+  const nlShow = (f, msg) => {
+    f.err.textContent = msg;
+    if (msg) f.input.setAttribute('aria-invalid', 'true'); else f.input.removeAttribute('aria-invalid');
+  };
+  Object.values(nlFields).forEach(f => {
+    f.input.addEventListener(f.input.type === 'checkbox' ? 'change' : 'input', () => {
+      if (f.err.textContent) nlShow(f, f.check(f.input));
+    });
+  });
+
+  // Ο χρήστης γύρισε από το email επιβεβαίωσης (…/?newsletter=confirmed).
+  const params = new URLSearchParams(location.search);
+  if (params.get('newsletter') === 'confirmed') {
+    nlForm.hidden = true;
+    nlConfirmed.hidden = false;
+    document.getElementById('newsletter').scrollIntoView({ block: 'center' });
+    nlConfirmed.focus({ preventScroll: true });
+    // Καθαρίζουμε τη διεύθυνση, ώστε ένα refresh να μη δείχνει ξανά το μήνυμα.
+    params.delete('newsletter');
+    const rest = params.toString();
+    history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash);
+  }
+
+  nlForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    nlServerErr.textContent = '';
+    let firstBad = null;
+    Object.values(nlFields).forEach(f => {
+      const msg = f.check(f.input);
+      nlShow(f, msg);
+      if (msg && !firstBad) firstBad = f.input;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    const data = new FormData(nlForm);
+    const payload = {
+      email: data.get('email').trim(),
+      name: data.get('name').trim(),
+      crop: data.get('crop').trim(),
+      consent: nlFields.consent.input.checked,
+      website: data.get('website'), // παγίδα: πρέπει να είναι κενό
+    };
+
+    nlSubmit.disabled = true;
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 400) {
+        // Λάθη από τον server: κάτω από το email ή το κουτάκι, αλλιώς γενικό μήνυμα.
+        const problem = await res.json().catch(() => ({}));
+        const errors = problem.errors || {};
+        let shown = null;
+        if (errors.email) { nlShow(nlFields.email, errors.email[0]); shown = nlFields.email.input; }
+        if (errors.consent) { nlShow(nlFields.consent, errors.consent[0]); shown = shown || nlFields.consent.input; }
+        if (!shown) nlServerErr.textContent = Object.values(errors)[0]?.[0] || 'Έλεγξε τα στοιχεία σου.';
+        else shown.focus();
+        return;
+      }
+      if (res.status === 429) {
+        nlServerErr.textContent = 'Πολλές προσπάθειες σε λίγο χρόνο. Δοκίμασε ξανά σε 15 λεπτά.';
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      nlDone.querySelector('[data-nl-email]').textContent = payload.email;
+      nlForm.hidden = true;
+      nlDone.hidden = false;
+      nlDone.focus();
+    } catch {
+      nlServerErr.textContent = 'Η εγγραφή δεν ολοκληρώθηκε. Δοκίμασε ξανά σε λίγο.';
+    } finally {
+      nlSubmit.disabled = false;
+    }
+  });
+
 })();
 </script>
 </body>
