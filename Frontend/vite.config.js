@@ -11,7 +11,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         app: fileURLToPath(new URL('./app/index.html', import.meta.url)),
-        privacy: fileURLToPath(new URL('./privacy/index.html', import.meta.url))
+        privacy: fileURLToPath(new URL('./privacy/index.html', import.meta.url)),
+        pricing: fileURLToPath(new URL('./pricing/index.html', import.meta.url))
       },
     },
   },

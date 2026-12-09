@@ -600,6 +600,49 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
   .nl-submit{justify-self:stretch}
 }
 
+/* ---------- Τιμές (ενότητα landing) ---------- */
+.pricing{padding:0 0 96px}
+.pr-panel{position:relative;padding:30px;background:var(--surface);border:1px solid var(--border-strong);border-radius:24px;box-shadow:var(--shadow-lift)}
+.pr-badge{position:absolute;top:-13px;left:28px;font-size:12.5px;font-weight:600;color:#fff;background:var(--accent-strong);padding:4px 12px;border-radius:99px}
+.pr-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.pr-top p{font-size:15px;line-height:1.55;color:var(--muted-strong);max-width:52ch}
+.pr-top b{color:var(--fg)}
+.pr-billing{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--bg);border:1px solid var(--border)}
+.pr-billing button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:99px;padding:8px 16px;min-height:40px;background:transparent;color:var(--muted-strong);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pr-billing button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.pr-save{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}
+.pr-billing button[aria-pressed="true"] .pr-save{background:var(--accent);color:#fff}
+
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pr-card{position:relative;display:flex;flex-direction:column;padding:22px;background:oklch(99% .003 250);border:1px solid var(--border);border-radius:18px}
+.pr-card.is-featured{background:var(--surface);border:2px solid var(--accent-strong)}
+.pr-flag{position:absolute;top:-12px;left:20px;font-size:11.5px;font-weight:600;color:#fff;background:var(--accent-strong);padding:3px 10px;border-radius:99px}
+.pr-name{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+.pr-for{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted-strong);min-height:42px}
+.pr-price{margin-top:16px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pr-amount{font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.pr-amount.is-text{font-size:22px;line-height:1.3;letter-spacing:-.02em;padding:5px 0 4px}
+.pr-per{font-size:14px;color:var(--muted-strong)}
+.pr-note{margin-top:6px;font-size:13px;color:var(--muted);min-height:20px}
+.pr-card ul{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--border);list-style:none;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
+.pr-card li{display:flex;gap:9px;align-items:flex-start}
+.pr-card li .icon{--is:17px;color:var(--accent-strong);margin-top:1px}
+.pr-card .btn{margin-top:auto;width:100%}
+.pr-card ul + .btn{margin-top:20px}
+.pr-foot{margin-top:22px;font-size:14.5px;color:var(--muted-strong)}
+.pr-foot a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px}
+
+@media (max-width:980px){
+  .pr-grid{grid-template-columns:1fr}
+  .pr-for{min-height:0}
+}
+@media (max-width:640px){
+  .pricing{padding-bottom:72px}
+  .pr-panel{padding:26px 18px 20px}
+  .pr-billing{display:flex;width:100%}
+  .pr-billing button{flex:1;justify-content:center}
+}
+
 </style>
 </head>
 <body>
@@ -634,8 +677,10 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
       <a class="nav-link" href="#top" data-nav="top" aria-current="page">Αρχική</a>
       <a class="nav-link" href="#services" data-nav="services">Υπηρεσίες</a>
+      <a class="nav-link" href="#pricing" data-nav="pricing">Τιμές</a>
       <a class="nav-link" href="#about" data-nav="about">Σχετικά με εμάς</a>
       <a class="nav-link" href="#contact" data-nav="contact">Επικοινωνία</a>
+      
     </nav>
     <div class="header-actions">
       <a class="btn btn-outline login-btn" href="/app/?auth=login">
@@ -653,8 +698,9 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     <div class="shell mobile-menu-inner">
       <a class="mobile-link" href="#top" data-nav="top">Αρχική <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="mobile-link" href="#services" data-nav="services">Υπηρεσίες <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#pricing" data-nav="pricing">Τιμές <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="mobile-link" href="#about" data-nav="about">Σχετικά με εμάς <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <a class="mobile-link" href="#contact" data-nav="contact">Επικοινωνία <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#contact" data-nav="contact">Επικοινωνία <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>      
       <a class="btn btn-primary btn-block" href="/app/?auth=signup">Ξεκίνα δωρεάν</a>
       <a class="btn btn-ghost btn-block" href="/app/?auth=login">Έχεις λογαριασμό; Σύνδεση</a>
     </div>
@@ -755,6 +801,67 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
         <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Αναφορές που καταλαβαίνεις</h3><p>Μηνιαία σύνολα, κατηγορίες εξόδων και σύγκριση με τον προηγούμενο μήνα.</p></article>
         <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wheat"/></svg></span><h3>Συγκομιδή με αριθμούς</h3><p>Κατέγραψε κιλά και αξία, για να ξέρεις τι άφησε κάθε χωράφι.</p></article>
         <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span><h3>Έτοιμο για τον λογιστή</h3><p>Καθαρό CSV με όλες τις κινήσεις, έτοιμο για Excel.</p></article>
+      </div>
+    </div>
+  </section>
+
+   <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><p class="eyebrow">Τιμές</p><h2 id="pricing-title">Ξεκάθαρες τιμές. Ξεκινάς δωρεάν.</h2></div>
+        <p class="section-lede">Δοκίμασε το Stremma χωρίς κάρτα και χωρίς δέσμευση. Πληρώνεις μόνο όταν γίνει κομμάτι της δουλειάς σου.</p>
+      </div>
+
+      <div class="pr-panel">
+        <span class="pr-badge">Δωρεάν στη beta</span>
+        <div class="pr-top">
+          <p><b>Όσο διαρκεί η δοκιμαστική περίοδος, όλα είναι δωρεάν.</b> Όσοι μπουν τώρα κρατούν μόνιμη έκπτωση.</p>
+          <div class="pr-billing" role="group" aria-label="Τρόπος χρέωσης">
+            <button type="button" data-pr-billing="year" aria-pressed="true">Ετήσια <span class="pr-save">−34%</span></button>
+            <button type="button" data-pr-billing="month" aria-pressed="false">Μηνιαία</button>
+          </div>
+        </div>
+
+        <div class="pr-grid">
+          <article class="pr-card">
+            <h3 class="pr-name">Σπόρος</h3>
+            <p class="pr-for">Για να το δοκιμάσεις ή για μια μικρή εκμετάλλευση.</p>
+            <div class="pr-price"><span class="pr-amount">0 €</span><span class="pr-per">για πάντα</span></div>
+            <p class="pr-note">Χωρίς κάρτα.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Έως 3 χωράφια</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Έξοδα, έσοδα και συγκομιδή</li>
+            </ul>
+            <a class="btn btn-outline" href="/app/?auth=signup">Ξεκίνα δωρεάν</a>
+          </article>
+
+          <article class="pr-card is-featured">
+            <span class="pr-flag">Δημοφιλές</span>
+            <h3 class="pr-name">Καλλιεργητής</h3>
+            <p class="pr-for">Για να ξέρεις τι σου αφήνει κάθε χωράφι, κάθε χρονιά.</p>
+            <div class="pr-price"><span class="pr-amount" data-year="39 €" data-month="4,90 €">39 €</span><span class="pr-per" data-year="/ χρόνο" data-month="/ μήνα">/ χρόνο</span></div>
+            <p class="pr-note" data-year="Περίπου 3,25 € τον μήνα." data-month="Ακύρωση όποτε θέλεις.">Περίπου 3,25 € τον μήνα.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Απεριόριστα χωράφια</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Σύγκριση χρονιών, κόστος ανά στρέμμα</li>
+            </ul>
+            <a class="btn btn-primary" href="/app/?auth=signup">Δοκίμασέ το δωρεάν</a>
+          </article>
+
+          <article class="pr-card">
+            <h3 class="pr-name">Συνεργάτης</h3>
+            <p class="pr-for">Για γεωπόνους, λογιστές και ομάδες παραγωγών.</p>
+            <div class="pr-price"><span class="pr-amount is-text">Κατόπιν επικοινωνίας</span></div>
+            <p class="pr-note">Ανάλογα με τον αριθμό των αγροτών.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Πολλοί αγρότες σε έναν λογαριασμό</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Πρόσβαση συνεργάτη</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact">Μίλα μαζί μας</a>
+          </article>
+        </div>
+
+        <p class="pr-foot">Θέλεις να δεις αναλυτικά τι περιλαμβάνει κάθε πακέτο; <a href="/pricing/">Δες τη σύγκριση και τις συχνές ερωτήσεις →</a></p>
       </div>
     </div>
   </section>
@@ -1035,6 +1142,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
     <nav class="footer-nav" aria-label="Πλοήγηση υποσέλιδου">
       <a href="#top">Αρχική</a>
       <a href="#services">Υπηρεσίες</a>
+      <a href="/pricing/">Τιμές</a>
       <a href="#about">Σχετικά με εμάς</a>
       <a href="#contact">Επικοινωνία</a>
       <a href="/privacy/">Απόρρητο</a>
@@ -1059,9 +1167,9 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
 
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 12);
-    const offset = window.scrollY + 150;
+    const offset = window.scrollY + 220;
     let active = 'top';
-    ['top', 'services', 'about', 'contact'].forEach(id => {
+     ['top', 'services', 'pricing', 'about', 'contact'].forEach(id => {
       const section = document.getElementById(id);
       if (section && section.offsetTop <= offset) active = id;
     });
@@ -1308,6 +1416,14 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
       nlSubmit.disabled = false;
     }
   });
+
+  // ---------- Τιμές: διακόπτης «Ετήσια / Μηνιαία» ----------
+  const prButtons = document.querySelectorAll('[data-pr-billing]');
+  prButtons.forEach(btn => btn.addEventListener('click', () => {
+    const mode = btn.dataset.prBilling; // "year" ή "month"
+    prButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('#pricing [data-year]').forEach(el => { el.textContent = el.dataset[mode]; });
+  }));
 
 })();
 </script>
