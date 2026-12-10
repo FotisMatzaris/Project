@@ -668,6 +668,22 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
   .how-body .farm-card{max-width:620px}
 }
 
+/* ---------- Δορυφορικός χάρτης (Πώς λειτουργεί) ---------- */
+.farm-map.leaflet-container{width:100%;aspect-ratio:420 / 250;background:#1b2b1f;font:inherit}
+/* ο παλιός κανόνας .farm-map svg{width:100%} δεν πρέπει να «φουσκώνει» τα SVG του Leaflet */
+.farm-map.leaflet-container svg{width:auto;height:auto}
+.leaflet-tooltip.farm-tip{background:transparent;border:0;box-shadow:none;padding:0;color:#fff;text-align:center;text-shadow:0 1px 3px rgb(0 0 0 / .8);transition:opacity .2s}
+.leaflet-tooltip.farm-tip::before{display:none}
+.farm-tip strong{display:block;font-size:calc(12px * var(--tip-scale, 1));font-weight:600}
+.farm-tip span{display:block;font-size:calc(11px * var(--tip-scale, 1));opacity:.9}
+.tips-hidden .leaflet-tooltip.farm-tip{opacity:0 !important}
+@media (max-width:640px){
+  .farm-map.leaflet-container{aspect-ratio:4 / 3}
+  .farm-map .leaflet-control-attribution{font-size:9px}
+  .farm-tip strong{font-size:calc(10.5px * var(--tip-scale, 1))}
+  .farm-tip span{font-size:calc(9.5px * var(--tip-scale, 1))}
+}
+
 </style>
 </head>
 <body>
@@ -910,20 +926,20 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
               <svg viewBox="0 0 420 250" aria-hidden="true">
                 <g stroke="oklch(100% 0 0 / .07)" stroke-width="1"><path d="M60 0v250M120 0v250M180 0v250M240 0v250M300 0v250M360 0v250M0 50h420M0 100h420M0 150h420M0 200h420"/></g>
                 <path d="M40 40C95 25 150 40 165 80 178 116 145 150 95 150 45 150 22 112 40 40Z" fill="oklch(58% .16 145 / .8)" stroke="oklch(80% .12 150 / .9)" stroke-width="1.2"/>
-                <text x="58" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Ελιές Αγ. Παρασκευής</text>
-                <text x="58" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">4,2 στρ. · Ελιά</text>
+                <text x="58" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Ελιές Ποτάμι</text>
+                <text x="58" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">13,3 στρ. · Ελιά</text>
                 <path d="M200 34C260 20 340 38 370 78 395 112 365 150 300 152 235 154 190 118 200 34Z" fill="oklch(52% .14 320 / .8)" stroke="oklch(78% .1 320 / .9)" stroke-width="1.2"/>
-                <text x="232" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Αμπέλι Κάμπου</text>
-                <text x="232" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">6,8 στρ. · Σταφύλι</text>
+                <text x="232" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Αμπέλι Ποτάμι</text>
+                <text x="232" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">15,0 στρ. · Σταφύλι</text>
                 <path d="M70 168C130 150 250 152 310 170 360 185 360 225 300 232 230 240 120 238 70 220 35 208 38 180 70 168Z" fill="oklch(50% .11 85 / .8)" stroke="oklch(82% .1 85 / .9)" stroke-width="1.2"/>
-                <text x="115" y="200" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Σιτάρι Ράχης</text>
-                <text x="115" y="215" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">12 στρ. · Σιτάρι</text>
+                <text x="115" y="200" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Σιτάρι Ποτάμι</text>
+                <text x="115" y="215" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">25,0 στρ. · Σιτάρι</text>
                 <path d="M170 96C182 90 190 90 200 96M285 152C280 160 274 166 268 172" fill="none" stroke="oklch(100% 0 0 / .3)" stroke-width="1" stroke-dasharray="3 4"/>
               </svg>
             </div>
             <div class="farm-stats">
               <div class="farm-stat"><span>Χωράφια</span><strong>3</strong></div>
-              <div class="farm-stat"><span>Έκταση</span><strong>23 στρ.</strong></div>
+              <div class="farm-stat"><span>Έκταση</span><strong>53,2 στρ.</strong></div>
               <div class="farm-stat"><span>Καθαρό</span><strong>4.055 €</strong></div>
             </div>
             <p class="farm-quote">Λιγότερο χαρτί. Περισσότερη εικόνα.</p>
@@ -1443,5 +1459,22 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
 
 })();
 </script>
+
+<script type="module">
+  // Δορυφορικός χάρτης: φορτώνει μόνος του όταν ο επισκέπτης φτάσει κοντά του.
+  // Μέχρι τότε φαίνεται ο σχεδιασμένος χάρτης, και η σελίδα ανοίγει γρήγορα.
+  const farmMap = document.querySelector('#how .farm-map');
+  if (farmMap && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(async entries => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      const { mountFarmMap } = await import('/src/landing-map.js');
+      farmMap.replaceChildren();
+      mountFarmMap(farmMap);
+    }, { rootMargin: '300px' });
+    observer.observe(farmMap);
+  }
+</script>
+
 </body>
 </html>
