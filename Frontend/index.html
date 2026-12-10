@@ -651,6 +651,23 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
 @media (max-width:640px){
   .footer-actions .btn{flex:1 1 auto}
 }
+
+/* ---------- Πώς λειτουργεί: βήματα + χάρτης ---------- */
+.how-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:34px;position:relative}
+.how-body .how-steps{grid-template-columns:1fr;margin-top:0}
+.how-body .how-step{padding:22px 0}
+.how-body .how-step + .how-step{border-left:0;border-top:1px solid var(--border);padding-left:0}
+.how-body .how-step p{max-width:46ch}
+
+/* ---------- Σχετικά με εμάς: κείμενο + αρχές ---------- */
+.about-copy > p + p{margin-top:14px}
+.about-grid > .principles{margin-top:0}
+
+@media (max-width:980px){
+  .how-body{grid-template-columns:1fr;gap:28px}
+  .how-body .farm-card{max-width:620px}
+}
+
 </style>
 </head>
 <body>
@@ -881,50 +898,55 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
           <div><p class="eyebrow">Πώς λειτουργεί</p><h2 id="how-title">Τρία βήματα. Καμία γραφειοκρατία.</h2></div>
           <p class="how-lede">Από την πρώτη κίνηση μέχρι την εικόνα της χρονιάς, χωρίς περιττές φόρμες και χωρίς χαμένα χαρτάκια.</p>
         </div>
-        <div class="how-steps">
-          <div class="how-step"><span class="how-num">01</span><h3>Καταγράφεις</h3><p>Από το κινητό, στο χωράφι. Έξοδο, έσοδο ή συγκομιδή σε τρία κλικ.</p></div>
-          <div class="how-step"><span class="how-num">02</span><h3>Οργανώνεις</h3><p>Κάθε κίνηση πάει αυτόματα στο σωστό χωράφι και στην κατηγορία της.</p></div>
-          <div class="how-step"><span class="how-num">03</span><h3>Αποφασίζεις</h3><p>Βλέπεις πού κερδίζεις και πού χάνεις, πριν κλείσει η χρονιά.</p></div>
+        <div class="how-body">
+          <div class="how-steps">
+            <div class="how-step"><span class="how-num">01</span><h3>Καταγράφεις</h3><p>Από το κινητό, στο χωράφι. Έξοδο, έσοδο ή συγκομιδή σε τρία κλικ.</p></div>
+            <div class="how-step"><span class="how-num">02</span><h3>Οργανώνεις</h3><p>Κάθε κίνηση πάει αυτόματα στο σωστό χωράφι και στην κατηγορία της.</p></div>
+            <div class="how-step"><span class="how-num">03</span><h3>Αποφασίζεις</h3><p>Βλέπεις πού κερδίζεις και πού χάνεις, πριν κλείσει η χρονιά.</p></div>
+          </div>
+          <div class="farm-card">
+            <div class="farm-top"><span>Η ΕΚΜΕΤΑΛΛΕΥΣΗ ΣΟΥ</span><span class="farm-year">2026</span></div>
+            <div class="farm-map">
+              <svg viewBox="0 0 420 250" aria-hidden="true">
+                <g stroke="oklch(100% 0 0 / .07)" stroke-width="1"><path d="M60 0v250M120 0v250M180 0v250M240 0v250M300 0v250M360 0v250M0 50h420M0 100h420M0 150h420M0 200h420"/></g>
+                <path d="M40 40C95 25 150 40 165 80 178 116 145 150 95 150 45 150 22 112 40 40Z" fill="oklch(58% .16 145 / .8)" stroke="oklch(80% .12 150 / .9)" stroke-width="1.2"/>
+                <text x="58" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Ελιές Αγ. Παρασκευής</text>
+                <text x="58" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">4,2 στρ. · Ελιά</text>
+                <path d="M200 34C260 20 340 38 370 78 395 112 365 150 300 152 235 154 190 118 200 34Z" fill="oklch(52% .14 320 / .8)" stroke="oklch(78% .1 320 / .9)" stroke-width="1.2"/>
+                <text x="232" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Αμπέλι Κάμπου</text>
+                <text x="232" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">6,8 στρ. · Σταφύλι</text>
+                <path d="M70 168C130 150 250 152 310 170 360 185 360 225 300 232 230 240 120 238 70 220 35 208 38 180 70 168Z" fill="oklch(50% .11 85 / .8)" stroke="oklch(82% .1 85 / .9)" stroke-width="1.2"/>
+                <text x="115" y="200" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Σιτάρι Ράχης</text>
+                <text x="115" y="215" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">12 στρ. · Σιτάρι</text>
+                <path d="M170 96C182 90 190 90 200 96M285 152C280 160 274 166 268 172" fill="none" stroke="oklch(100% 0 0 / .3)" stroke-width="1" stroke-dasharray="3 4"/>
+              </svg>
+            </div>
+            <div class="farm-stats">
+              <div class="farm-stat"><span>Χωράφια</span><strong>3</strong></div>
+              <div class="farm-stat"><span>Έκταση</span><strong>23 στρ.</strong></div>
+              <div class="farm-stat"><span>Καθαρό</span><strong>4.055 €</strong></div>
+            </div>
+            <p class="farm-quote">Λιγότερο χαρτί. Περισσότερη εικόνα.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
+ <section class="about" id="about" aria-labelledby="about-title">
     <div class="shell about-grid">
       <div class="about-copy">
         <p class="eyebrow">Σχετικά με εμάς</p>
-        <h2 id="about-title">Ξεκίνησε από το τετράδιο του πατέρα μου.</h2>
-        <p>Εκεί έγραφε χωράφια, κιλά, τιμές, εργασίες και έξοδα. Όλα ήταν γραμμένα, αλλά κάθε απάντηση ήθελε ψάξιμο και πράξεις. Φτιάξαμε το Stremma στην Πέλλα για να μείνει η συνήθεια και να φύγει ο κόπος.</p>
-        <div class="principles">
-          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Απλότητα με όρια</strong><p>Κάθε οθόνη έχει έναν σκοπό. Αν δεν βοηθάει στη δουλειά, δεν ανήκει εδώ.</p></div></div>
-          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Σεβασμός στον χρόνο</strong><p>Καταγραφή σε τρία κλικ, χωρίς περιττές φόρμες και χωρίς εκπαίδευση.</p></div></div>
-          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Τα δεδομένα σου, δικά σου</strong><p>Τοπική αποθήκευση και καθαρή εξαγωγή. Χωρίς κλειδώματα και χωρίς εκπλήξεις.</p></div></div>
-        </div>
+        <h2 id="about-title">Τρίτη γενιά στη γη. Η πρώτη με δεδομένα.</h2>
+        <p>Είμαστε οικογένεια αγροτών από τον νομό Πέλλας και δουλεύουμε τα ίδια χωράφια εδώ και τρεις γενιές. Σήμερα τη σκυτάλη την έχω εγώ, με σπουδές στην Πληροφορική και τα πόδια στο χώμα.</p>
+        <p>Για χρόνια, ό,τι αφορούσε την εκμετάλλευση γραφόταν σε ένα τετράδιο: κιλά, τιμές, έξοδα. Όλα ήταν εκεί, αλλά κάθε απάντηση ήθελε ψάξιμο και πράξεις. Το ίδιο βλέπω και σε πολλούς συναδέλφους στον κάμπο: δουλεύουμε σκληρά, αλλά δύσκολα ξέρουμε τι μας άφησε κάθε χωράφι.</p>
+        <p>Σε άλλες χώρες η γεωργία στηρίζεται ήδη στα δεδομένα. Πιστεύουμε ότι ο Έλληνας αγρότης αξίζει τα ίδια εργαλεία, φτιαγμένα όμως για τη δική του πραγματικότητα. Έτσι γεννήθηκε το Stremma: όχι για να αλλάξει τον τρόπο που δουλεύεις, αλλά για να σου δείχνει καθαρά τι σου δίνει η δουλειά σου.</p>
+        <p>Το τετράδιο έκανε τη δουλειά του για δεκαετίες, και ήρθε η ώρα να περάσει στην ιστορία. Ό,τι άλλο μας άφησαν οι προηγούμενες γενιές, τον σεβασμό για τη γη, τις αξίες και τα έθιμά μας, το κρατάμε. Και το παραδίδουμε στην επόμενη, λίγο πιο οργανωμένο.</p>
       </div>
-      <div class="farm-card">
-        <div class="farm-top"><span>Η ΕΚΜΕΤΑΛΛΕΥΣΗ ΣΟΥ</span><span class="farm-year">2026</span></div>
-        <div class="farm-map">
-          <svg viewBox="0 0 420 250" aria-hidden="true">
-            <g stroke="oklch(100% 0 0 / .07)" stroke-width="1"><path d="M60 0v250M120 0v250M180 0v250M240 0v250M300 0v250M360 0v250M0 50h420M0 100h420M0 150h420M0 200h420"/></g>
-            <path d="M40 40C95 25 150 40 165 80 178 116 145 150 95 150 45 150 22 112 40 40Z" fill="oklch(58% .16 145 / .8)" stroke="oklch(80% .12 150 / .9)" stroke-width="1.2"/>
-            <text x="58" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Ελιές Αγ. Παρασκευής</text>
-            <text x="58" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">4,2 στρ. · Ελιά</text>
-            <path d="M200 34C260 20 340 38 370 78 395 112 365 150 300 152 235 154 190 118 200 34Z" fill="oklch(52% .14 320 / .8)" stroke="oklch(78% .1 320 / .9)" stroke-width="1.2"/>
-            <text x="232" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Αμπέλι Κάμπου</text>
-            <text x="232" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">6,8 στρ. · Σταφύλι</text>
-            <path d="M70 168C130 150 250 152 310 170 360 185 360 225 300 232 230 240 120 238 70 220 35 208 38 180 70 168Z" fill="oklch(50% .11 85 / .8)" stroke="oklch(82% .1 85 / .9)" stroke-width="1.2"/>
-            <text x="115" y="200" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Σιτάρι Ράχης</text>
-            <text x="115" y="215" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">12 στρ. · Σιτάρι</text>
-            <path d="M170 96C182 90 190 90 200 96M285 152C280 160 274 166 268 172" fill="none" stroke="oklch(100% 0 0 / .3)" stroke-width="1" stroke-dasharray="3 4"/>
-          </svg>
-        </div>
-        <div class="farm-stats">
-          <div class="farm-stat"><span>Χωράφια</span><strong>3</strong></div>
-          <div class="farm-stat"><span>Έκταση</span><strong>23 στρ.</strong></div>
-          <div class="farm-stat"><span>Καθαρό</span><strong>4.055 €</strong></div>
-        </div>
-        <p class="farm-quote">Λιγότερο χαρτί. Περισσότερη εικόνα.</p>
+      <div class="principles">
+        <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Απλότητα με όρια</strong><p>Κάθε οθόνη έχει έναν σκοπό. Αν δεν βοηθάει στη δουλειά, δεν ανήκει εδώ.</p></div></div>
+        <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Σεβασμός στον χρόνο</strong><p>Καταγραφή σε τρία κλικ, χωρίς περιττές φόρμες και χωρίς εκπαίδευση.</p></div></div>
+        <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Τα δεδομένα σου, δικά σου</strong><p>Τοπική αποθήκευση και καθαρή εξαγωγή. Χωρίς κλειδώματα και χωρίς εκπλήξεις.</p></div></div>
       </div>
     </div>
   </section>
