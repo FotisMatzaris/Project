@@ -1,13 +1,1441 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="el">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agrilog – Τα χωράφια μου</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stremma — Το ψηφιακό τεφτέρι του αγρότη</title>
+<meta name="description" content="Κατέγραψε έξοδα, έσοδα και συγκομιδή σε τρία κλικ. Καθαρή εικόνα για κάθε χωράφι, ακόμα κι όταν δεν έχεις σήμα.">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Stremma — Το ψηφιακό τεφτέρι του αγρότη">
+<meta property="og:description" content="Έξοδα, έσοδα και συγκομιδή ανά χωράφι. Απλό, γρήγορο και έτοιμο για offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e6b4f'/%3E%3Cpath d='M16 25v-8M16 17c0-4 3-7 7-7h1v1c0 4-3 7-7 7h-1ZM16 20c0-3-2-5-5-5H10v1c0 3 2 5 5 5h1Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/ibm-plex-sans-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/ibm-plex-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-mono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{color-scheme:light;
+  --bg:oklch(98% .005 250);
+  --surface:oklch(100% 0 0);
+  --fg:oklch(22% .02 240);
+  --muted:oklch(50% .018 240);
+  --muted-strong:oklch(43% .018 240);
+  --border:oklch(90% .008 240);
+  --border-strong:oklch(84% .012 240);
+  --accent:oklch(58% .16 145);
+  --accent-strong:oklch(45% .13 150);
+  --accent-ink:oklch(39% .11 150);
+  --accent-soft:oklch(96% .026 150);
+  --ink:oklch(27% .05 152);
+  --ink-muted:oklch(84% .028 150);
+  --income:oklch(46% .12 155);
+  --income-soft:oklch(96% .03 155);
+  --expense:oklch(52% .16 28);
+  --expense-ink:oklch(46% .16 28);
+  --expense-soft:oklch(96% .022 28);
+  --warn-ink:oklch(38% .075 70);
+  --warn-soft:oklch(97% .03 85);
+  --olive-soft:oklch(94% .04 135);
+  --grape-soft:oklch(94% .035 320);
+  --wheat-soft:oklch(94% .045 85);
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-lg:24px;
+  --shadow:0 1px 2px oklch(24% .02 240 / .05);
+  --shadow-lift:0 22px 50px -30px oklch(28% .05 150 / .35);
+  --font:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','SFMono-Regular',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --header-h:76px;
+  --shell:1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h1,h2,h3,h4{font-weight:600;line-height:1.1;letter-spacing:-.03em}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img,svg{display:block;max-width:100%}
+::selection{background:oklch(90% .06 150);color:var(--fg)}
+:where(a,button,input,textarea):focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.cta-panel :focus-visible,.farm-card :focus-visible{outline-color:oklch(82% .12 150)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-64px;z-index:200;padding:11px 15px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:top .16s var(--ease)}
+.skip-link:focus{top:14px}
+.shell{width:min(100% - 48px,var(--shell));margin-inline:auto}
+.icon{width:var(--is,20px);height:var(--is,20px);flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--income)}
+.neg{color:var(--expense-ink)}
+.muted{color:var(--muted-strong)}
+section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid transparent;border-radius:11px;font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn .icon{--is:17px}
+.btn-lg{min-height:52px;padding:0 24px;font-size:15px;border-radius:12px}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:oklch(41% .125 150)}
+.btn-outline{background:oklch(100% 0 0 / .6);border-color:var(--border-strong);color:var(--fg)}
+.btn-outline:hover{background:var(--surface);border-color:oklch(78% .012 240)}
+.btn-ghost{background:transparent;color:var(--fg)}
+.btn-ghost:hover{background:oklch(96% .008 240)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:oklch(96% .02 150)}
+.btn-outline-light{background:transparent;border-color:oklch(100% 0 0 / .25);color:#fff}
+.btn-outline-light:hover{background:oklch(100% 0 0 / .08);border-color:oklch(100% 0 0 / .45)}
+.btn-block{width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-ink)}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px oklch(58% .16 145 / .12)}
+.site-header{position:sticky;top:0;z-index:100;background:oklch(98% .005 250 / .84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
+.site-header.is-scrolled{border-color:var(--border);box-shadow:0 10px 30px -24px oklch(24% .02 240 / .4);background:oklch(98% .005 250 / .94)}
+.header-inner{min-height:var(--header-h);display:flex;align-items:center;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--accent-strong);color:#fff;display:grid;place-items:center;box-shadow:0 1px 2px oklch(30% .08 150 / .2)}
+.brand-mark .icon{--is:21px}
+.brand-name{font-size:20px;font-weight:600;letter-spacing:-.035em}
+.desktop-nav{display:flex;align-items:center;gap:2px;margin-left:18px}
+.nav-link{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--muted-strong);text-decoration:none;transition:background .16s var(--ease),color .16s var(--ease)}
+.nav-link:hover{color:var(--fg);background:oklch(96% .008 240)}
+.nav-link.is-active{color:var(--accent-ink);background:var(--accent-soft);font-weight:600}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.login-btn{--is:16px}
+.menu-btn{display:none;width:44px;height:44px;place-items:center;padding:0;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--fg)}
+.menu-btn:hover{background:oklch(96% .008 240)}
+.menu-btn .icon{--is:20px}
+.menu-close-icon{display:none}
+.menu-btn[aria-expanded="true"] .menu-open-icon{display:none}
+.menu-btn[aria-expanded="true"] .menu-close-icon{display:block}
+.mobile-menu{display:none;border-top:1px solid var(--border);background:var(--surface);box-shadow:0 24px 40px -30px oklch(24% .02 240 / .5)}
+.mobile-menu.is-open{display:block}
+.mobile-menu-inner{padding:10px 0 20px;display:grid;gap:2px}
+.mobile-link{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;border-bottom:1px solid var(--border);font-size:16px;font-weight:500;color:var(--fg);text-decoration:none}
+.mobile-link .icon{--is:16px;color:var(--muted)}
+.mobile-link.is-active{color:var(--accent-ink);font-weight:600}
+.mobile-menu .btn{margin-top:12px}
+.hero{position:relative;overflow:hidden;padding:clamp(48px,6vw,76px) 0 clamp(64px,7vw,96px);background:radial-gradient(110% 85% at 80% -5%,oklch(94.5% .038 150 / .72),transparent 62%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center;position:relative;z-index:1}
+.hero-copy{max-width:590px;animation:rise .7s var(--ease) both}
+.hero h1{margin-top:18px;font-size:clamp(40px,4.4vw,60px);line-height:1.03;letter-spacing:-.045em;max-width:100%}
+.hl{position:relative;color:var(--accent-ink);background:linear-gradient(180deg,transparent 68%,oklch(87% .09 150 / .6) 68%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 4px;margin-left:-4px}
+.lede{margin-top:22px;max-width:50ch;font-size:16.5px;line-height:1.62;color:var(--muted-strong)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-points{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px;font-size:12px;font-weight:500;color:var(--muted-strong)}
+.hero-points li{display:inline-flex;align-items:center;gap:6px}
+.hero-points .icon{--is:14px;color:var(--accent-strong)}
+.hero-note{margin-top:12px;font-size:11px;color:var(--muted)}
+.hero-visual{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;animation:rise .8s .08s var(--ease) both}
+.field-lines{position:absolute;inset:-8% -12%;width:124%;height:124%;color:var(--accent);opacity:.15;pointer-events:none}
+.app-window{position:relative;z-index:2;width:min(100%,560px);background:var(--surface);border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 44px 90px -46px oklch(28% .09 150 / .5),0 2px 6px oklch(24% .02 240 / .06);transform:rotate(-.5deg);overflow:hidden}
+.app-chrome{display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;background:oklch(97.5% .006 240);border-bottom:1px solid var(--border)}
+.chrome-dots{display:flex;gap:5px}
+.chrome-dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.chrome-url{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.chrome-url .icon{--is:9px}
+.chrome-avatar{width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.mock-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+.mock-brand{display:flex;align-items:center;gap:7px;font-size:16.5px;font-weight:600;letter-spacing:-.02em}
+.mock-mark{width:22px;height:22px;border-radius:7px;background:var(--accent-strong);color:#fff;display:grid;place-items:center}
+.mock-mark .icon{--is:14px}
+.mock-top-actions{display:flex;align-items:center;gap:8px}
+.mock-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:11.2px;font-weight:500;color:var(--muted-strong)}
+.mock-pill .ok{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px oklch(58% .16 145 / .12)}
+.mock-avatar{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.mock-content{padding:14px 16px 16px}
+.mock-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.mock-eyebrow{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.mock-head strong{font-size:16px;font-weight:600;letter-spacing:-.025em}
+.mock-period{height:24px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:11.2px;color:var(--muted-strong);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.mock-period .icon{--is:9px}
+.mock-metrics{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px;margin-top:12px}
+.mock-balance{background:var(--ink);color:#fff;border-radius:10px;padding:10px 11px;display:grid;gap:3px;min-width:0}
+.mock-balance span{font-size:11px;font-weight:600;color:var(--ink-muted)}
+.mock-balance strong{font-size:20px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.mock-balance em{font-style:normal;font-size:11px;color:var(--ink-muted)}
+.mock-metric{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 11px;display:grid;gap:3px;min-width:0}
+.mock-metric span{font-size:11px;font-weight:600;color:var(--muted-strong)}
+.mock-metric strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.mock-metric em{font-style:normal;font-size:11px;color:var(--muted)}
+.mock-panels{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:10px}
+.mock-chart,.mock-recent{border:1px solid var(--border);border-radius:10px;padding:9px 10px;background:var(--surface);min-width:0}
+.mock-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.mock-panel-head strong{display:block;font-size:11.9px;font-weight:600}
+.mock-panel-head span{display:block;font-size:11px;color:var(--muted)}
+.mock-legend{font-size:11px;color:var(--muted-strong);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mock-legend i{width:5px;height:5px;border-radius:1px;background:var(--income)}
+.mock-legend i.out{background:var(--expense)}
+.mock-bars{height:64px;display:flex;align-items:flex-end;gap:5px;margin-top:8px;padding-top:4px;border-bottom:1px solid var(--border)}
+.mock-group{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
+.mock-bar{width:6px;height:var(--h);border-radius:2px 2px 0 0;background:var(--income);transform-origin:bottom;animation:barGrow .8s .2s var(--ease) both}
+.mock-bar.out{background:var(--expense)}
+.mock-months{display:flex;gap:5px;margin-top:4px}
+.mock-months span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.mock-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.mock-row:last-child{border-bottom:0}
+.mock-ico{width:16px;height:16px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1}
+.mock-ico.in{background:var(--income-soft);color:var(--income)}
+.mock-ico.out{background:var(--expense-soft);color:var(--expense-ink)}
+.mock-rowtext{min-width:0;display:grid}
+.mock-rowtext strong{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-rowtext span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-amt{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.float-card{position:absolute;z-index:3;left:-10px;bottom:34px;width:270px;padding:13px 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 28px 60px -26px oklch(28% .1 150 / .5);transform:rotate(-1.4deg)}
+.float-top{display:flex;align-items:center;gap:9px}
+.float-plus{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.float-plus .icon{--is:15px;stroke-width:2.1}
+.float-top strong{display:block;font-size:14.5px;font-weight:600}
+.float-top span{font-size:11.2px;color:var(--muted)}
+.float-amount{margin-top:10px;font-size:26px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.float-amount span{font-size:16px;color:var(--muted-strong);margin-right:2px}
+.float-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;margin-top:8px;border:1px solid var(--border);border-radius:7px;background:oklch(97% .006 240);font-size:11px;text-align:center;color:var(--muted-strong)}
+.float-seg span{padding:4px 2px;border-radius:5px}
+.float-seg .on{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 2px oklch(24% .02 240 / .08)}
+.float-save{margin-top:8px;height:28px;border-radius:7px;background:var(--accent-strong);color:#fff;font-size:11.2px;font-weight:600;display:grid;place-items:center}
+.float-chip{position:absolute;z-index:4;right:-8px;top:26px;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:0 14px 32px -20px oklch(24% .02 240 / .4);font-size:13.2px;font-weight:600;color:var(--muted-strong)}
+.float-chip .icon{--is:15px;color:var(--warn-ink)}
+.proof{background:var(--surface);border-block:1px solid var(--border)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.proof-item{display:flex;align-items:center;gap:13px;padding:22px 28px;border-left:1px solid var(--border)}
+.proof-item:first-child{border-left:0;padding-left:0}
+.proof-item:last-child{padding-right:0}
+.proof-ico{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.proof-ico .icon{--is:19px}
+.proof-item strong{display:block;font-size:13.5px;font-weight:600}
+.proof-item span{display:block;font-size:11.5px;color:var(--muted-strong)}
+.section{padding:96px 0}
+.section-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:40px}
+.section-head h2{margin-top:10px;font-size:clamp(30px,3.7vw,46px);line-height:1.07;letter-spacing:-.04em;max-width:20ch}
+.section-lede{font-size:15px;line-height:1.65;color:var(--muted-strong);max-width:46ch;padding-bottom:4px}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.service-card{position:relative;display:flex;flex-direction:column;gap:12px;min-height:212px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.service-card:hover{transform:translateY(-2px);border-color:oklch(80% .055 150);box-shadow:var(--shadow-lift)}
+.service-num{position:absolute;top:20px;right:22px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.service-icon{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.service-icon .icon{--is:21px}
+.service-card h3{margin-top:6px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.service-card p{font-size:13.5px;line-height:1.6;color:var(--muted-strong)}
+.service-card.is-dark{background:var(--ink);border-color:transparent;color:#fff}
+.service-card.is-dark .service-icon{background:oklch(100% 0 0 / .1);color:oklch(81% .12 150)}
+.service-card.is-dark p{color:var(--ink-muted)}
+.service-card.is-dark .service-num{color:oklch(72% .03 150)}
+.how{padding:0 0 96px}
+.how-panel{position:relative;overflow:hidden;padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow)}
+.how-panel::before{content:"";position:absolute;right:-120px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,oklch(94% .04 150 / .7),transparent 68%);pointer-events:none}
+.how-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;position:relative}
+.how-head h2{margin-top:8px;font-size:clamp(28px,3.3vw,38px);line-height:1.1;letter-spacing:-.035em}
+.how-lede{font-size:14px;line-height:1.6;color:var(--muted-strong);max-width:38ch}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid var(--border);position:relative}
+.how-step{padding:26px 28px 0 0}
+.how-step + .how-step{border-left:1px solid var(--border);padding-left:28px}
+.how-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent-ink)}
+.how-step h3{margin-top:12px;font-size:18px}
+.how-step p{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--muted-strong);max-width:30ch}
+.about{padding:0 0 96px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.about-copy h2{margin-top:10px;font-size:clamp(30px,3.7vw,44px);line-height:1.08;letter-spacing:-.04em;max-width:18ch}
+.about-copy > p{margin-top:18px;font-size:15px;line-height:1.7;color:var(--muted-strong);max-width:52ch}
+.principles{margin-top:28px;border-top:1px solid var(--border)}
+.principle{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.principle-num{font-family:var(--mono);font-size:10px;color:var(--accent-ink);padding-top:3px}
+.principle strong{display:block;font-size:14px;font-weight:600}
+.principle p{margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted-strong)}
+.farm-card{position:relative;overflow:hidden;padding:24px;background:var(--ink);color:#fff;border-radius:24px;box-shadow:0 30px 60px -36px oklch(27% .08 150 / .6)}
+.farm-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.farm-top > span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--ink-muted)}
+.farm-year{padding:4px 9px;border:1px solid oklch(100% 0 0 / .16);border-radius:999px;font-size:9.5px;font-weight:500;color:oklch(90% .03 150)}
+.farm-map{margin:18px 0 14px;border-radius:14px;overflow:hidden;background:oklch(100% 0 0 / .04);border:1px solid oklch(100% 0 0 / .08)}
+.farm-map svg{width:100%;height:auto}
+.farm-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid oklch(100% 0 0 / .12);border-bottom:1px solid oklch(100% 0 0 / .12)}
+.farm-stat{padding:12px 0}
+.farm-stat + .farm-stat{border-left:1px solid oklch(100% 0 0 / .12);padding-left:14px}
+.farm-stat span{display:block;font-size:9.5px;color:var(--ink-muted)}
+.farm-stat strong{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.farm-quote{margin-top:16px;font-size:13px;line-height:1.5;color:oklch(90% .03 150)}
+.cta{padding:0 0 96px}
+.cta-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:32px;align-items:center;padding:56px;background:var(--ink);color:#fff;border-radius:28px}
+.cta-panel::before,.cta-panel::after{content:"";position:absolute;border:1px solid oklch(100% 0 0 / .08);border-radius:50%;pointer-events:none}
+.cta-panel::before{right:-90px;top:-120px;width:430px;height:430px}
+.cta-panel::after{right:20px;top:-40px;width:260px;height:260px}
+.cta-copy{position:relative;z-index:1}
+.cta-copy h2{font-size:clamp(28px,3.5vw,42px);line-height:1.08;letter-spacing:-.04em;max-width:18ch}
+.cta-copy p{margin-top:12px;font-size:14px;line-height:1.6;color:var(--ink-muted);max-width:44ch}
+.cta-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}
+.cta-note{margin-top:10px;font-size:11px;color:oklch(74% .03 150)}
+.contact{padding:0 0 96px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.contact-copy h2{margin-top:10px;font-size:clamp(30px,3.7vw,44px);line-height:1.08;letter-spacing:-.04em;max-width:18ch}
+.contact-copy > p{margin-top:16px;font-size:15px;line-height:1.7;color:var(--muted-strong);max-width:44ch}
+.contact-list{margin-top:28px;border-top:1px solid var(--border)}
+.contact-row{display:flex;align-items:flex-start;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.contact-ico{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.contact-ico .icon{--is:17px}
+.contact-row span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted-strong)}
+.contact-row strong,.contact-row a{display:inline-block;font-size:13.5px;font-weight:600;color:var(--fg);text-decoration:none}
+.contact-row a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.contact-card{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}
+.contact-card h3{font-size:18px}
+.contact-card > p{margin-top:5px;font-size:12.5px;color:var(--muted-strong)}
+.contact-form{display:grid;gap:14px;margin-top:20px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:12px;font-weight:600}
+.field input,.field textarea{width:100%;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);font-size:14.5px;color:var(--fg)}
+.field input{height:48px;padding:0 13px}
+.field textarea{min-height:120px;padding:12px 13px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:oklch(78% .012 240)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:var(--accent)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--expense)}
+.field .err{font-size:11.5px;line-height:1.4;color:var(--expense-ink)}
+.form-note{font-size:11px;line-height:1.5;color:var(--muted-strong)}
+.form-success{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid oklch(86% .06 155);border-radius:10px;background:oklch(97% .03 155);color:var(--accent-ink);font-size:12.5px;line-height:1.45}
+.form-success .icon{--is:18px;flex:none;margin-top:1px}
+.site-footer{background:var(--surface);border-top:1px solid var(--border)}
+.footer-main{display:grid;grid-template-columns:1.2fr .8fr auto;gap:32px;align-items:start;padding:44px 0 30px}
+.footer-brand p{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--muted-strong);max-width:30ch}
+.footer-nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-content:start}
+.footer-nav a{font-size:12.5px;color:var(--muted-strong);text-decoration:none;padding:6px 0}
+.footer-nav a:hover{color:var(--fg)}
+.footer-actions{display:flex;justify-content:flex-end}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:18px 0 28px;border-top:1px solid var(--border);font-size:11px;color:var(--muted-strong)}
+.footer-bottom a{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.footer-bottom a:hover{color:var(--fg)}
+.footer-bottom .icon{--is:13px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes barGrow{from{transform:scaleY(.15);opacity:.35}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px oklch(58% .16 145 / .12)}50%{box-shadow:0 0 0 7px oklch(58% .16 145 / .03)}}
+@media (max-width:1180px){
+  .hero-grid{gap:36px}
+  .float-card{width:250px}
+  .nav-link{padding:0 11px}
+}
+@media (max-width:1079px){
+  .hero{background:radial-gradient(110% 85% at 75% -5%,oklch(94.5% .038 150 / .6),transparent 62%),var(--bg)}
+  .app-window{width:min(100%,520px)}
+  .float-card{width:242px;left:-2px}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-copy{max-width:660px}
+  .hero-visual{min-height:0;padding:18px 0 8px;margin-top:18px}
+  .app-window{width:min(100%,580px);transform:none}
+  .float-card{left:2px;bottom:4px}
+  .float-chip{right:0;top:0}
+  .section-head,.how-head{grid-template-columns:1fr;gap:16px;align-items:start}
+  .section-lede,.how-lede{max-width:56ch}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .farm-card{max-width:620px}
+  .cta-panel{grid-template-columns:1fr;padding:42px;gap:24px}
+  .cta-actions{justify-content:flex-start}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .contact-card{max-width:620px}
+}
+@media (max-width:900px){
+  .desktop-nav{display:none}
+  .menu-btn{display:grid}
+  .header-inner{gap:12px}
+  .brand-name{font-size:18px}
+  .proof-grid{grid-template-columns:1fr}
+  .proof-item{border-left:0;border-top:1px solid var(--border);padding:16px 0}
+  .proof-item:first-child{border-top:0;padding-top:0}
+  .proof-item:last-child{padding-bottom:0}
+  .footer-main{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-actions{justify-content:flex-start}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  :root{--header-h:68px}
+  .shell{width:min(100% - 40px,var(--shell))}
+  .hero{padding-top:38px;padding-bottom:56px}
+  .hero h1{font-size:clamp(38px,9vw,48px)}
+  .lede{font-size:15.5px}
+  .hero-cta .btn{flex:1 1 auto}
+  .hero-points{gap:12px}
+  .hero-visual{padding-top:8px}
+  .float-card,.float-chip{display:none}
+  .mock-panels{grid-template-columns:1fr}
+  .mock-recent{display:none}
+  .section{padding:64px 0}
+  .how{padding-bottom:64px}
+  .about,.cta,.contact{padding-bottom:64px}
+  .how-panel{padding:26px}
+  .how-steps{grid-template-columns:1fr;margin-top:24px}
+  .how-step{padding:20px 0 0}
+  .how-step + .how-step{border-left:0;border-top:1px solid var(--border);margin-top:20px;padding-left:0}
+  .how-step p{max-width:52ch}
+  .cta-panel{padding:30px;border-radius:22px}
+  .cta-copy h2{max-width:100%}
+  .field-row{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr;padding-top:34px}
+  .footer-brand{grid-column:auto}
+  .footer-actions{justify-content:flex-start}
+  .footer-bottom{flex-direction:column;gap:8px}
+}
+@media (max-width:520px){
+  .shell{width:min(100% - 32px,var(--shell))}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
+  .brand-name{font-size:17px}
+  .login-btn{padding:0 13px;font-size:13px}
+  .menu-btn{width:42px;height:42px}
+  .hero h1{font-size:clamp(36px,10.2vw,44px)}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .hero-points{gap:9px 14px;font-size:11.5px}
+  .mock-content{padding:11px 12px 12px}
+  .mock-topbar{padding:10px 12px}
+  .mock-head strong{font-size:14px}
+  .mock-period{font-size:8px;padding:0 6px}
+  .mock-balance strong{font-size:18px}
+  .mock-metric strong{font-size:12.5px}
+  .mock-bars{height:54px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card{min-height:0;padding:20px}
+  .service-card p{font-size:13px}
+  .about-copy h2,.contact-copy h2{max-width:100%}
+  .farm-card{padding:18px}
+  .farm-stat strong{font-size:15px}
+  .cta-actions{flex-direction:column}
+  .cta-actions .btn{width:100%}
+  .contact-card{padding:20px}
+  .section-head h2{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+<style>
+/* Stremma: βελτιώσεις πάνω στο αρχικό σχέδιο */
+:root{--soil:#5b3d29;--clay:#eee5dc;--bark:#76513a}
+[hidden]{display:none!important}
+.proof-item .proof-ico,.contact-row .contact-ico{display:grid}
+.signup-btn,.login-btn{min-height:46px;font-size:15px}
+.nav-link{font-size:15px;min-height:44px}
+.eyebrow{font-family:var(--font);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--accent-ink)}
+.eyebrow-dot{background:var(--accent-strong);box-shadow:none}
+.lede{font-size:18px}.hero-note,.cta-note{font-size:14px}.hero-note{margin-top:18px}
+.btn{font-size:16px}
+.hero-visual{min-height:600px}
+.leaves{position:absolute;overflow:visible;top:-90px;right:-150px;width:760px;height:640px;max-width:none;pointer-events:none}
+.mock-bar.out,.mock-legend i.out{background:var(--bark)}
+.mock-metrics{grid-template-columns:1.25fr 1fr 1fr}
+.mock-panels{grid-template-columns:1fr}.mock-chart{display:none}
+.mock-row{grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:8px 0}
+.mock-ico{width:24px;height:24px;font-size:14px}
+.mock-rowtext strong,.mock-amt{font-size:13px}
+.mock-panel-head strong{font-size:14px}
+.app-window{margin-bottom:150px}.chrome-avatar{display:none}.mock-avatar{width:28px;height:28px}
+.float-card{left:-56px;bottom:-24px;width:276px;border-top:4px solid var(--bark)}
+.float-save{height:36px}
+.float-chip{top:-22px;right:-14px}
+.proof{background:#fff}.proof-item{border-color:#d7c6b7}
+.proof-ico{background:var(--clay);color:var(--soil)}
+.proof-item strong{font-size:17px}.proof-item span:not(.proof-ico){font-size:15px}
+.section-lede,.how-lede{font-size:17px}
+.service-card{min-height:0}.service-card h3{font-size:20px}.service-card p,.how-step p{font-size:16px}
+.service-card:nth-child(3n+2) .service-icon{background:var(--clay);color:var(--soil)}
+.how-num{font-family:var(--font);font-size:17px;font-weight:600;color:#fff;width:40px;height:40px;border-radius:50%;background:var(--soil);display:grid;place-items:center}
+.how-panel::before{display:none}
+.about{background:#fff;padding:88px 0;margin-bottom:88px}
+.about-copy>p,.contact-copy>p{font-size:17px}
+.about-copy>.eyebrow,.contact-copy>.eyebrow{margin-top:0;font-size:14px;color:var(--accent-ink)}
+.principles,.principle{border-color:#d7c6b7}
+.principle-ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soil);color:#fff}
+.principle strong{font-size:17px}.principle p{font-size:15.5px}
+.farm-top>span,.farm-year,.farm-stat span{font-size:14px}.farm-top>span{font-family:var(--font);letter-spacing:0}
+.farm-quote{font-size:16px}
+.cta-copy p{font-size:17px}
+.contact-row span:not(.contact-ico){font-size:14px}.contact-row strong,.contact-row a{font-size:16px}
+.contact-row a{min-height:28px}
+.contact-card>p{font-size:15.5px}.field label{font-size:15px}.field input,.field textarea{font-size:16px}
+.field .err,.form-note{font-size:14px}.form-success{font-size:15px;margin-top:14px}
+.site-footer{background:#fff}
+.footer-brand p,.footer-nav a,.footer-bottom{font-size:15px}
+.footer-nav a{min-height:44px;display:inline-flex;align-items:center}
+.footer-bottom{align-items:center}.footer-bottom a{min-height:44px}
+
+@media(max-width:980px){.leaves{right:-90px;top:-70px}.hero-visual{min-height:0}.float-card{left:8px}}
+@media(max-width:760px){
+  .footer-bottom{align-items:flex-start}
+  .service-card{display:grid;grid-template-columns:42px 1fr;gap:4px 14px;align-items:center}.service-card h3{margin:0}.service-card p{grid-column:1/-1}.how-lede{display:none}
+  .about{padding:64px 0;margin-bottom:64px}
+  .lede{font-size:17px}.hero{padding-bottom:32px}
+  .leaves{width:560px;height:472px;top:26px;right:-190px}
+  .app-window{margin-bottom:0}.mock-recent{display:block}
+  .mock-metrics{grid-template-columns:1fr 1fr}.mock-balance{grid-column:1/-1}
+  .mock-balance strong{font-size:30px}.mock-metric strong{font-size:20px}
+  .mock-balance span,.mock-balance em,.mock-metric span,.mock-metric em{font-size:13px}
+  .proof-item:first-child{padding-top:18px}.proof-item:last-child{padding-bottom:18px}
+}
+@media(max-width:520px){
+  .header-actions .login-btn{display:none}.signup-btn{padding:0 14px}.menu-btn{width:46px;height:46px}
+  .mock-period{display:none}.service-card p{font-size:16px}
+}
+
+/* ---------- Επικοινωνία: κάρτα «Ζήτησε παρουσίαση» ---------- */
+/* Δύο ίσες στήλες, ίδιο ύψος (stretch) */
+@media (min-width:981px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+.callback-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lift)}
+.callback-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent-soft);z-index:0}
+.callback-card > *{position:relative;z-index:1}
+.callback-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px;font-weight:600}
+.callback-badge .icon{--is:16px}
+.callback-card h3{margin-top:16px;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
+.callback-card > p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--muted-strong);max-width:42ch}
+.callback-steps{list-style:none;margin:22px 0 auto;padding:0;display:grid;gap:12px}
+.callback-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--muted-strong)}
+.callback-steps b{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soil);color:#fff;font-size:14px}
+.callback-steps strong{color:var(--fg)}
+.callback-card > .btn{margin-top:24px}
+.callback-alt{margin-top:14px;text-align:center;font-size:15px;color:var(--muted-strong)}
+.callback-alt a{color:var(--accent-ink);font-weight:600}
+
+/* ---------- Αναδυόμενο παράθυρο φόρμας ---------- */
+.contact-dialog{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:24px;background:var(--surface);color:var(--fg);box-shadow:0 30px 80px -20px oklch(20% .04 150 / .45);overflow:hidden}
+.contact-dialog[open]{display:flex;flex-direction:column;animation:cd-in .26s var(--ease)}
+.contact-dialog::backdrop{background:oklch(22% .03 150 / .55);backdrop-filter:blur(4px)}
+@keyframes cd-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.cd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 6px}
+.cd-head h2{margin-top:6px;font-size:clamp(26px,3vw,32px);letter-spacing:-.035em}
+.cd-close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.cd-close:hover{background:var(--bg)}
+.cd-form{display:flex;flex-direction:column;min-height:0;flex:1}
+.cd-desc{padding:0 28px;font-size:15.5px;line-height:1.6;color:var(--muted-strong)}
+.cd-body{overflow-y:auto;padding:18px 28px 20px;display:grid;gap:18px}
+.cd-body fieldset{border:0;margin:0;padding:0;min-width:0}
+.cd-body legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:600}
+.req{color:var(--expense-ink)}
+.opt{font-weight:400;color:var(--muted)}
+.hint{font-size:13.5px;color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--border-strong);border-radius:99px;background:var(--surface);font-size:15px;font-weight:500;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.pick label:hover span{border-color:oklch(70% .05 150)}
+.pick input:checked + span{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.pick input[type="checkbox"]:checked + span::before{content:"✓";margin-right:6px;font-weight:700}
+.pick input:focus-visible + span{outline:2px solid var(--accent-ink);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px !important;font-weight:400 !important;line-height:1.5;cursor:pointer}
+.consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--accent-strong)}
+.consent a{color:var(--accent-ink);font-weight:600}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.cd-server-err{padding:10px 14px;border:1px solid var(--expense);border-radius:10px;background:var(--expense-soft)}
+.cd-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 28px 22px;border-top:1px solid var(--border);background:var(--surface)}
+.cd-foot .btn[type="submit"]{min-width:200px}
+.cd-foot .btn[disabled]{opacity:.7;cursor:progress}
+
+/* Επιτυχία */
+.cd-done{padding:12px 28px 32px;text-align:center}
+.cd-done:focus{outline:none}
+.cd-done-ico{width:64px;height:64px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);animation:cd-pop .4s var(--ease)}
+.cd-done-ico .icon{--is:32px;stroke-width:2.4}
+@keyframes cd-pop{from{transform:scale(.6);opacity:0}}
+.cd-done h2{margin-top:16px;font-size:28px;letter-spacing:-.03em}
+.cd-done p{margin-top:10px;font-size:16.5px;color:var(--muted-strong)}
+.cd-done strong{color:var(--fg)}
+.cd-done-small{font-size:15px !important}
+.cd-done-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* Κινητό: το παράθυρο γίνεται «φύλλο» από κάτω */
+@media (max-width:640px){
+  .callback-card{padding:22px}
+  .contact-dialog{width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .contact-dialog[open]{animation:cd-up .3s var(--ease)}
+  @keyframes cd-up{from{transform:translateY(40px);opacity:.5}}
+  .cd-head{padding:20px 20px 4px}
+  .cd-desc{padding:0 20px}
+  .cd-body{padding:16px 20px 18px}
+  .cd-foot{padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
+  .cd-foot .btn{flex:1}
+  .cd-foot .btn[type="submit"]{flex:2;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.contact-dialog[open],.cd-done-ico{animation:none}}
+
+/* ---------- Newsletter ---------- */
+.newsletter{padding:88px 0;background:oklch(96.2% .007 240);border-top:1px solid var(--border)}
+.nl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+
+.nl-eyebrow{gap:14px}
+.nl-eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.nl-copy h2{margin-top:16px;font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spacing:-.04em;color:var(--fg)}
+.nl-copy p:not(.eyebrow){margin-top:20px;font-size:15.5px;line-height:1.7;color:var(--muted-strong);max-width:48ch}
+
+.nl-card{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lift)}
+.nl-form{display:grid;gap:14px}
+.nl-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.nl-fields .err:empty,.nl-form > .err:empty{display:none}
+.nl-fields label{white-space:nowrap}
+.nl-fields .opt{font-size:12.5px}
+.nl-form > .err{margin-top:-6px;font-size:14px;line-height:1.4;color:var(--expense-ink)}
+
+.nl-consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--muted-strong);cursor:pointer}
+.nl-consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent-strong)}
+.nl-consent input[aria-invalid="true"]{outline:2px solid var(--expense);outline-offset:2px}
+.nl-consent a{color:var(--accent-ink);font-weight:600}
+
+.nl-submit{justify-self:start;min-height:52px;padding:0 26px;border-radius:999px;box-shadow:0 12px 24px -14px oklch(45% .13 150 / .7)}
+.nl-submit[disabled]{opacity:.7;cursor:progress}
+
+.nl-done{display:flex;gap:14px;align-items:flex-start;outline:none}
+.nl-done[hidden]{display:none}
+.nl-done-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-strong);color:#fff}
+.nl-done-icon .icon{--is:20px}
+.nl-done-title{font-size:18px;font-weight:700;color:var(--fg)}
+.nl-done p:not(.nl-done-title){margin-top:6px;font-size:15px;line-height:1.6;color:var(--muted-strong)}
+.nl-done strong{color:var(--fg);overflow-wrap:anywhere}
+
+@media (max-width:1180px){
+  .nl-grid{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+  .newsletter{padding:64px 0}
+  .nl-card{padding:22px 18px}
+  .nl-fields{grid-template-columns:1fr}
+  .nl-submit{justify-self:stretch}
+}
+
+/* ---------- Τιμές (ενότητα landing) ---------- */
+.pricing{padding:0 0 96px}
+.pr-panel{position:relative;padding:30px;background:var(--surface);border:1px solid var(--border-strong);border-radius:24px;box-shadow:var(--shadow-lift)}
+.pr-badge{position:absolute;top:-13px;left:28px;font-size:12.5px;font-weight:600;color:#fff;background:var(--accent-strong);padding:4px 12px;border-radius:99px}
+.pr-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.pr-top p{font-size:15px;line-height:1.55;color:var(--muted-strong);max-width:52ch}
+.pr-top b{color:var(--fg)}
+.pr-billing{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--bg);border:1px solid var(--border)}
+.pr-billing button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:99px;padding:8px 16px;min-height:40px;background:transparent;color:var(--muted-strong);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pr-billing button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.pr-save{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}
+.pr-billing button[aria-pressed="true"] .pr-save{background:var(--accent);color:#fff}
+
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pr-card{position:relative;display:flex;flex-direction:column;padding:22px;background:oklch(99% .003 250);border:1px solid var(--border);border-radius:18px}
+.pr-card.is-featured{background:var(--surface);border:2px solid var(--accent-strong)}
+.pr-flag{position:absolute;top:-12px;left:20px;font-size:11.5px;font-weight:600;color:#fff;background:var(--accent-strong);padding:3px 10px;border-radius:99px}
+.pr-name{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+.pr-for{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted-strong);min-height:42px}
+.pr-price{margin-top:16px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pr-amount{font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.pr-amount.is-text{font-size:22px;line-height:1.3;letter-spacing:-.02em;padding:5px 0 4px}
+.pr-per{font-size:14px;color:var(--muted-strong)}
+.pr-note{margin-top:6px;font-size:13px;color:var(--muted);min-height:20px}
+.pr-card ul{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--border);list-style:none;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
+.pr-card li{display:flex;gap:9px;align-items:flex-start}
+.pr-card li .icon{--is:17px;color:var(--accent-strong);margin-top:1px}
+.pr-card .btn{margin-top:auto;width:100%}
+.pr-card ul + .btn{margin-top:20px}
+.pr-foot{margin-top:22px;font-size:14.5px;color:var(--muted-strong)}
+.pr-foot a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px}
+
+@media (max-width:980px){
+  .pr-grid{grid-template-columns:1fr}
+  .pr-for{min-height:0}
+}
+@media (max-width:640px){
+  .pricing{padding-bottom:72px}
+  .pr-panel{padding:26px 18px 20px}
+  .pr-billing{display:flex;width:100%}
+  .pr-billing button{flex:1;justify-content:center}
+}
+
+/* ---------- Footer: email + Εγγραφή ---------- */
+.footer-mail{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none}
+.footer-mail .icon{--is:18px;color:var(--accent-strong)}
+.footer-mail:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.footer-actions{gap:10px;flex-wrap:wrap}
+@media (max-width:640px){
+  .footer-actions .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 20v-7"/><path d="M12 14c0-3.3 2.7-6 6-6h1v1c0 3.3-2.7 6-6 6h-1Z"/><path d="M12 16c0-2.8-2.2-5-5-5H6v1c0 2.8 2.2 5 5 5h1Z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13 5.5 6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m5.5 13 6.5 6.5L18.5 13"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15"/><path d="m5.5 11 6.5-6.5L18.5 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 8.6A11 11 0 0 1 22 9"/><path d="M5 12.5a11 11 0 0 1 3-1.9"/><path d="M8.5 16.3a6 6 0 0 1 7 0"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V7"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 16c3 0 5-2 5-5-3 0-5 2-5 5Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" aria-label="Stremma — Αρχική">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+      <span class="brand-name">Stremma</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
+      <a class="nav-link" href="#top" data-nav="top" aria-current="page">Αρχική</a>
+      <a class="nav-link" href="#services" data-nav="services">Υπηρεσίες</a>
+      <a class="nav-link" href="#pricing" data-nav="pricing">Τιμές</a>
+      <a class="nav-link" href="#about" data-nav="about">Σχετικά με εμάς</a>
+      <a class="nav-link" href="#contact" data-nav="contact">Επικοινωνία</a>
+      
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-outline login-btn" href="/app/?auth=login">
+        Σύνδεση
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <a class="btn btn-primary signup-btn" href="/app/?auth=signup">Ξεκίνα δωρεάν</a>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Άνοιγμα μενού">
+        <svg class="icon menu-open-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon menu-close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="shell mobile-menu-inner">
+      <a class="mobile-link" href="#top" data-nav="top">Αρχική <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#services" data-nav="services">Υπηρεσίες <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#pricing" data-nav="pricing">Τιμές <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#about" data-nav="about">Σχετικά με εμάς <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="mobile-link" href="#contact" data-nav="contact">Επικοινωνία <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>      
+      <a class="btn btn-primary btn-block" href="/app/?auth=signup">Ξεκίνα δωρεάν</a>
+      <a class="btn btn-ghost btn-block" href="/app/?auth=login">Έχεις λογαριασμό; Σύνδεση</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Για μικρές &amp; μεσαίες εκμεταλλεύσεις</p>
+        <h1 id="hero-title">Εσύ καλλιεργείς.<br>Το Stremma <span class="hl">μετράει.</span></h1>
+        <p class="lede">Γράψε έξοδα, έσοδα και συγκομιδές από το κινητό σου και δες τι σου αφήνει κάθε χωράφι.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="/app/?auth=signup">Ξεκίνα δωρεάν <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#how">Δες πώς δουλεύει <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <p class="hero-note">Δοκιμαστική έκδοση · χωρίς κάρτα · χωρίς δέσμευση</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="leaves" viewBox="0 0 760 640"><path d="M760 70Q520 95 300 10" fill="none" stroke="#76513a" stroke-width="7" stroke-linecap="round"/><g transform="translate(736.0 72.2) rotate(120.3) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(699.4 74.6) rotate(234.3) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(662.9 75.6) rotate(141.4) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(626.7 75.4) rotate(-123.6) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(590.7 73.8) rotate(-216.5) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(555.0 70.9) rotate(-121.4) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(519.5 66.8) rotate(-214.2) scale(1.02)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(484.2 61.3) rotate(-119.1) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(449.2 54.5) rotate(-212.0) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(414.4 46.4) rotate(-116.9) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(379.8 37.0) rotate(-209.7) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(345.5 26.3) rotate(-114.6) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(311.5 14.3) rotate(-207.6) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><path d="M760 220Q690 160 600 75" fill="none" stroke="#76513a" stroke-width="7" stroke-linecap="round"/><g transform="translate(752.9 213.9) rotate(-194.2) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(741.9 204.4) rotate(-81.9) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(730.6 194.5) rotate(-176.7) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(719.1 184.3) rotate(-83.4) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(707.3 173.8) rotate(-178.2) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(695.3 163.1) rotate(-85.0) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(683.1 152.0) rotate(-179.8) scale(1.02)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(670.6 140.6) rotate(-86.6) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(657.9 129.0) rotate(-181.4) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(644.9 117.0) rotate(-88.2) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(631.8 104.8) rotate(-183.0) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(618.3 92.2) rotate(-89.9) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(604.7 79.4) rotate(-184.7) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><path d="M760 620Q715 500 640 420" fill="none" stroke="#76513a" stroke-width="7" stroke-linecap="round"/><g transform="translate(755.4 608.1) rotate(-166.5) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(748.1 590.2) rotate(-56.0) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(740.4 572.7) rotate(-152.6) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(732.3 555.7) rotate(-61.2) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(723.9 539.2) rotate(-157.8) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(715.2 523.2) rotate(-66.5) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(706.1 507.6) rotate(-163.2) scale(1.02)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(696.6 492.5) rotate(-72.0) scale(0.65)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(686.8 477.9) rotate(-168.8) scale(0.71)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(676.6 463.8) rotate(-77.7) scale(0.78)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(666.0 450.1) rotate(-174.6) scale(0.84)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(655.1 436.9) rotate(-83.5) scale(0.90)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#69a052"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g><g transform="translate(643.9 424.2) rotate(-180.5) scale(0.96)"><path d="M0 0C28-25 76-23 118 4 78 23 30 22 0 0Z" fill="#2e6b4f"/><path d="M4 0Q55-3 108 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/></g></svg>
+        <div class="app-window">
+          <div class="app-chrome">
+            <span class="chrome-dots"><i></i><i></i><i></i></span>
+            <span class="chrome-url"><svg class="icon"><use href="#i-lock"/></svg> stremma.gr/app</span>
+            <span class="chrome-avatar">ΦΜ</span>
+          </div>
+          <div class="mock-app">
+            <div class="mock-topbar">
+              <div class="mock-brand"><span class="mock-mark"><svg class="icon"><use href="#i-leaf"/></svg></span> Stremma</div>
+              <div class="mock-top-actions">
+                <span class="mock-pill"><i class="ok"></i> Συγχρονισμένο</span>
+                <span class="mock-avatar">ΦΜ</span>
+              </div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-head">
+                <div><span class="mock-eyebrow">Δευτέρα 26 Οκτωβρίου</span><strong>Καλησπέρα, Φώτη</strong></div>
+                <span class="mock-period">Οκτώβριος 2026 <svg class="icon"><use href="#i-arrow-down"/></svg></span>
+              </div>
+              <div class="mock-metrics">
+                <div class="mock-balance"><span>Καθαρό υπόλοιπο</span><strong>4.055 €</strong><em>Προηγούμενος μήνας: 1.500 €</em></div>
+                <div class="mock-metric"><span>Έσοδα</span><strong class="pos">5.116 €</strong><em>4 κινήσεις</em></div>
+                <div class="mock-metric"><span>Έξοδα</span><strong class="neg">1.061 €</strong><em>6 κινήσεις</em></div>
+              </div>
+              <div class="mock-panels">
+                <div class="mock-chart">
+                  <div class="mock-panel-head"><div><strong>Ταμειακή ροή</strong><span>Τελευταίοι 6 μήνες</span></div><span class="mock-legend"><i></i> Έσοδα <i class="out"></i> Έξοδα</span></div>
+                  <div class="mock-bars">
+                    <div class="mock-group"><span class="mock-bar" style="--h:26%"></span><span class="mock-bar out" style="--h:48%"></span></div>
+                    <div class="mock-group"><span class="mock-bar" style="--h:50%"></span><span class="mock-bar out" style="--h:33%"></span></div>
+                    <div class="mock-group"><span class="mock-bar" style="--h:36%"></span><span class="mock-bar out" style="--h:29%"></span></div>
+                    <div class="mock-group"><span class="mock-bar" style="--h:49%"></span><span class="mock-bar out" style="--h:31%"></span></div>
+                    <div class="mock-group"><span class="mock-bar" style="--h:63%"></span><span class="mock-bar out" style="--h:41%"></span></div>
+                    <div class="mock-group"><span class="mock-bar" style="--h:92%"></span><span class="mock-bar out" style="--h:56%"></span></div>
+                  </div>
+                  <div class="mock-months"><span>Μάι</span><span>Ιούν</span><span>Ιούλ</span><span>Αύγ</span><span>Σεπ</span><span>Οκτ</span></div>
+                </div>
+                <div class="mock-recent">
+                  <div class="mock-panel-head"><div><strong>Πρόσφατες</strong><span>Οι τελευταίες καταγραφές</span></div><span>Όλες</span></div>
+                  <div class="mock-row"><span class="mock-ico in">+</span><span class="mock-rowtext"><strong>Πώληση ελαιολάδου</strong><span>Ελιές Αγ. Παρασκευής</span></span><span class="mock-amt pos">+1.480,00 €</span></div>
+                  <div class="mock-row"><span class="mock-ico out">−</span><span class="mock-rowtext"><strong>Πετρέλαιο κίνησης</strong><span>Ελιές Αγ. Παρασκευής</span></span><span class="mock-amt neg">−86,40 €</span></div>
+                  <div class="mock-row"><span class="mock-ico in">+</span><span class="mock-rowtext"><strong>Συγκομιδή ελιάς</strong><span>480 kg · 23 Οκτ</span></span><span class="mock-amt pos">+936,00 €</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="float-top"><span class="float-plus"><svg class="icon"><use href="#i-plus"/></svg></span><div><strong>Νέα καταχώρηση</strong><span>Έξοδο · Ελιές Αγ. Παρασκευής</span></div></div>
+          <div class="float-amount"><span>€</span>86,40</div>
+          <div class="float-seg"><span class="on">Έξοδο</span><span>Έσοδο</span><span>Συγκομιδή</span></div>
+          <div class="float-save">Αποθήκευση κίνησης</div>
+        </div>
+        <div class="float-chip"><svg class="icon"><use href="#i-wifi-off"/></svg> Χωρίς σήμα; Δουλεύει.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Γιατί Stremma">
+    <div class="shell proof-grid">
+      <div class="proof-item"><span class="proof-ico"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><div><strong>3 κλικ ανά κίνηση</strong><span>Από την τσέπη στο τεφτέρι.</span></div></div>
+      <div class="proof-item"><span class="proof-ico"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg></span><div><strong>Χωρίς σήμα</strong><span>Οι κινήσεις μένουν στη συσκευή.</span></div></div>
+      <div class="proof-item"><span class="proof-ico"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span><div><strong>Έτοιμο για τον λογιστή</strong><span>Καθαρή εξαγωγή CSV.</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><p class="eyebrow">Υπηρεσίες</p><h2 id="services-title">Ό,τι χρειάζεται το τεφτέρι σου. Τίποτα παραπάνω.</h2></div>
+        <p class="section-lede">Έξι δυνατότητες που λύνουν το καθημερινό πρόβλημα: να ξέρεις τι μπήκε, τι βγήκε και τι έμεινε — ανά χωράφι.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><h3>Καταγραφή σε τρία κλικ</h3><p>Ποσό, χωράφι, κατηγορία. Η υπόλοιπη δουλειά γίνεται μόνη της.</p></article>
+        <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Μία εικόνα ανά χωράφι</h3><p>Έσοδα, έξοδα και καθαρό αποτέλεσμα για κάθε κομμάτι γης.</p></article>
+        <article class="service-card is-dark"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg></span><h3>Δουλεύει χωρίς σήμα</h3><p>Στο χωράφι δεν έχει πάντα internet. Κατέγραψε κανονικά — το Stremma συγχρονίζει όταν βρεις δίκτυο.</p></article>
+        <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Αναφορές που καταλαβαίνεις</h3><p>Μηνιαία σύνολα, κατηγορίες εξόδων και σύγκριση με τον προηγούμενο μήνα.</p></article>
+        <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wheat"/></svg></span><h3>Συγκομιδή με αριθμούς</h3><p>Κατέγραψε κιλά και αξία, για να ξέρεις τι άφησε κάθε χωράφι.</p></article>
+        <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span><h3>Έτοιμο για τον λογιστή</h3><p>Καθαρό CSV με όλες τις κινήσεις, έτοιμο για Excel.</p></article>
+      </div>
+    </div>
+  </section>
+
+   <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><p class="eyebrow">Τιμές</p><h2 id="pricing-title">Ξεκάθαρες τιμές. Ξεκινάς δωρεάν.</h2></div>
+        <p class="section-lede">Δοκίμασε το Stremma χωρίς κάρτα και χωρίς δέσμευση. Πληρώνεις μόνο όταν γίνει κομμάτι της δουλειάς σου.</p>
+      </div>
+
+      <div class="pr-panel">
+        <span class="pr-badge">Δωρεάν στη beta</span>
+        <div class="pr-top">
+          <p><b>Όσο διαρκεί η δοκιμαστική περίοδος, όλα είναι δωρεάν.</b> Όσοι μπουν τώρα κρατούν μόνιμη έκπτωση.</p>
+          <div class="pr-billing" role="group" aria-label="Τρόπος χρέωσης">
+            <button type="button" data-pr-billing="year" aria-pressed="true">Ετήσια <span class="pr-save">−34%</span></button>
+            <button type="button" data-pr-billing="month" aria-pressed="false">Μηνιαία</button>
+          </div>
+        </div>
+
+        <div class="pr-grid">
+          <article class="pr-card">
+            <h3 class="pr-name">Σπόρος</h3>
+            <p class="pr-for">Για να το δοκιμάσεις ή για μια μικρή εκμετάλλευση.</p>
+            <div class="pr-price"><span class="pr-amount">0 €</span><span class="pr-per">για πάντα</span></div>
+            <p class="pr-note">Χωρίς κάρτα.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Έως 3 χωράφια</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Έξοδα, έσοδα και συγκομιδή</li>
+            </ul>
+            <a class="btn btn-outline" href="/app/?auth=signup">Ξεκίνα δωρεάν</a>
+          </article>
+
+          <article class="pr-card is-featured">
+            <span class="pr-flag">Δημοφιλές</span>
+            <h3 class="pr-name">Καλλιεργητής</h3>
+            <p class="pr-for">Για να ξέρεις τι σου αφήνει κάθε χωράφι, κάθε χρονιά.</p>
+            <div class="pr-price"><span class="pr-amount" data-year="39 €" data-month="4,90 €">39 €</span><span class="pr-per" data-year="/ χρόνο" data-month="/ μήνα">/ χρόνο</span></div>
+            <p class="pr-note" data-year="Περίπου 3,25 € τον μήνα." data-month="Ακύρωση όποτε θέλεις.">Περίπου 3,25 € τον μήνα.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Απεριόριστα χωράφια</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Σύγκριση χρονιών, κόστος ανά στρέμμα</li>
+            </ul>
+            <a class="btn btn-primary" href="/app/?auth=signup">Δοκίμασέ το δωρεάν</a>
+          </article>
+
+          <article class="pr-card">
+            <h3 class="pr-name">Συνεργάτης</h3>
+            <p class="pr-for">Για γεωπόνους, λογιστές και ομάδες παραγωγών.</p>
+            <div class="pr-price"><span class="pr-amount is-text">Κατόπιν επικοινωνίας</span></div>
+            <p class="pr-note">Ανάλογα με τον αριθμό των αγροτών.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Πολλοί αγρότες σε έναν λογαριασμό</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Πρόσβαση συνεργάτη</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact">Μίλα μαζί μας</a>
+          </article>
+        </div>
+
+        <p class="pr-foot">Θέλεις να δεις αναλυτικά τι περιλαμβάνει κάθε πακέτο; <a href="/pricing/">Δες τη σύγκριση και τις συχνές ερωτήσεις →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="how-panel">
+        <div class="how-head">
+          <div><p class="eyebrow">Πώς λειτουργεί</p><h2 id="how-title">Τρία βήματα. Καμία γραφειοκρατία.</h2></div>
+          <p class="how-lede">Από την πρώτη κίνηση μέχρι την εικόνα της χρονιάς, χωρίς περιττές φόρμες και χωρίς χαμένα χαρτάκια.</p>
+        </div>
+        <div class="how-steps">
+          <div class="how-step"><span class="how-num">01</span><h3>Καταγράφεις</h3><p>Από το κινητό, στο χωράφι. Έξοδο, έσοδο ή συγκομιδή σε τρία κλικ.</p></div>
+          <div class="how-step"><span class="how-num">02</span><h3>Οργανώνεις</h3><p>Κάθε κίνηση πάει αυτόματα στο σωστό χωράφι και στην κατηγορία της.</p></div>
+          <div class="how-step"><span class="how-num">03</span><h3>Αποφασίζεις</h3><p>Βλέπεις πού κερδίζεις και πού χάνεις, πριν κλείσει η χρονιά.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="shell about-grid">
+      <div class="about-copy">
+        <p class="eyebrow">Σχετικά με εμάς</p>
+        <h2 id="about-title">Ξεκίνησε από το τετράδιο του πατέρα μου.</h2>
+        <p>Εκεί έγραφε χωράφια, κιλά, τιμές, εργασίες και έξοδα. Όλα ήταν γραμμένα, αλλά κάθε απάντηση ήθελε ψάξιμο και πράξεις. Φτιάξαμε το Stremma στην Πέλλα για να μείνει η συνήθεια και να φύγει ο κόπος.</p>
+        <div class="principles">
+          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Απλότητα με όρια</strong><p>Κάθε οθόνη έχει έναν σκοπό. Αν δεν βοηθάει στη δουλειά, δεν ανήκει εδώ.</p></div></div>
+          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Σεβασμός στον χρόνο</strong><p>Καταγραφή σε τρία κλικ, χωρίς περιττές φόρμες και χωρίς εκπαίδευση.</p></div></div>
+          <div class="principle"><span class="principle-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Τα δεδομένα σου, δικά σου</strong><p>Τοπική αποθήκευση και καθαρή εξαγωγή. Χωρίς κλειδώματα και χωρίς εκπλήξεις.</p></div></div>
+        </div>
+      </div>
+      <div class="farm-card">
+        <div class="farm-top"><span>Η ΕΚΜΕΤΑΛΛΕΥΣΗ ΣΟΥ</span><span class="farm-year">2026</span></div>
+        <div class="farm-map">
+          <svg viewBox="0 0 420 250" aria-hidden="true">
+            <g stroke="oklch(100% 0 0 / .07)" stroke-width="1"><path d="M60 0v250M120 0v250M180 0v250M240 0v250M300 0v250M360 0v250M0 50h420M0 100h420M0 150h420M0 200h420"/></g>
+            <path d="M40 40C95 25 150 40 165 80 178 116 145 150 95 150 45 150 22 112 40 40Z" fill="oklch(58% .16 145 / .8)" stroke="oklch(80% .12 150 / .9)" stroke-width="1.2"/>
+            <text x="58" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Ελιές Αγ. Παρασκευής</text>
+            <text x="58" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">4,2 στρ. · Ελιά</text>
+            <path d="M200 34C260 20 340 38 370 78 395 112 365 150 300 152 235 154 190 118 200 34Z" fill="oklch(52% .14 320 / .8)" stroke="oklch(78% .1 320 / .9)" stroke-width="1.2"/>
+            <text x="232" y="86" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Αμπέλι Κάμπου</text>
+            <text x="232" y="101" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">6,8 στρ. · Σταφύλι</text>
+            <path d="M70 168C130 150 250 152 310 170 360 185 360 225 300 232 230 240 120 238 70 220 35 208 38 180 70 168Z" fill="oklch(50% .11 85 / .8)" stroke="oklch(82% .1 85 / .9)" stroke-width="1.2"/>
+            <text x="115" y="200" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600">Σιτάρι Ράχης</text>
+            <text x="115" y="215" fill="oklch(90% .03 150)" font-family="IBM Plex Sans, sans-serif" font-size="8.5">12 στρ. · Σιτάρι</text>
+            <path d="M170 96C182 90 190 90 200 96M285 152C280 160 274 166 268 172" fill="none" stroke="oklch(100% 0 0 / .3)" stroke-width="1" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+        <div class="farm-stats">
+          <div class="farm-stat"><span>Χωράφια</span><strong>3</strong></div>
+          <div class="farm-stat"><span>Έκταση</span><strong>23 στρ.</strong></div>
+          <div class="farm-stat"><span>Καθαρό</span><strong>4.055 €</strong></div>
+        </div>
+        <p class="farm-quote">Λιγότερο χαρτί. Περισσότερη εικόνα.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="shell">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <h2 id="cta-title">Η επόμενη χρονιά να σε βρει οργανωμένο.</h2>
+          <p>Ξεκίνα δωρεάν και δες το πρώτο σου χωράφι σε λιγότερο από ένα λεπτό.</p>
+          <p class="cta-note">Χωρίς κάρτα · Δοκιμαστική έκδοση</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-lg" href="/app/?auth=signup">Ξεκίνα δωρεάν <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-outline-light btn-lg" href="/app/?auth=login">Σύνδεση</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="shell contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Επικοινωνία</p>
+        <h2 id="contact-title">Ας μιλήσουμε για την εκμετάλλευσή σου.</h2>
+        <p>Θέλεις να δεις πώς θα δουλέψει το Stremma στα δικά σου χωράφια; Ζήτησε μια δωρεάν παρουσίαση ή γράψε μας όποτε θέλεις.</p>
+        <div class="contact-list">
+          <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span>Email</span><a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a></div></div>
+          <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><span>Περιοχή</span><strong>Καλή, Πέλλας</strong></div></div>
+          <div class="contact-row"><span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><div><span>Δοκιμή</span><a href="/app/?auth=login">Άνοιξε την εφαρμογή</a></div></div>
+        </div>
+      </div>
+
+      <div class="callback-card">
+        <span class="callback-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Δωρεάν · χωρίς δέσμευση</span>
+        <h3>Ζήτησε μια δωρεάν παρουσίαση.</h3>
+        <p>Σε 15 λεπτά σου δείχνουμε πώς οργανώνει το Stremma τα έξοδα, τα έσοδα και τη συγκομιδή της δικής σου εκμετάλλευσης.</p>
+        <ol class="callback-steps">
+          <li><b>1</b><span><strong>Συμπληρώνεις</strong> τα στοιχεία σου, σε λιγότερο από ένα λεπτό.</span></li>
+          <li><b>2</b><span><strong>Επικοινωνούμε μαζί σου</strong> μέσα σε μία εργάσιμη, την ώρα που σε βολεύει.</span></li>
+          <li><b>3</b><span><strong>Το στήνουμε μαζί</strong>, με τα δικά σου χωράφια και τις καλλιέργειες.</span></li>
+        </ol>
+        <button class="btn btn-primary btn-lg btn-block" type="button" data-contact-open>Θέλω να με πάρετε τηλέφωνο <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <p class="callback-alt">ή γράψε μας στο <a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="cd-title" aria-describedby="cd-desc">
+    <div class="cd-head">
+      <div>
+        <p class="eyebrow">Επικοινωνία</p>
+        <h2 id="cd-title">Ας γνωριστούμε.</h2>
+      </div>
+      <button class="cd-close" type="button" data-contact-close aria-label="Κλείσιμο"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <form class="cd-form" id="contact-form" novalidate>
+      <p class="cd-desc" id="cd-desc">Συμπλήρωσε τα στοιχεία σου και θα επικοινωνήσουμε μαζί σου για να κλείσουμε την παρουσίαση. Τα πεδία με <span aria-hidden="true">*</span><span class="sr-only">αστερίσκο</span> είναι υποχρεωτικά.</p>
+
+      <div class="cd-body">
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-first">Όνομα <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-first" name="firstName" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="cf-first-err">
+            <p class="err" id="cf-first-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-last">Επίθετο <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-last" name="lastName" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="cf-last-err">
+            <p class="err" id="cf-last-err" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err" placeholder="onoma@example.gr">
+          <p class="err" id="cf-email-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-phone">Τηλέφωνο <span class="opt">(προαιρετικό)</span></label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="cf-phone-hint cf-phone-err" placeholder="69xx xxx xxx">
+          <p class="hint" id="cf-phone-hint">Αν το αφήσεις, σε καλούμε. Αλλιώς σου γράφουμε στο email.</p>
+          <p class="err" id="cf-phone-err" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Πότε σε βολεύει να σε καλέσουμε;</legend>
+          <div class="pick">
+            <label><input type="radio" name="time" value="any" checked><span>Οποτεδήποτε</span></label>
+            <label><input type="radio" name="time" value="morning"><span>Πρωί</span></label>
+            <label><input type="radio" name="time" value="noon"><span>Μεσημέρι</span></label>
+            <label><input type="radio" name="time" value="evening"><span>Απόγευμα</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Τι καλλιεργείς; <span class="opt">(προαιρετικό)</span></legend>
+          <div class="pick">
+            <label><input type="checkbox" name="crops" value="olives"><span>Ελιές</span></label>
+            <label><input type="checkbox" name="crops" value="vines"><span>Αμπέλι</span></label>
+            <label><input type="checkbox" name="crops" value="trees"><span>Δέντρα</span></label>
+            <label><input type="checkbox" name="crops" value="kiwi"><span>Ακτινίδια</span></label>
+            <label><input type="checkbox" name="crops" value="cereals"><span>Σιτηρά</span></label>
+            <label><input type="checkbox" name="crops" value="vegetables"><span>Λαχανικά</span></label>
+            <label><input type="checkbox" name="crops" value="other"><span>Άλλο</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-area">Περιοχή <span class="opt">(προαιρετικό)</span></label>
+            <input id="cf-area" name="area" type="text" autocomplete="address-level2" maxlength="80" placeholder="π.χ. Γιαννιτσά">
+          </div>
+          <div class="field">
+            <label for="cf-size">Περίπου στρέμματα <span class="opt">(προαιρετικό)</span></label>
+            <input id="cf-size" name="stremmata" type="text" inputmode="decimal" maxlength="8" placeholder="π.χ. 40">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-message">Κάτι που θέλεις να μας πεις; <span class="opt">(προαιρετικό)</span></label>
+          <textarea id="cf-message" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <!-- Παγίδα για bots: κρυμμένο πεδίο που ο άνθρωπος δεν βλέπει -->
+        <div class="hp" aria-hidden="true"><label for="cf-website">Ιστοσελίδα</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" name="consent" id="cf-consent" aria-describedby="cf-consent-err"><span>Συμφωνώ να επικοινωνήσετε μαζί μου γι' αυτό το αίτημα. Δες την <a href="/privacy/" target="_blank" rel="noopener">πολιτική απορρήτου</a>.</span></label>
+          <p class="err" id="cf-consent-err" hidden></p>
+        </div>
+        <p class="err cd-server-err" id="cf-server-err" role="alert" hidden></p>
+      </div>
+
+      <div class="cd-foot">
+        <button class="btn btn-outline" type="button" data-contact-close>Άκυρο</button>
+        <button class="btn btn-primary" type="submit" id="cf-submit">Στείλε το αίτημα <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </form>
+
+    <div class="cd-done" id="contact-done" hidden tabindex="-1">
+      <span class="cd-done-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 id="cd-done-title">Ευχαριστούμε, το λάβαμε!</h2>
+      <p><span data-done-how></span> <strong data-done-contact></strong>, συνήθως μέσα σε μία εργάσιμη.</p>
+      <p class="cd-done-small">Μέχρι τότε, μπορείς να ρίξεις μια ματιά στην εφαρμογή.</p>
+      <div class="cd-done-actions">
+        <a class="btn btn-outline" href="/app/?auth=signup">Δοκίμασε την εφαρμογή</a>
+        <button class="btn btn-primary" type="button" data-contact-close>Κλείσιμο</button>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="newsletter" id="newsletter" aria-labelledby="nl-title">
+    <div class="shell nl-grid">
+      <div class="nl-copy">
+        <p class="eyebrow nl-eyebrow">Newsletter</p>
+        <h2 id="nl-title">Τα νέα του Stremma, <span class="hl">απευθείας στο email σου.</span></h2>
+        <p>Νέες λειτουργίες της εφαρμογής, πρακτικές συμβουλές για να κρατάς τα οικονομικά της εκμετάλλευσής σου σε τάξη και ό,τι αλλάζει για τον αγρότη. Ένα χρήσιμο email τον μήνα, χωρίς περιττά μηνύματα.</p>
+      </div>
+
+      <div class="nl-card">
+        <form class="nl-form" id="nl-form" novalidate>
+          <div class="nl-fields">
+            <div class="field">
+              <label for="nl-email">Email</label>
+              <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="onoma@example.gr" required aria-describedby="nl-email-err">
+              <p class="err" id="nl-email-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="nl-name">Όνομα <span class="opt">(προαιρετικό)</span></label>
+              <input id="nl-name" name="name" type="text" autocomplete="given-name" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="nl-crop">Καλλιέργεια <span class="opt">(προαιρετικό)</span></label>
+              <input id="nl-crop" name="crop" type="text" maxlength="60" placeholder="π.χ. Ελιές">
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <label class="nl-consent">
+            <input type="checkbox" id="nl-consent" name="consent" aria-describedby="nl-consent-err">
+            <span>Θέλω να λαμβάνω το newsletter του Stremma. Θα λάβω email επιβεβαίωσης και μπορώ να διαγραφώ με ένα κλικ. <a href="/privacy/">Πολιτική απορρήτου</a>.</span>
+          </label>
+          <p class="err" id="nl-consent-err" role="alert"></p>
+          <p class="err nl-server-err" id="nl-server-err" role="alert"></p>
+
+          <button class="btn btn-primary nl-submit" type="submit" id="nl-submit">Θέλω να ενημερώνομαι <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </form>
+
+        <div class="nl-done" id="nl-done" hidden tabindex="-1">
+          <span class="nl-done-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div>
+            <p class="nl-done-title">Σχεδόν έτοιμο!</p>
+            <p>Σου στείλαμε email στο <strong data-nl-email></strong>. Πάτα «Επιβεβαίωση εγγραφής» μέσα σε αυτό για να ολοκληρωθεί η εγγραφή. Αν δεν το βρίσκεις, κοίτα και στα ανεπιθύμητα.</p>
+          </div>
+        </div>
+
+        <div class="nl-done" id="nl-confirmed" hidden tabindex="-1">
+          <span class="nl-done-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div>
+            <p class="nl-done-title">Η εγγραφή σου επιβεβαιώθηκε!</p>
+            <p>Ευχαριστούμε! Θα σου στέλνουμε ένα email τον μήνα. Μπορείς να διαγραφείς όποτε θέλεις από τον σύνδεσμο στο τέλος κάθε email.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Stremma — Αρχική">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+        <span class="brand-name">Stremma</span>
+      </a>
+      <p>Το ψηφιακό τεφτέρι του αγρότη. Για μικρές και μεσαίες εκμεταλλεύσεις.</p>
+      <a class="footer-mail" href="mailto:stremma.app@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>stremma.app@gmail.com</a>
+    </div>
+    <nav class="footer-nav" aria-label="Πλοήγηση υποσέλιδου">
+      <a href="#top">Αρχική</a>
+      <a href="#services">Υπηρεσίες</a>
+      <a href="/pricing/">Τιμές</a>
+      <a href="#about">Σχετικά με εμάς</a>
+      <a href="#contact">Επικοινωνία</a>
+      <a href="/privacy/">Απόρρητο</a>
+    </nav>
+     <div class="footer-actions">
+      <a class="btn btn-outline" href="/app/?auth=login">Σύνδεση</a>
+      <a class="btn btn-primary" href="/app/?auth=signup">Εγγραφή <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Stremma</span>
+    <span>Φτιαγμένο για την ελληνική ύπαιθρο.</span>
+    <a href="#top">Πίσω στην κορυφή <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const header = document.getElementById('site-header');
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const links = Array.from(document.querySelectorAll('[data-nav]'));
+
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+    const offset = window.scrollY + 220;
+    let active = 'top';
+     ['top', 'services', 'pricing', 'about', 'contact'].forEach(id => {
+      const section = document.getElementById(id);
+      if (section && section.offsetTop <= offset) active = id;
+    });
+    links.forEach(link => {
+      const on = link.dataset.nav === active;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const closeMenu = (focusButton) => {
+    if (!menu.classList.contains('is-open')) return;
+    menu.classList.remove('is-open');
+    menu.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Άνοιγμα μενού');
+    if (focusButton) menuBtn.focus();
+  };
+
+  menuBtn.addEventListener('click', () => {
+    const open = !menu.classList.contains('is-open');
+    menu.classList.toggle('is-open', open);
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
+    if (open) {
+      const first = menu.querySelector('a');
+      if (first) first.focus();
+    }
+  });
+
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu(true);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMenu(false);
+  });
+
+  // ---------- Φόρμα επικοινωνίας (αναδυόμενο παράθυρο) ----------
+  const dialog = document.getElementById('contact-dialog');
+  const form = document.getElementById('contact-form');
+  const done = document.getElementById('contact-done');
+  const submitBtn = document.getElementById('cf-submit');
+  const serverErr = document.getElementById('cf-server-err');
+  let opener = null;
+
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const PHONE_RE = /^(?:\+30|0030)?[26]\d{9}$/;
+  const fields = {
+    first: { input: document.getElementById('cf-first'), err: document.getElementById('cf-first-err'),
+      check: v => v.trim().length >= 2 ? '' : 'Γράψε το όνομά σου.' },
+    last: { input: document.getElementById('cf-last'), err: document.getElementById('cf-last-err'),
+      check: v => v.trim().length >= 2 ? '' : 'Γράψε το επίθετό σου.' },
+    email: { input: document.getElementById('cf-email'), err: document.getElementById('cf-email-err'),
+      check: v => !v.trim() ? 'Γράψε το email σου.' : EMAIL_RE.test(v.trim()) ? '' : 'Αυτό το email δεν φαίνεται σωστό (π.χ. onoma@example.gr).' },
+    phone: { input: document.getElementById('cf-phone'), err: document.getElementById('cf-phone-err'),
+      check: v => !v.trim() || PHONE_RE.test(v.replace(/[\s\-().]/g, '')) ? '' : 'Γράψε τηλέφωνο με 10 ψηφία (π.χ. 69xx xxx xxx) ή άφησέ το κενό.' },
+    consent: { input: document.getElementById('cf-consent'), err: document.getElementById('cf-consent-err'),
+      check: (_, el) => el.checked ? '' : 'Χρειαζόμαστε τη συγκατάθεσή σου για να επικοινωνήσουμε μαζί σου.' },
+  };
+  const show = (f, msg) => {
+    f.err.textContent = msg;
+    f.err.hidden = !msg;
+    if (msg) f.input.setAttribute('aria-invalid', 'true'); else f.input.removeAttribute('aria-invalid');
+  };
+  Object.values(fields).forEach(f => {
+    f.input.addEventListener(f.input.type === 'checkbox' ? 'change' : 'input', () => { if (!f.err.hidden) show(f, f.check(f.input.value, f.input)); });
+    if (f.input.type !== 'checkbox') f.input.addEventListener('blur', () => { if (f.input.value) show(f, f.check(f.input.value, f.input)); });
+  });
+
+  const openContact = (ev) => {
+    opener = ev.currentTarget;
+    form.hidden = false; done.hidden = true; serverErr.hidden = true;
+    dialog.showModal();
+    fields.first.input.focus();
+  };
+  document.querySelectorAll('[data-contact-open]').forEach(b => b.addEventListener('click', openContact));
+  dialog.addEventListener('click', ev => {
+    if (ev.target.closest('[data-contact-close]') || ev.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    serverErr.hidden = true;
+    let first = null;
+    Object.values(fields).forEach(f => { const m = f.check(f.input.value, f.input); show(f, m); if (m && !first) first = f.input; });
+    if (first) { first.focus(); return; }
+
+    const data = new FormData(form);
+    const payload = {
+      firstName: data.get('firstName').trim(),
+      lastName: data.get('lastName').trim(),
+      email: data.get('email').trim(),
+      phone: data.get('phone').trim(),
+      preferredTime: data.get('time'),
+      crops: data.getAll('crops'),
+      area: data.get('area').trim(),
+      stremmata: data.get('stremmata').trim(),
+      message: data.get('message').trim(),
+      website: data.get('website'), // παγίδα: πρέπει να είναι κενό
+      consent: fields.consent.input.checked,
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Αποστολή…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 400) {
+        // Ο server βρήκε λάθη: τα δείχνουμε κάτω από τα αντίστοιχα πεδία.
+        const problem = await res.json().catch(() => ({}));
+        const keyToField = { firstName: 'first', lastName: 'last', email: 'email', phone: 'phone', consent: 'consent' };
+        let firstBad = null;
+        Object.entries(problem.errors || {}).forEach(([key, messages]) => {
+          const f = fields[keyToField[key]];
+          if (f) { show(f, messages[0]); if (!firstBad) firstBad = f.input; }
+        });
+        if (firstBad) { firstBad.focus(); return; }
+        throw new Error('validation');
+      }
+      if (res.status === 429) {
+        serverErr.textContent = 'Έστειλες πολλά αιτήματα σε λίγο χρόνο. Δοκίμασε ξανά σε 15 λεπτά ή γράψε μας στο stremma.app@gmail.com.';
+        serverErr.hidden = false;
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      done.querySelector('[data-done-how]').textContent = payload.phone ? 'Θα σε καλέσουμε στο' : 'Θα σου γράψουμε στο';
+      done.querySelector('[data-done-contact]').textContent = payload.phone || payload.email;
+      form.reset();
+      form.hidden = true; done.hidden = false; done.focus();
+    } catch {
+      serverErr.textContent = 'Το αίτημα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο ή γράψε μας στο stremma.app@gmail.com.';
+      serverErr.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Στείλε το αίτημα <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
+    }
+  });
+
+  // ---------- Newsletter (double opt-in μέσω Brevo) ----------
+  const nlForm = document.getElementById('nl-form');
+  const nlDone = document.getElementById('nl-done');
+  const nlConfirmed = document.getElementById('nl-confirmed');
+  const nlSubmit = document.getElementById('nl-submit');
+  const nlServerErr = document.getElementById('nl-server-err');
+  const NL_EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  const nlFields = {
+    email: { input: document.getElementById('nl-email'), err: document.getElementById('nl-email-err'),
+      check: el => !el.value.trim() ? 'Γράψε το email σου.'
+        : NL_EMAIL_RE.test(el.value.trim()) ? '' : 'Αυτό το email δεν φαίνεται σωστό (π.χ. onoma@example.gr).' },
+    consent: { input: document.getElementById('nl-consent'), err: document.getElementById('nl-consent-err'),
+      check: el => el.checked ? '' : 'Τσέκαρε το κουτάκι για να σε γράψουμε στο newsletter.' },
+  };
+  const nlShow = (f, msg) => {
+    f.err.textContent = msg;
+    if (msg) f.input.setAttribute('aria-invalid', 'true'); else f.input.removeAttribute('aria-invalid');
+  };
+  Object.values(nlFields).forEach(f => {
+    f.input.addEventListener(f.input.type === 'checkbox' ? 'change' : 'input', () => {
+      if (f.err.textContent) nlShow(f, f.check(f.input));
+    });
+  });
+
+  // Ο χρήστης γύρισε από το email επιβεβαίωσης (…/?newsletter=confirmed).
+  const params = new URLSearchParams(location.search);
+  if (params.get('newsletter') === 'confirmed') {
+    nlForm.hidden = true;
+    nlConfirmed.hidden = false;
+    document.getElementById('newsletter').scrollIntoView({ block: 'center' });
+    nlConfirmed.focus({ preventScroll: true });
+    // Καθαρίζουμε τη διεύθυνση, ώστε ένα refresh να μη δείχνει ξανά το μήνυμα.
+    params.delete('newsletter');
+    const rest = params.toString();
+    history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash);
+  }
+
+  nlForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    nlServerErr.textContent = '';
+    let firstBad = null;
+    Object.values(nlFields).forEach(f => {
+      const msg = f.check(f.input);
+      nlShow(f, msg);
+      if (msg && !firstBad) firstBad = f.input;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    const data = new FormData(nlForm);
+    const payload = {
+      email: data.get('email').trim(),
+      name: data.get('name').trim(),
+      crop: data.get('crop').trim(),
+      consent: nlFields.consent.input.checked,
+      website: data.get('website'), // παγίδα: πρέπει να είναι κενό
+    };
+
+    nlSubmit.disabled = true;
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 400) {
+        // Λάθη από τον server: κάτω από το email ή το κουτάκι, αλλιώς γενικό μήνυμα.
+        const problem = await res.json().catch(() => ({}));
+        const errors = problem.errors || {};
+        let shown = null;
+        if (errors.email) { nlShow(nlFields.email, errors.email[0]); shown = nlFields.email.input; }
+        if (errors.consent) { nlShow(nlFields.consent, errors.consent[0]); shown = shown || nlFields.consent.input; }
+        if (!shown) nlServerErr.textContent = Object.values(errors)[0]?.[0] || 'Έλεγξε τα στοιχεία σου.';
+        else shown.focus();
+        return;
+      }
+      if (res.status === 429) {
+        nlServerErr.textContent = 'Πολλές προσπάθειες σε λίγο χρόνο. Δοκίμασε ξανά σε 15 λεπτά.';
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      nlDone.querySelector('[data-nl-email]').textContent = payload.email;
+      nlForm.hidden = true;
+      nlDone.hidden = false;
+      nlDone.focus();
+    } catch {
+      nlServerErr.textContent = 'Η εγγραφή δεν ολοκληρώθηκε. Δοκίμασε ξανά σε λίγο.';
+    } finally {
+      nlSubmit.disabled = false;
+    }
+  });
+
+  // ---------- Τιμές: διακόπτης «Ετήσια / Μηνιαία» ----------
+  const prButtons = document.querySelectorAll('[data-pr-billing]');
+  prButtons.forEach(btn => btn.addEventListener('click', () => {
+    const mode = btn.dataset.prBilling; // "year" ή "month"
+    prButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('#pricing [data-year]').forEach(el => { el.textContent = el.dataset[mode]; });
+  }));
+
+})();
+</script>
+</body>
 </html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Πολιτική απορρήτου — Stremma</title>
+<meta name="description" content="Ποια δεδομένα κρατά το Stremma, γιατί, για πόσο καιρό και ποια δικαιώματα έχεις.">
+<meta name="theme-color" content="#f8fafc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Γραμματοσειρές: αρχεία στο Frontend/public/fonts (ίδιες με το landing) */
+@font-face{font-family:'IBM Plex Sans';font-weight:400 700;font-display:swap;src:url(/fonts/ibm-plex-sans-greek.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 700;font-display:swap;src:url(/fonts/ibm-plex-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+
+/* Ίδια χρώματα με το landing */
+:root{
+  color-scheme:light;
+  --bg:oklch(98% .005 250);
+  --surface:oklch(100% 0 0);
+  --fg:oklch(22% .02 240);
+  --muted:oklch(50% .018 240);
+  --muted-strong:oklch(43% .018 240);
+  --border:oklch(90% .008 240);
+  --border-strong:oklch(84% .012 240);
+  --accent-strong:oklch(45% .13 150);
+  --accent-ink:oklch(39% .11 150);
+  --accent-soft:oklch(96% .026 150);
+  --radius:16px;
+  --font:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shell:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.03em}
+a{color:var(--accent-ink);text-underline-offset:3px}
+a:hover{color:var(--accent-strong)}
+:focus-visible{outline:3px solid oklch(58% .16 145 / .55);outline-offset:3px;border-radius:6px}
+.icon{width:var(--is,20px);height:var(--is,20px);flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{width:min(100% - 48px,var(--shell));margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;background:var(--fg);color:#fff;padding:10px 14px;border-radius:10px;z-index:50}
+.skip:focus{top:12px;color:#fff}
+
+/* Κεφαλίδα */
+.site-header{position:sticky;top:0;z-index:20;background:oklch(98% .005 250 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand:hover{color:var(--fg)}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--accent-strong);color:#fff;display:grid;place-items:center}
+.brand-mark .icon{--is:21px}
+.brand-name{font-size:20px;font-weight:600;letter-spacing:-.035em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid var(--border-strong);border-radius:11px;background:oklch(100% 0 0 / .6);color:var(--fg);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .16s var(--ease),border-color .16s var(--ease)}
+.btn:hover{background:var(--surface);border-color:oklch(78% .012 240);color:var(--fg)}
+.btn .icon{--is:17px}
+
+/* Τίτλος */
+.intro{padding:56px 0 32px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
+.eyebrow .icon{--is:16px}
+.intro h1{font-size:clamp(36px,6vw,56px);margin-top:16px}
+.intro .lede{margin-top:14px;font-size:18px;color:var(--muted-strong);max-width:60ch}
+.updated{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+/* Με λίγα λόγια */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 48px;padding:0;list-style:none}
+.summary li{display:flex;gap:12px;align-items:flex-start;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:15px;line-height:1.5}
+.summary .tick{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.summary .tick .icon{--is:18px}
+.summary b{display:block;margin-bottom:2px}
+
+/* Περιεχόμενα + κείμενο */
+.layout{display:grid;grid-template-columns:1fr;gap:32px;padding-bottom:72px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.toc h2{font-size:14px;letter-spacing:0;color:var(--muted-strong);margin-bottom:8px}
+.toc ol{padding-left:22px;font-size:15px}
+.toc li{padding:3px 0}
+.toc a{text-decoration:none;color:var(--fg);display:inline-block;padding:4px 0}
+.toc a:hover{color:var(--accent-ink);text-decoration:underline}
+.doc{min-width:0}
+.doc section{padding:28px 0;border-top:1px solid var(--border)}
+.doc section:first-child{border-top:0;padding-top:0}
+.doc h2{font-size:24px;display:flex;gap:12px;align-items:baseline}
+.doc h2 .n{font-size:14px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:8px;padding:2px 8px;letter-spacing:0}
+.doc h3{font-size:17px;margin-top:18px;letter-spacing:-.01em}
+.doc p,.doc ul{margin-top:12px;max-width:70ch}
+.doc ul{padding-left:22px}
+.doc li{margin-top:6px}
+.doc li::marker{color:var(--accent-strong)}
+.note{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--accent-soft);border:1px solid oklch(90% .04 150);font-size:15px;max-width:70ch}
+
+/* Πίνακας cookies */
+.table-wrap{margin-top:16px;overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--border)}
+th{font-size:13px;font-weight:600;color:var(--muted-strong);background:oklch(98.5% .004 250)}
+tr:last-child td{border-bottom:0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:13px;background:oklch(96% .008 240);padding:2px 6px;border-radius:6px;white-space:nowrap}
+
+/* Δικαιώματα */
+.rights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;max-width:none}
+.rights li{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:15px;line-height:1.5}
+.rights b{display:block}
+
+.contact-card{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);max-width:70ch}
+.contact-card .icon{--is:22px;color:var(--accent-ink)}
+.contact-card a{font-weight:600}
+
+/* Υποσέλιδο */
+.site-footer{background:var(--surface);border-top:1px solid var(--border)}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px 0 30px;font-size:13px;color:var(--muted-strong)}
+.footer-row a{color:inherit}
+
+@media (min-width:960px){
+  .layout{grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
+  .toc{position:sticky;top:96px}
+}
+@media (max-width:640px){
+  .shell{width:min(100% - 36px,var(--shell))}
+  .header-row{height:64px}
+  .btn span{display:none}
+  .btn{padding:0 14px}
+  .intro{padding:36px 0 24px}
+  .intro .lede{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.site-header,.toc,.skip{display:none}.layout{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 20v-7"/><path d="M12 14c0-3.3 2.7-6 6-6h1v1c0 3.3-2.7 6-6 6h-1Z"/><path d="M12 16c0-2.8-2.2-5-5-5H6v1c0 2.8 2.2 5 5 5h1Z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15"/><path d="M11 5.5 4.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+
+<a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
+
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="brand" href="/" aria-label="Stremma — Αρχική">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+      <span class="brand-name">Stremma</span>
+    </a>
+    <a class="btn" href="/" aria-label="Πίσω στην αρχική"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Πίσω στην αρχική</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <div class="shell">
+    <div class="intro">
+      <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Απόρρητο</p>
+      <h1>Πολιτική απορρήτου</h1>
+      <p class="lede">Τα δεδομένα του χωραφιού σου είναι δικά σου. Εδώ εξηγούμε απλά τι κρατάμε, γιατί, για πόσο καιρό και τι δικαιώματα έχεις.</p>
+      <p class="updated">Τελευταία ενημέρωση: <time datetime="2026-12-09">9 Δεκεμβρίου 2026</time></p>
+    </div>
+
+    <ul class="summary" aria-label="Με λίγα λόγια">
+      <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Χωρίς διαφημίσεις</b>Δεν πουλάμε και δεν δίνουμε τα δεδομένα σου σε κανέναν.</span></li>
+      <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Μόνο απαραίτητα cookies</b>Μόνο για να μείνεις συνδεδεμένος. Κανένα cookie παρακολούθησης.</span></li>
+      <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Βλέπεις μόνο εσύ</b>Τα χωράφια και οι εγγραφές σου είναι ορατά μόνο στον λογαριασμό σου.</span></li>
+      <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Φεύγεις όποτε θέλεις</b>Ζητάς διαγραφή και σβήνουμε τον λογαριασμό και τα δεδομένα σου.</span></li>
+    </ul>
+
+    <div class="layout">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Περιεχόμενα</h2>
+        <ol>
+          <li><a href="#who">Ποιοι είμαστε</a></li>
+          <li><a href="#data">Ποια δεδομένα κρατάμε</a></li>
+          <li><a href="#why">Γιατί τα χρησιμοποιούμε</a></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#share">Ποιος άλλος τα βλέπει</a></li>
+          <li><a href="#keep">Για πόσο καιρό</a></li>
+          <li><a href="#security">Ασφάλεια</a></li>
+          <li><a href="#rights">Τα δικαιώματά σου</a></li>
+          <li><a href="#minors">Ανήλικοι</a></li>
+          <li><a href="#changes">Αλλαγές</a></li>
+        </ol>
+      </nav>
+
+      <article class="doc">
+        <section id="who" aria-labelledby="who-h">
+          <h2 id="who-h"><span class="n">1</span>Ποιοι είμαστε</h2>
+          <p>Το Stremma είναι ένα ψηφιακό τεφτέρι για αγρότες: καταγράφεις έξοδα, έσοδα και συγκομιδή για κάθε χωράφι σου.</p>
+          <p>Υπεύθυνος επεξεργασίας των δεδομένων (κατά τον Γενικό Κανονισμό Προστασίας Δεδομένων, ΓΚΠΔ / GDPR) είναι ο <b>Φώτης Ματζάρης</b>, δημιουργός του Stremma.</p>
+          <div class="contact-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <span>Για οτιδήποτε αφορά τα δεδομένα σου: <a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a></span>
+          </div>
+        </section>
+
+        <section id="data" aria-labelledby="data-h">
+          <h2 id="data-h"><span class="n">2</span>Ποια δεδομένα κρατάμε</h2>
+          <h3>Στοιχεία λογαριασμού</h3>
+          <ul>
+            <li><b>Ονοματεπώνυμο και email</b>, που δίνεις όταν κάνεις εγγραφή.</li>
+            <li><b>Κωδικός πρόσβασης</b>: δεν τον αποθηκεύουμε ποτέ ως κείμενο. Κρατάμε μόνο ένα κρυπτογραφικό «αποτύπωμα» (hash), από το οποίο ο κωδικός δεν μπορεί να ανακτηθεί.</li>
+            <li><b>Αν συνδεθείς με Google</b>: παίρνουμε από τη Google μόνο το email, το όνομά σου και έναν κωδικό αναγνώρισης του λογαριασμού σου. Δεν βλέπουμε ποτέ τον κωδικό σου στη Google, ούτε τις επαφές, τα email ή άλλα αρχεία σου.</li>
+            <li><b>Στοιχεία ασφαλείας</b>: πόσες αποτυχημένες προσπάθειες σύνδεσης έγιναν και, αν χρειαστεί, πότε κλειδώθηκε προσωρινά ο λογαριασμός.</li>
+          </ul>
+          <h3>Δεδομένα της εκμετάλλευσής σου</h3>
+          <ul>
+            <li>Τα χωράφια σου (όνομα ή τοποθεσία, καλλιέργεια, στρέμματα).</li>
+            <li>Ό,τι καταχωρείς: έξοδα, έσοδα, συγκομιδές, ποσά, ημερομηνίες και σημειώσεις.</li>
+          </ul>
+          <h3>Αν μας ζητήσεις παρουσίαση («Ας γνωριστούμε»)</h3>
+          <ul>
+            <li><b>Ονοματεπώνυμο, email και τηλέφωνο</b>, για να επικοινωνήσουμε μαζί σου.</li>
+            <li>Ό,τι άλλο επιλέξεις να μας πεις: την ώρα που σε βολεύει, τις καλλιέργειές σου, την περιοχή, τα στρέμματα και το μήνυμά σου.</li>
+          </ul>          
+      <h3>Αν γραφτείς στο newsletter</h3>
+      <ul>
+        <li><b>Το email σου</b> και, αν τα συμπληρώσεις, <b>το όνομά σου και την καλλιέργειά σου</b>.</li>
+        <li><b>Πότε επιβεβαίωσες την εγγραφή σου</b>, ως απόδειξη ότι το ζήτησες εσύ.</li>
+        <li><b>Στατιστικά αποστολής</b>: αν παραδόθηκε το κάθε email και, γενικά, αν ανοίχτηκε ή αν πατήθηκε κάποιος σύνδεσμός του. Τα χρησιμοποιούμε μόνο για να κάνουμε το newsletter πιο χρήσιμο.</li>
+      </ul>
+
+          <h3>Τεχνικά στοιχεία</h3>
+          <ul>
+            <li>Η διεύθυνση IP σου χρησιμοποιείται <b>μόνο στη μνήμη του διακομιστή</b>, για λίγα λεπτά, ώστε να περιορίζουμε τις επαναλαμβανόμενες προσπάθειες σύνδεσης και τις μαζικές υποβολές των φορμών. Δεν την αποθηκεύουμε στη βάση δεδομένων.</li>
+          </ul>
+          <p class="note">Στο site και στην εφαρμογή δεν χρησιμοποιούμε Google Analytics, Facebook Pixel ή άλλα εργαλεία παρακολούθησης. Δεν φτιάχνουμε προφίλ και δεν βγάζουμε αυτοματοποιημένες αποφάσεις για σένα.</p>
+        </section>
+
+        <section id="why" aria-labelledby="why-h">
+          <h2 id="why-h"><span class="n">3</span>Γιατί τα χρησιμοποιούμε</h2>
+          <ul>
+            <li><b>Για να λειτουργεί η υπηρεσία</b>: να έχεις λογαριασμό, να βλέπεις τα χωράφια και τις εγγραφές σου, να βγάζεις αναφορές. Νομική βάση: η εκτέλεση της σύμβασης μαζί σου (άρθρο 6 παρ. 1 β΄ ΓΚΠΔ).</li>
+            <li><b>Για την ασφάλεια του λογαριασμού σου</b>: όριο στις προσπάθειες σύνδεσης και προσωρινό κλείδωμα μετά από πολλές λάθος προσπάθειες. Νομική βάση: το έννομο συμφέρον μας να προστατεύουμε την υπηρεσία και τους χρήστες (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).</li>
+            <li><b>Για να σου απαντήσουμε</b> όταν μας ζητάς παρουσίαση από τη φόρμα «Ας γνωριστούμε» ή μας στέλνεις email. Νομική βάση: η συγκατάθεσή σου, που δίνεις τσεκάροντας το σχετικό κουτάκι (άρθρο 6 παρ. 1 α΄ ΓΚΠΔ).</li>
+            <li><b>Για να σου στέλνουμε το newsletter</b>, περίπου ένα email τον μήνα. 
+              Νομική βάση: η συγκατάθεσή σου (άρθρο 6 παρ. 1 α΄ ΓΚΠΔ), που δίνεις με το κουτάκι της φόρμας 
+              και επιβεβαιώνεις πατώντας τον σύνδεσμο στο email επιβεβαίωσης (double opt-in). 
+              Μπορείς να την ανακαλέσεις οποιαδήποτε στιγμή με τον σύνδεσμο «Διαγραφή» στο τέλος κάθε email.</li>
+          </ul>
+          <p>Δεν χρησιμοποιούμε τα δεδομένα σου για διαφημίσεις και δεν τα πουλάμε.</p>
+        </section>
+
+        <section id="cookies" aria-labelledby="cookies-h">
+          <h2 id="cookies-h"><span class="n">4</span>Cookies</h2>
+          <p>Χρησιμοποιούμε <b>μόνο απολύτως απαραίτητα cookies</b>, χωρίς τα οποία η σύνδεση δεν θα δούλευε. Γι' αυτό ο νόμος (άρθρο 4 παρ. 5 του ν. 3471/2006) δεν απαιτεί να σου ζητήσουμε συγκατάθεση, και δεν θα δεις «μπάρα cookies».</p>
+          <div class="table-wrap" role="region" aria-labelledby="cookies-h" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Όνομα</th><th scope="col">Τι κάνει</th><th scope="col">Διάρκεια</th></tr></thead>
+              <tbody>
+                <tr><td><code>stremma_auth</code></td><td>Σε κρατά συνδεδεμένο. Δεν διαβάζεται από JavaScript (HttpOnly).</td><td>14 ημέρες. Αν τσεκάρεις «κοινόχρηστο υπολογιστή», σβήνει όταν κλείσεις τον browser.</td></tr>
+                <tr><td><code>stremma_external</code></td><td>Κρατά προσωρινά την απάντηση της Google κατά τη σύνδεση με Google.</td><td>Έως 5 λεπτά</td></tr>
+                <tr><td><code>.AspNetCore.Correlation.*</code></td><td>Προστατεύει τη σύνδεση με Google από πλαστές απαντήσεις (CSRF).</td><td>Λίγα λεπτά, μόνο κατά τη σύνδεση</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="share" aria-labelledby="share-h">
+          <h2 id="share-h"><span class="n">5</span>Ποιος άλλος τα βλέπει</h2>
+          <ul>
+            <li><b>Η Google</b>, μόνο αν επιλέξεις «Συνέχεια με Google». Τότε ισχύει και η <a href="https://policies.google.com/privacy?hl=el" rel="noopener">πολιτική απορρήτου της Google</a>.</li>
+            <li><b>Το Brevo</b> (Sendinblue SAS, Παρίσι, Γαλλία), η υπηρεσία μέσω της οποίας στέλνονται τα email της φόρμας «Ας γνωριστούμε» και το newsletter, και όπου φυλάσσεται η λίστα των συνδρομητών. Επεξεργάζεται τα δεδομένα μόνο για λογαριασμό μας, εντός της Ευρωπαϊκής Ένωσης. Δες και την <a href="https://www.brevo.com/legal/privacypolicy/" rel="noopener">πολιτική απορρήτου του Brevo</a>.</li>
+            <li><b>Η Google (Gmail)</b>, όπου φτάνουν τα αιτήματα της φόρμας «Ας γνωριστούμε» και τα email που μας στέλνεις. Η Google μπορεί να επεξεργάζεται δεδομένα και εκτός ΕΕ, με τις εγγυήσεις του Πλαισίου Προστασίας Δεδομένων ΕΕ–ΗΠΑ (EU–US Data Privacy Framework).</li>
+            <li><b>Ο πάροχος φιλοξενίας</b> όπου τρέχει το Stremma, ο οποίος αποθηκεύει τα δεδομένα για λογαριασμό μας και δεσμεύεται με σύμβαση να μην τα χρησιμοποιεί για δικό του σκοπό. Τα δεδομένα φιλοξενούνται εντός της Ευρωπαϊκής Ένωσης.</li>
+            <li><b>Δημόσιες αρχές</b>, μόνο αν το επιβάλλει ο νόμος (π.χ. με εισαγγελική εντολή).</li>
+          </ul>
+          <p>Κανείς άλλος δεν έχει πρόσβαση. Ούτε άλλοι χρήστες του Stremma: κάθε λογαριασμός βλέπει μόνο τα δικά του δεδομένα.</p>
+        </section>
+
+        <section id="keep" aria-labelledby="keep-h">
+          <h2 id="keep-h"><span class="n">6</span>Για πόσο καιρό</h2>
+          <ul>
+            <li>Όσο υπάρχει ο λογαριασμός σου, κρατάμε τα δεδομένα του, για να τα βρίσκεις κάθε χρονιά.</li>
+            <li>Αν ζητήσεις διαγραφή, σβήνουμε τον λογαριασμό και όλα τα χωράφια και τις εγγραφές σου μέσα σε <b>30 ημέρες</b>, μαζί και από τα αντίγραφα ασφαλείας.</li>
+            <li>Τα αιτήματα της φόρμας «Ας γνωριστούμε» τα κρατάμε έως <b>12 μήνες</b> από την τελευταία επικοινωνία μας και μετά τα σβήνουμε. Αν δημιουργήσεις λογαριασμό, ισχύουν από εκεί και πέρα όσα γράφουμε για τον λογαριασμό.</li>
+            <li>Στο newsletter μένεις <b>μέχρι να διαγραφείς</b>. Αν δεν επιβεβαιώσεις την εγγραφή σου, σβήνουμε το email σου μέσα σε <b>30 ημέρες</b>.</li>
+            <li>Τα cookies διαρκούν όσο γράφει ο πίνακας της ενότητας 4.</li>
+          </ul>
+        </section>
+
+        <section id="security" aria-labelledby="security-h">
+          <h2 id="security-h"><span class="n">7</span>Ασφάλεια</h2>
+          <ul>
+            <li>Όλη η επικοινωνία γίνεται κρυπτογραφημένα (HTTPS).</li>
+            <li>Οι κωδικοί αποθηκεύονται μόνο ως hash.</li>
+            <li>Τα cookies σύνδεσης δεν είναι προσβάσιμα από scripts της σελίδας.</li>
+            <li>Μετά από πολλές λάθος προσπάθειες, ο λογαριασμός κλειδώνει προσωρινά.</li>
+            <li>Κάθε αίτημα ελέγχεται, ώστε να βλέπεις και να αλλάζεις μόνο τα δικά σου δεδομένα.</li>
+          </ul>
+          <p>Αν ποτέ συμβεί παραβίαση που σε αφορά, θα ενημερώσουμε εσένα και την Αρχή Προστασίας Δεδομένων, όπως ορίζει ο νόμος.</p>
+        </section>
+
+        <section id="rights" aria-labelledby="rights-h">
+          <h2 id="rights-h"><span class="n">8</span>Τα δικαιώματά σου</h2>
+          <p>Σύμφωνα με τον ΓΚΠΔ (άρθρα 15–21) μπορείς οποιαδήποτε στιγμή:</p>
+          <ul class="rights">
+            <li><b>Πρόσβαση</b>Να μάθεις ποια δεδομένα σου κρατάμε.</li>
+            <li><b>Διόρθωση</b>Να διορθώσεις ό,τι είναι λάθος.</li>
+            <li><b>Διαγραφή</b>Να σβήσουμε τον λογαριασμό και τα δεδομένα σου.</li>
+            <li><b>Φορητότητα</b>Να πάρεις τα δεδομένα σου σε αρχείο (π.χ. CSV) για να τα πας αλλού.</li>
+            <li><b>Περιορισμός</b>Να «παγώσουμε» προσωρινά τη χρήση τους.</li>
+            <li><b>Εναντίωση</b>Να αντιταχθείς σε χρήση που βασίζεται στο έννομο συμφέρον μας.</li>
+            <li><b>Ανάκληση συγκατάθεσης</b>Να ανακαλέσεις όποτε θέλεις τη συγκατάθεσή σου, π.χ. με τον σύνδεσμο «Διαγραφή» του newsletter. Η ανάκληση δεν επηρεάζει ό,τι έγινε νόμιμα πριν από αυτήν.</li>
+          </ul>
+          <p>Στείλε μας email στο <a href="mailto:stremma.app@gmail.com">stremma.app@gmail.com</a> από τη διεύθυνση του λογαριασμού σου ή από το email με το οποίο μας έγραψες. Θα σου απαντήσουμε το αργότερο σε <b>έναν μήνα</b>, χωρίς χρέωση.</p>
+          <p>Αν πιστεύεις ότι δεν σεβαστήκαμε τα δικαιώματά σου, μπορείς να κάνεις καταγγελία στην <b>Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα</b> (Κηφισίας 1-3, 115 23 Αθήνα, <a href="https://www.dpa.gr" rel="noopener">www.dpa.gr</a>).</p>
+        </section>
+
+        <section id="minors" aria-labelledby="minors-h">
+          <h2 id="minors-h"><span class="n">9</span>Ανήλικοι</h2>
+          <p>Το Stremma απευθύνεται σε επαγγελματίες και ενήλικες. Δεν δημιουργούμε εν γνώσει μας λογαριασμούς για άτομα κάτω των 15 ετών.</p>
+        </section>
+
+        <section id="changes" aria-labelledby="changes-h">
+          <h2 id="changes-h"><span class="n">10</span>Αλλαγές σε αυτή την πολιτική</h2>
+          <p>Αν αλλάξει κάτι σημαντικό, όπως ένα νέο είδος δεδομένων ή ένας νέος συνεργάτης, θα ενημερώσουμε αυτή τη σελίδα και την ημερομηνία στην κορυφή. Θα σε ειδοποιήσουμε και μέσα στην εφαρμογή πριν ισχύσει η αλλαγή.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <span>© 2026 Stremma</span>
+    <span><a href="/">Αρχική</a> · <a href="/app/">Σύνδεση</a></span>
+  </div>
+</footer>
+</body>
+</html>
