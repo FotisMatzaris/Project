@@ -643,6 +643,14 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
   .pr-billing button{flex:1;justify-content:center}
 }
 
+/* ---------- Footer: email + Εγγραφή ---------- */
+.footer-mail{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none}
+.footer-mail .icon{--is:18px;color:var(--accent-strong)}
+.footer-mail:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.footer-actions{gap:10px;flex-wrap:wrap}
+@media (max-width:640px){
+  .footer-actions .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -1138,6 +1146,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
         <span class="brand-name">Stremma</span>
       </a>
       <p>Το ψηφιακό τεφτέρι του αγρότη. Για μικρές και μεσαίες εκμεταλλεύσεις.</p>
+      <a class="footer-mail" href="mailto:stremma.app@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>stremma.app@gmail.com</a>
     </div>
     <nav class="footer-nav" aria-label="Πλοήγηση υποσέλιδου">
       <a href="#top">Αρχική</a>
@@ -1147,8 +1156,9 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
       <a href="#contact">Επικοινωνία</a>
       <a href="/privacy/">Απόρρητο</a>
     </nav>
-    <div class="footer-actions">
-      <a class="btn btn-outline" href="/app/?auth=login">Σύνδεση <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+     <div class="footer-actions">
+      <a class="btn btn-outline" href="/app/?auth=login">Σύνδεση</a>
+      <a class="btn btn-primary" href="/app/?auth=signup">Εγγραφή <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
   <div class="shell footer-bottom">
