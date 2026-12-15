@@ -13,14 +13,15 @@ public static class FieldEndpoints
     {
         var group = app.MapGroup("/api/fields").WithTags("Fields").RequireAuthorization();
 
-        // Λίστα των χωραφιών του συνδεδεμένου χρήστη
-        group.MapGet("/", async (ClaimsPrincipal user, AppDbContext db) =>
+        // Λίστα των χωραφιών του συνδεδεμένου χρήστη.
+        // Κανονικά μόνο τα ενεργά. Με ?includeArchived=true και τα αρχειοθετημένα (για τις αναφορές).
+        group.MapGet("/", async (bool? includeArchived, ClaimsPrincipal user, AppDbContext db) =>
         {
             var userId = GetUserId(user);
-            return Results.Ok(await db.Fields.AsNoTracking()
-                .Where(f => f.UserId == userId)
-                .OrderBy(f => f.Id)
-                .ToListAsync());
+            var query = db.Fields.AsNoTracking().Where(f => f.UserId == userId);
+            if (includeArchived != true) query = query.Where(f => f.ArchivedAt == null);
+
+            return Results.Ok(await query.OrderBy(f => f.Id).ToListAsync());
         });
 
         // Ένα χωράφι
@@ -69,12 +70,46 @@ public static class FieldEndpoints
             return Results.Ok(field);
         });
 
-        // Διαγραφή
+        // Αρχειοθέτηση (π.χ. το χωράφι πουλήθηκε). Οι καταχωρήσεις του μένουν για τις αναφορές.
+        group.MapPost("/{id:int}/archive", async (int id, ClaimsPrincipal user, AppDbContext db) =>
+        {
+            var userId = GetUserId(user);
+            var field = await db.Fields.FirstOrDefaultAsync(f => f.Id == id && f.UserId == userId);
+            if (field is null) return Results.NotFound();
+
+            field.ArchivedAt ??= DateTime.UtcNow;
+            await db.SaveChangesAsync();
+            return Results.Ok(field);
+        });
+
+        // Επαναφορά από το αρχείο
+        group.MapPost("/{id:int}/restore", async (int id, ClaimsPrincipal user, AppDbContext db) =>
+        {
+            var userId = GetUserId(user);
+            var field = await db.Fields.FirstOrDefaultAsync(f => f.Id == id && f.UserId == userId);
+            if (field is null) return Results.NotFound();
+
+            field.ArchivedAt = null;
+            await db.SaveChangesAsync();
+            return Results.Ok(field);
+        });
+
+        // Οριστική διαγραφή: μόνο αν το χωράφι δεν έχει καταχωρήσεις (π.χ. γράφτηκε κατά λάθος).
         group.MapDelete("/{id:int}", async (int id, ClaimsPrincipal user, AppDbContext db) =>
         {
             var userId = GetUserId(user);
             var field = await db.Fields.FirstOrDefaultAsync(f => f.Id == id && f.UserId == userId);
             if (field is null) return Results.NotFound();
+
+            if (await db.Entries.AnyAsync(e => e.FieldId == id))
+            {
+                return Results.ValidationProblem(
+                    new Dictionary<string, string[]>
+                    {
+                        ["field"] = new[] { "Το χωράφι έχει έσοδα/έξοδα. Αρχειοθέτησέ το αντί να το διαγράψεις." }
+                    },
+                    statusCode: StatusCodes.Status409Conflict);
+            }
 
             db.Fields.Remove(field);
             await db.SaveChangesAsync();
