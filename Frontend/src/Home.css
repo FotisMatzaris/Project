@@ -1,25 +1,35 @@
 /* Αρχική σελίδα: υπόλοιπο, έσοδα/έξοδα, κατηγορίες, πρόσφατες κινήσεις.
    Χρησιμοποιεί και κοινά στυλ από το App.css (.page, .page-band, .card, .card-head). */
 .page-alert {
-  width: min(100% - 32px, 1200px);
+  width: min(100% - 32px, 1500px);
   margin: 20px auto 0;
 }
 
 /* ---------- Υπόλοιπο μέσα στη μπάντα ---------- */
+/* Όπως στο πρωτότυπο: όχι κουτί, αλλά δεύτερη «στήλη» της μπάντας με λεπτή γραμμή. */
 .balance {
   display: grid;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid oklch(100% 0 0 / 0.12);
-  border-radius: 16px;
-  background: oklch(100% 0 0 / 0.07);
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid oklch(100% 0 0 / 0.13);
 }
 
+/* Μεγάλο ποσό με την κανονική γραμματοσειρά (IBM Plex Sans), έντονο και «σφιχτό». */
 .balance-amount {
-  font-family: var(--mono);
-  font-size: clamp(30px, 6vw, 40px);
+  font-family: var(--font);
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-amount small {
+  margin-left: 2px;
+  color: oklch(86% 0.03 150);
+  font-size: 24px;
   font-weight: 500;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .balance-amount.is-negative {
@@ -49,6 +59,77 @@
   gap: 12px;
   color: oklch(86% 0.03 150);
   font-size: 13px;
+}
+
+/* ---------- Γρήγορα κουμπιά κάτω από τη μπάντα ---------- */
+/* Η μπάντα έχει μεγάλο κενό κάτω (padding-bottom) και τα κουμπιά ανεβαίνουν
+   με αρνητικό margin, ώστε να «πατάνε» πάνω στο πράσινο. */
+.page-band.home-band {
+  padding-bottom: 64px;
+}
+
+.quick {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  /* -(30px επικάλυψη + 20px το κενό ανάμεσα στα κομμάτια της σελίδας) */
+  margin-top: -50px;
+  padding: 0 12px;
+}
+
+.quick-btn {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 26px -16px oklch(22% 0.04 150 / 0.5);
+  color: var(--fg);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s;
+}
+
+.quick-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+
+.quick-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.quick-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+.quick-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.quick-out {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+}
+
+.quick-in {
+  background: var(--income-soft);
+  color: var(--income);
 }
 
 /* ---------- Διάταξη ---------- */
@@ -109,9 +190,19 @@
 }
 
 .tile strong {
-  font-family: var(--mono);
-  font-size: clamp(19px, 3vw, 24px);
+  font-family: var(--font);
+  font-size: clamp(24px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile strong small {
+  margin-left: 1px;
+  font-size: 0.65em;
   font-weight: 500;
+  opacity: 0.8;
 }
 
 .tile-in strong {
@@ -289,7 +380,19 @@
 /* ---------- Μεγαλύτερες οθόνες ---------- */
 @media (min-width: 640px) {
   .page-alert {
-    width: min(100% - 48px, 1200px);
+    width: min(100% - 48px, 1500px);
+  }
+
+  /* Μπάντα σε δύο στήλες: χαιρετισμός αριστερά, υπόλοιπο δεξιά με κάθετη γραμμή. */
+  .page-band.home-band {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .balance {
+    padding: 0 0 0 28px;
+    border-top: 0;
+    border-left: 1px solid oklch(100% 0 0 / 0.13);
   }
 
   .entry-amount {
@@ -297,11 +400,31 @@
   }
 }
 
-@media (min-width: 1100px) {
-  .home-band {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+@media (min-width: 960px) {
+  .page-alert {
+    width: min(100% - 64px, 1500px);
   }
 
+  .page-band.home-band {
+    padding-bottom: 76px;
+  }
+
+  /* Στον υπολογιστή: κουμπιά οριζόντια (εικονίδιο αριστερά), σταθερό πλάτος. */
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 210px));
+    padding: 0 24px;
+  }
+
+  .quick-btn {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+}
+
+@media (min-width: 1100px) {
   .home-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }

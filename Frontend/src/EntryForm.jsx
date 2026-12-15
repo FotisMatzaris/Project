@@ -4,9 +4,9 @@ import { CATEGORY_LABELS, todayIso } from './entries'
 import './EntryForm.css'
 
 // Αρχικές τιμές της φόρμας: κενή για νέα καταχώρηση, γεμάτη για επεξεργασία.
-function initialForm(entry) {
+function initialForm(entry, kind) {
   if (!entry) {
-    return { kind: 'Expense', amount: '', date: todayIso(), category: '', fieldId: '', note: '' }
+    return { kind, amount: '', date: todayIso(), category: '', fieldId: '', note: '' }
   }
   return {
     kind: entry.kind,
@@ -20,10 +20,10 @@ function initialForm(entry) {
 
 // Παράθυρο «Νέα καταχώρηση» / «Επεξεργασία». Το App το εμφανίζει μόνο όταν χρειάζεται,
 // οπότε κάθε φορά που ανοίγει ξεκινάει με καθαρές τιμές.
-function EntryForm({ entry, fields, onClose, onSaved, onDeleted }) {
+function EntryForm({ entry, kind = 'Expense', fields, onClose, onSaved, onDeleted }) {
   const dialog = useRef(null)
   const amountInput = useRef(null)
-  const [form, setForm] = useState(() => initialForm(entry))
+  const [form, setForm] = useState(() => initialForm(entry, kind))
   const [errors, setErrors] = useState({})
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)

@@ -23,6 +23,19 @@ export const categoryLabel = (kind, code) => CATEGORY_LABELS[kind]?.[code] ?? co
 export const eur = (n) =>
   n.toLocaleString('el-GR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 })
 
+// Χωρίζει ένα ποσό για μεγάλη εμφάνιση: 2879.5 -> { main: '2.879', rest: ',50 €' }
+// Το «main» γράφεται μεγάλο και το «rest» (λεπτά και €) μικρότερο, όπως στο πρωτότυπο.
+export function splitEur(n) {
+  const text = n.toLocaleString('el-GR', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+  const cut = text.indexOf(',')
+  return { main: text.slice(0, cut), rest: text.slice(cut) }
+}
+
 // Ημερομηνία "2026-12-10" -> "10 Δεκ 2026"
 export const shortDate = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('el-GR', {

@@ -1,4 +1,4 @@
-import { categoryLabel, eur, shortDate, totals } from './entries'
+import { categoryLabel, eur, shortDate, splitEur, totals } from './entries'
 import './Home.css'
 
 // «Καλημέρα» το πρωί, «Καλησπέρα» μετά το μεσημέρι.
@@ -17,6 +17,17 @@ function Arrow({ up }) {
     <svg className="home-icon" viewBox="0 0 24 24" aria-hidden="true">
       {up ? <path d="M7 17 17 7M9 7h8v8" /> : <path d="M17 7 7 17M15 17H7V9" />}
     </svg>
+  )
+}
+
+// Μεγάλο ποσό: τα ευρώ μεγάλα, τα λεπτά και το € μικρότερα (π.χ. 2.879 ,50 €).
+function BigEur({ value }) {
+  const { main, rest } = splitEur(value)
+  return (
+    <>
+      {main}
+      <small>{rest}</small>
+    </>
   )
 }
 
@@ -65,7 +76,9 @@ function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
 
         <div className="balance">
           <span className="eyebrow">Καθαρό αποτέλεσμα {year}</span>
-          <strong className={`balance-amount${net < 0 ? ' is-negative' : ''}`}>{eur(net)}</strong>
+          <strong className={`balance-amount${net < 0 ? ' is-negative' : ''}`}>
+            <BigEur value={net} />
+          </strong>
           <div
             className={`balance-bar${hasMoney ? '' : ' is-empty'}`}
             role="img"
@@ -89,6 +102,22 @@ function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
         </svg>
       </header>
 
+      {/* Γρήγορα κουμπιά: «πατάνε» πάνω στο κάτω μέρος της μπάντας, όπως στο πρωτότυπο. */}
+      <div className="quick" role="group" aria-label="Γρήγορη καταχώρηση">
+        <button type="button" className="quick-btn" onClick={() => onNewEntry('Expense')}>
+          <span className="quick-icon quick-out">
+            <Arrow up />
+          </span>
+          Έξοδο
+        </button>
+        <button type="button" className="quick-btn" onClick={() => onNewEntry('Income')}>
+          <span className="quick-icon quick-in">
+            <Arrow />
+          </span>
+          Έσοδο
+        </button>
+      </div>
+
       <div className="home-grid">
         <div className="home-col">
           <div className="tiles">
@@ -97,7 +126,9 @@ function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
                 <Arrow />
               </span>
               <span className="tile-label">Έσοδα {year}</span>
-              <strong>{eur(income)}</strong>
+              <strong>
+                <BigEur value={income} />
+              </strong>
               <span className="tile-sub">
                 {incomeCount} {incomeCount === 1 ? 'καταχώρηση' : 'καταχωρήσεις'}
               </span>
@@ -107,7 +138,9 @@ function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
                 <Arrow up />
               </span>
               <span className="tile-label">Έξοδα {year}</span>
-              <strong>{eur(expense)}</strong>
+              <strong>
+                <BigEur value={expense} />
+              </strong>
               <span className="tile-sub">
                 {expenseCount} {expenseCount === 1 ? 'καταχώρηση' : 'καταχωρήσεις'}
               </span>
@@ -166,7 +199,7 @@ function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
           ) : recent.length === 0 ? (
             <div className="entry-empty">
               <p className="muted">Δεν έχεις ακόμα καταχωρήσεις.</p>
-              <button type="button" onClick={onNewEntry}>
+              <button type="button" onClick={() => onNewEntry('Expense')}>
                 + Πρόσθεσε την πρώτη
               </button>
             </div>
