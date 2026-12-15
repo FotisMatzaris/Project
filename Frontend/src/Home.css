@@ -192,16 +192,43 @@
 }
 
 .entry-list li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 
 .entry-list li:first-child {
   border-top: 0;
+}
+
+/* Η γραμμή είναι κουμπί: ακυρώνουμε το πράσινο στυλ των κουμπιών. */
+.entry-row-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 0;
+  margin: 0 -8px;
+  padding: 12px 8px;
+  width: calc(100% + 16px);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.entry-row-btn:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.entry-empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.entry-empty p {
+  margin: 0;
 }
 
 .entry-icon {

@@ -61,7 +61,7 @@ function NavLinks({ route }) {
 
 // Ο «σκελετός» της εφαρμογής: πράσινη πλαϊνή μπάρα (υπολογιστής) ή πράσινη μπάρα επάνω (κινητό),
 // και δεξιά/κάτω το περιεχόμενο της σελίδας (children).
-function AppShell({ user, onLogout, fields, route, onNewField, children }) {
+function AppShell({ user, onLogout, fields, route, onNewEntry, children }) {
   const total = fields.reduce((sum, f) => sum + f.sizeInStremmata, 0)
 
   return (
@@ -78,8 +78,8 @@ function AppShell({ user, onLogout, fields, route, onNewField, children }) {
           <NavLinks route={route} />
         </nav>
 
-        <button type="button" className="shell-cta" onClick={onNewField}>
-          + Νέο χωράφι
+        <button type="button" className="shell-cta" onClick={onNewEntry}>
+          + Νέα καταχώρηση
         </button>
 
         {fields.length > 0 && (
@@ -142,6 +142,14 @@ function AppShell({ user, onLogout, fields, route, onNewField, children }) {
       {/* Στο κινητό το μενού είναι μια μπάρα στο κάτω μέρος της οθόνης. */}
       <nav className="shell-tabbar" aria-label="Κύριο μενού">
         <NavLinks route={route} />
+        <button
+          type="button"
+          className="shell-fab"
+          onClick={onNewEntry}
+          aria-label="Νέα καταχώρηση"
+        >
+          +
+        </button>
       </nav>
     </div>
   )

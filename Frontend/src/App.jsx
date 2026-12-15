@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getEntries, getFields } from './api'
 import AppShell from './AppShell.jsx'
+import EntryForm from './EntryForm.jsx'
+import { sortEntries } from './entries'
 import FieldsPage from './FieldsPage.jsx'
 import HomePage from './HomePage.jsx'
 import { useRoute } from './route'
@@ -14,7 +16,8 @@ function App({ user, onLogout, notice }) {
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [focusSignal, setFocusSignal] = useState(0)
+  // Το παράθυρο καταχώρησης: null = κλειστό, { entry: null } = νέα, { entry: {...} } = επεξεργασία.
+  const [sheet, setSheet] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -38,10 +41,15 @@ function App({ user, onLogout, notice }) {
   // Στη λίστα και στην πλαϊνή μπάρα φαίνονται μόνο τα ενεργά χωράφια.
   const activeFields = fields.filter((f) => !f.archivedAt)
 
-  // «+ Νέο χωράφι»: πάει στη σελίδα Χωράφια και ζητάει κέρσορα στο όνομα.
-  function startNewField() {
-    window.location.hash = '#/fields'
-    setFocusSignal((n) => n + 1)
+  // Μετά την αποθήκευση: αντικαθιστούμε (επεξεργασία) ή προσθέτουμε (νέα), και ξαναταξινομούμε.
+  function handleSaved(saved) {
+    setEntries((prev) => sortEntries([...prev.filter((e) => e.id !== saved.id), saved]))
+    setSheet(null)
+  }
+
+  function handleDeleted(id) {
+    setEntries((prev) => prev.filter((e) => e.id !== id))
+    setSheet(null)
   }
 
   return (
@@ -50,7 +58,7 @@ function App({ user, onLogout, notice }) {
       onLogout={onLogout}
       fields={activeFields}
       route={route}
-      onNewField={startNewField}
+      onNewEntry={() => setSheet({ entry: null })}
     >
       {(notice || error) && (
         <p className="alert page-alert" role="alert">
@@ -59,14 +67,26 @@ function App({ user, onLogout, notice }) {
       )}
 
       {route === 'fields' ? (
-        <FieldsPage
-          fields={activeFields}
-          setFields={setFields}
-          loading={loading}
-          focusSignal={focusSignal}
-        />
+        <FieldsPage fields={fields} setFields={setFields} entries={entries} loading={loading} />
       ) : (
-        <HomePage user={user} entries={entries} fields={fields} loading={loading} />
+        <HomePage
+          user={user}
+          entries={entries}
+          fields={fields}
+          loading={loading}
+          onEditEntry={(entry) => setSheet({ entry })}
+          onNewEntry={() => setSheet({ entry: null })}
+        />
+      )}
+
+      {sheet && (
+        <EntryForm
+          entry={sheet.entry}
+          fields={fields}
+          onClose={() => setSheet(null)}
+          onSaved={handleSaved}
+          onDeleted={handleDeleted}
+        />
       )}
     </AppShell>
   )

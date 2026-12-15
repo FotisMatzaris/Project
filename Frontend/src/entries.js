@@ -43,3 +43,15 @@ export function totals(entries) {
   }
   return { income: income / 100, expense: expense / 100, net: (income - expense) / 100 }
 }
+
+// Σημερινή ημερομηνία ως "2026-12-15", με την ώρα του υπολογιστή του χρήστη (όχι UTC).
+export function todayIso() {
+  const d = new Date()
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${mm}-${dd}`
+}
+
+// Ίδια σειρά με το backend: πιο πρόσφατη ημερομηνία πρώτα, και μετά το πιο πρόσφατο id.
+export const sortEntries = (list) =>
+  [...list].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)

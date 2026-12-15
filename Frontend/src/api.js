@@ -72,6 +72,12 @@ export const createField = (field) => post(FIELDS, field)
 export const updateField = (id, field) =>
   request(`${FIELDS}/${id}`, { method: 'PUT', body: JSON.stringify(field) })
 export const deleteField = (id) => request(`${FIELDS}/${id}`, { method: 'DELETE' })
+export const archiveField = (id) => post(`${FIELDS}/${id}/archive`)
+export const restoreField = (id) => post(`${FIELDS}/${id}/restore`)
 
 // Καταχωρήσεις (έσοδα / έξοδα)
 export const getEntries = () => request(ENTRIES)
+export const createEntry = (entry) => post(ENTRIES, entry)
+export const updateEntry = (id, entry) =>
+  request(`${ENTRIES}/${id}`, { method: 'PUT', body: JSON.stringify(entry) })
+export const deleteEntry = (id) => request(`${ENTRIES}/${id}`, { method: 'DELETE' })

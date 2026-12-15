@@ -24,7 +24,7 @@ function clearGoogleParam() {
   const url = new URL(window.location.href)
   if (!url.searchParams.has('google')) return
   url.searchParams.delete('google')
-  window.history.replaceState(null, '', url.pathname + url.search)
+  window.history.replaceState(null, '', url.pathname + url.search + url.hash)
 }
 
 // Αποφασίζει τι βλέπει ο χρήστης: την κάρτα σύνδεσης ή την εφαρμογή.
@@ -62,7 +62,8 @@ function AuthGate() {
   }, [])
 
   function enter(me) {
-    window.history.replaceState(null, '', '/app/') // φεύγει το ?auth=login
+    // Φεύγει το ?auth=login, αλλά μένει το # (π.χ. #/fields), ώστε το F5 να σε κρατάει στην ίδια σελίδα.
+    window.history.replaceState(null, '', '/app/' + window.location.hash)
     setMessage('')
     setUser(me)
     setStatus('user')

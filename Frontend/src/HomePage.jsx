@@ -21,7 +21,7 @@ function Arrow({ up }) {
 }
 
 // Αρχική σελίδα: υπόλοιπο της χρονιάς, έσοδα/έξοδα, πρόσφατες κινήσεις, έξοδα ανά κατηγορία.
-function HomePage({ user, entries, fields, loading }) {
+function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
   const year = new Date().getFullYear()
   const yearEntries = entries.filter((e) => e.date.startsWith(String(year)))
   const { income, expense, net } = totals(yearEntries)
@@ -164,25 +164,37 @@ function HomePage({ user, entries, fields, loading }) {
           {loading ? (
             <p className="muted">Φόρτωση…</p>
           ) : recent.length === 0 ? (
-            <p className="muted">Δεν έχεις ακόμα καταχωρήσεις.</p>
+            <div className="entry-empty">
+              <p className="muted">Δεν έχεις ακόμα καταχωρήσεις.</p>
+              <button type="button" onClick={onNewEntry}>
+                + Πρόσθεσε την πρώτη
+              </button>
+            </div>
           ) : (
             <ul className="entry-list">
               {recent.map((e) => (
-                <li key={e.id} className={e.kind === 'Income' ? 'is-income' : 'is-expense'}>
-                  <span className="entry-icon">
-                    <Arrow up={e.kind === 'Expense'} />
-                  </span>
-                  <div className="entry-text">
-                    <b>{categoryLabel(e.kind, e.category)}</b>
-                    <span>
-                      {fieldName(e.fieldId)} · {shortDate(e.date)}
+                <li key={e.id}>
+                  {/* Όλη η γραμμή είναι κουμπί: πατώντας την ανοίγει η επεξεργασία. */}
+                  <button
+                    type="button"
+                    className={`entry-row-btn ${e.kind === 'Income' ? 'is-income' : 'is-expense'}`}
+                    onClick={() => onEditEntry(e)}
+                  >
+                    <span className="entry-icon">
+                      <Arrow up={e.kind === 'Expense'} />
                     </span>
-                    {e.note && <span className="entry-note">{e.note}</span>}
-                  </div>
-                  <strong className="entry-amount">
-                    {e.kind === 'Income' ? '+' : '−'}
-                    {eur(e.amount)}
-                  </strong>
+                    <span className="entry-text">
+                      <b>{categoryLabel(e.kind, e.category)}</b>
+                      <span>
+                        {fieldName(e.fieldId)} · {shortDate(e.date)}
+                      </span>
+                      {e.note && <span className="entry-note">{e.note}</span>}
+                    </span>
+                    <strong className="entry-amount">
+                      {e.kind === 'Income' ? '+' : '−'}
+                      {eur(e.amount)}
+                    </strong>
+                  </button>
                 </li>
               ))}
             </ul>

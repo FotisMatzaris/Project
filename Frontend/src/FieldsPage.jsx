@@ -1,22 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
-import { createField, deleteField, updateField } from './api'
+import { useState } from 'react'
+import { archiveField, createField, deleteField, restoreField, updateField } from './api'
 import { cropColor, num } from './crops'
 
 const EMPTY_FORM = { name: '', cropType: '', sizeInStremmata: '' }
 
-// Σελίδα «Τα χωράφια μου». Τα χωράφια τα φορτώνει το App και τα δίνει εδώ (fields, setFields),
+// Σελίδα «Τα χωράφια μου». Τα χωράφια τα φορτώνει το App και τα δίνει εδώ (allFields, setFields),
 // ώστε να τα βλέπουν ταυτόχρονα η πλαϊνή μπάρα και η Αρχική.
-function FieldsPage({ fields, setFields, loading, focusSignal }) {
+function FieldsPage({ fields: allFields, setFields, entries, loading }) {
+  const fields = allFields.filter((f) => !f.archivedAt) // ενεργά
+  const archived = allFields.filter((f) => f.archivedAt)
+  // Πόσες καταχωρήσεις έχει κάθε χωράφι. Χωράφι με καταχωρήσεις δεν σβήνεται, αρχειοθετείται.
+  const entryCount = (id) => entries.filter((e) => e.fieldId === id).length
+
   const [error, setError] = useState('')
   const [form, setForm] = useState(EMPTY_FORM)
   const [editingId, setEditingId] = useState(null)
   const [saving, setSaving] = useState(false)
-  const nameInput = useRef(null)
-
-  // Όταν πατηθεί «+ Νέο χωράφι» στην πλαϊνή μπάρα, το focusSignal αυξάνεται και βάζουμε τον κέρσορα στο όνομα.
-  useEffect(() => {
-    if (focusSignal > 0) nameInput.current?.focus()
-  }, [focusSignal])
 
   const totalStremmata = fields.reduce((sum, f) => sum + f.sizeInStremmata, 0)
   // Πόσες διαφορετικές καλλιέργειες (χωρίς να μετράμε «Ελιά» και «ελιά» για δύο)
@@ -75,6 +74,30 @@ function FieldsPage({ fields, setFields, loading, focusSignal }) {
       cropType: field.cropType,
       sizeInStremmata: String(field.sizeInStremmata),
     })
+  }
+
+  // Αρχειοθέτηση: το χωράφι φεύγει από τη λίστα, αλλά τα έσοδα/έξοδά του μένουν για τις αναφορές.
+  async function handleArchive(field) {
+    const question = `Αρχειοθέτηση του «${field.name}»;\n\nΘα φύγει από τη λίστα, αλλά τα έσοδα και τα έξοδά του μένουν. Μπορείς να το επαναφέρεις όποτε θέλεις.`
+    if (!window.confirm(question)) return
+    setError('')
+    try {
+      const updated = await archiveField(field.id)
+      setFields((prev) => prev.map((f) => (f.id === field.id ? updated : f)))
+      if (editingId === field.id) resetForm()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  async function handleRestore(field) {
+    setError('')
+    try {
+      const updated = await restoreField(field.id)
+      setFields((prev) => prev.map((f) => (f.id === field.id ? updated : f)))
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   async function handleDelete(field) {
@@ -148,7 +171,6 @@ function FieldsPage({ fields, setFields, loading, focusSignal }) {
           <label>
             Όνομα / τοποθεσία
             <input
-              ref={nameInput}
               name="name"
               value={form.name}
               onChange={handleChange}
@@ -229,14 +251,38 @@ function FieldsPage({ fields, setFields, loading, focusSignal }) {
                       <button type="button" className="secondary" onClick={() => handleEdit(f)}>
                         Επεξεργασία
                       </button>
-                      <button type="button" className="danger" onClick={() => handleDelete(f)}>
-                        Διαγραφή
+                      <button type="button" className="secondary" onClick={() => handleArchive(f)}>
+                        Αρχειοθέτηση
                       </button>
+                      {/* Διαγραφή μόνο αν δεν έχει καταχωρήσεις (π.χ. γράφτηκε κατά λάθος). */}
+                      {entryCount(f.id) === 0 && (
+                        <button type="button" className="danger" onClick={() => handleDelete(f)}>
+                          Διαγραφή
+                        </button>
+                      )}
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
+          )}
+
+          {archived.length > 0 && (
+            <details className="archived">
+              <summary>Αρχειοθετημένα ({archived.length})</summary>
+              <ul>
+                {archived.map((f) => (
+                  <li key={f.id}>
+                    <span>
+                      <b>{f.name}</b> · {f.cropType} · {num(f.sizeInStremmata)} στρ.
+                    </span>
+                    <button type="button" className="secondary" onClick={() => handleRestore(f)}>
+                      Επαναφορά
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </section>
       </div>

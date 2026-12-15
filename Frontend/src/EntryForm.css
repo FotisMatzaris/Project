@@ -1,0 +1,187 @@
+/* Παράθυρο «Νέα καταχώρηση».
+   Κινητό: ανεβαίνει από κάτω (bottom sheet). Υπολογιστής: στο κέντρο της οθόνης. */
+.entry-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 -20px 60px -20px oklch(20% 0.05 150 / 0.5);
+}
+
+.entry-dialog[open] {
+  animation: sheet-up 0.28s var(--ease);
+}
+
+.entry-dialog::backdrop {
+  background: oklch(20% 0.03 150 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.entry-form {
+  display: grid;
+  gap: 14px;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entry-head h2 {
+  font-size: 20px;
+}
+
+.entry-close {
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-strong);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.entry-close:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+/* Έξοδο / Έσοδο */
+.kind-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.kind-switch button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-strong);
+}
+
+.kind-switch button:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.kind-switch .kind-expense[aria-checked='true'] {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--expense) 35%, transparent);
+}
+
+.kind-switch .kind-income[aria-checked='true'] {
+  background: var(--income-soft);
+  color: var(--income);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--income) 35%, transparent);
+}
+
+/* Πεδία */
+.entry-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted-strong);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.entry-form input,
+.entry-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+
+.entry-form input:focus,
+.entry-form select:focus {
+  border-color: var(--accent-strong);
+  outline: none;
+  box-shadow: 0 0 0 3px oklch(58% 0.16 145 / 0.2);
+}
+
+.entry-form [aria-invalid='true'] {
+  border-color: var(--expense);
+}
+
+.entry-amount-field input {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.entry-row {
+  display: grid;
+  gap: 14px;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field-error {
+  color: var(--expense-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.entry-actions .danger {
+  margin-right: auto;
+}
+
+@media (min-width: 560px) {
+  .entry-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 720px) {
+  .entry-dialog {
+    width: min(100% - 32px, 520px);
+    margin: auto;
+    border-radius: 24px;
+  }
+
+  .entry-dialog[open] {
+    animation-name: dialog-in;
+  }
+
+  @keyframes dialog-in {
+    from {
+      transform: scale(0.97);
+      opacity: 0;
+    }
+  }
+
+  .entry-form {
+    padding: 24px;
+  }
+}

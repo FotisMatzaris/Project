@@ -374,6 +374,50 @@ button.danger:hover:not(:disabled) {
   font-weight: 500;
 }
 
+/* ---------- Αρχειοθετημένα χωράφια ---------- */
+.archived {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: oklch(100% 0 0 / 0.6);
+}
+
+.archived summary {
+  min-height: 32px;
+  color: var(--muted-strong);
+  font-weight: 600;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.archived ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archived li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.archived li b {
+  color: var(--fg);
+}
+
+.archived button {
+  min-height: 40px;
+  font-size: 14px;
+}
+
 /* ---------- Μεγαλύτερες οθόνες ---------- */
 @media (min-width: 640px) {
   .page {
