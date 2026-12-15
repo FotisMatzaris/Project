@@ -1,26 +1,58 @@
+/* Χρώματα και βασικά στυλ της εφαρμογής (/app/).
+   Είναι τα ίδια με το landing page (Frontend/index.html), ώστε site και εφαρμογή να μοιάζουν. */
 :root {
-  --bg: #f4f7f2;
-  --surface: #ffffff;
-  --text: #1f2a1f;
-  --muted: #6b7a6b;
-  --primary: #2f7d32;
-  --primary-hover: #256428;
-  --danger: #b3261e;
-  --border: #dce5d9;
-  color-scheme: light dark;
-}
+  color-scheme: light;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #131a13;
-    --surface: #1c261c;
-    --text: #e6efe4;
-    --muted: #9db09b;
-    --primary: #4caf50;
-    --primary-hover: #66bb6a;
-    --danger: #ef6b63;
-    --border: #2d3b2d;
-  }
+  /* Βάση: φόντο, κάρτες, κείμενο, περιγράμματα */
+  --bg: oklch(97.6% 0.008 110);
+  --surface: oklch(100% 0 0);
+  --fg: oklch(22% 0.02 240);
+  --muted: oklch(50% 0.018 240);
+  --muted-strong: oklch(43% 0.018 240);
+  --border: oklch(90% 0.008 240);
+  --border-strong: oklch(84% 0.012 240);
+
+  /* Το πράσινο του Stremma */
+  --accent: oklch(58% 0.16 145);
+  --accent-strong: oklch(45% 0.13 150);
+  --accent-hover: oklch(41% 0.125 150);
+  --accent-ink: oklch(39% 0.11 150);
+  --accent-soft: oklch(96% 0.026 150);
+  --ink: oklch(27% 0.05 152);
+  --ink-muted: oklch(84% 0.028 150);
+
+  /* Έσοδα, έξοδα, προειδοποιήσεις */
+  --income: oklch(46% 0.12 155);
+  --income-soft: oklch(96% 0.03 155);
+  --expense: oklch(52% 0.16 28);
+  --expense-ink: oklch(46% 0.16 28);
+  --expense-soft: oklch(96% 0.022 28);
+  --warn-ink: oklch(38% 0.075 70);
+  --warn-soft: oklch(97% 0.03 85);
+
+  /* Χρώματα καλλιεργειών */
+  --olive: oklch(48% 0.1 135);
+  --olive-soft: oklch(94% 0.04 135);
+  --grape: oklch(45% 0.1 320);
+  --grape-soft: oklch(94% 0.035 320);
+  --wheat: oklch(52% 0.1 80);
+  --wheat-soft: oklch(94% 0.045 85);
+
+  /* Σχήματα, σκιές, γραμματοσειρές, κίνηση */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px oklch(24% 0.02 240 / 0.05);
+  --shadow-lift: 0 22px 50px -30px oklch(28% 0.05 150 / 0.35);
+  --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Παλιά ονόματα: τα χρησιμοποιούν ακόμα τα App.css και Auth.css.
+     Δείχνουν στα νέα χρώματα και θα φύγουν όταν ξαναγραφτούν εκείνα τα αρχεία. */
+  --text: var(--fg);
+  --primary: var(--accent-strong);
+  --primary-hover: var(--accent-hover);
+  --danger: var(--expense-ink);
 }
 
 * {
@@ -29,8 +61,31 @@
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* «Χαρτί» με πολύ απαλές ισοϋψείς καμπύλες, σαν τοπογραφικός χάρτης */
+  background:
+    url('/textures/contours.svg') 0 0 / 520px 520px,
+    radial-gradient(900px 380px at 0% -60px, oklch(93% 0.055 150 / 0.75), transparent 70%),
+    radial-gradient(700px 300px at 100% 0, oklch(95% 0.04 85 / 0.6), transparent 70%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+/* Αν ο χρήστης έχει ζητήσει λιγότερη κίνηση, οι κινήσεις γίνονται αμέσως. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

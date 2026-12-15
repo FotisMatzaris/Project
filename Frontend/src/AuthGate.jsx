@@ -97,23 +97,7 @@ function AuthGate() {
     return <AuthCard notice={message} onSuccess={enter} />
   }
 
-  return (
-    <>
-      <header className="topbar">
-        <strong className="topbar-brand">Stremma</strong>
-        <span className="topbar-name">{user.fullName}</span>
-        <button type="button" className="secondary" onClick={handleLogout}>
-          Αποσύνδεση
-        </button>
-      </header>
-      {message && (
-        <p className="alert topbar-alert" role="alert">
-          {message}
-        </p>
-      )}
-      <App />
-    </>
-  )
+   return <App user={user} onLogout={handleLogout} notice={message} />
 }
 
 export default AuthGate

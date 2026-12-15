@@ -1,0 +1,301 @@
+/* Σκελετός εφαρμογής: πράσινη μπάρα.
+   Κινητό: μπάρα επάνω με λογότυπο, όνομα και αποσύνδεση.
+   Υπολογιστής (από 960px): σταθερή πλαϊνή μπάρα αριστερά. */
+.shell-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(140% 120% at 0% 0%, oklch(40% 0.09 150 / 0.9), transparent 60%),
+    linear-gradient(180deg, oklch(30% 0.062 152), oklch(21% 0.045 156));
+}
+
+.shell-side :focus-visible {
+  outline-color: oklch(85% 0.14 145);
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.shell-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: oklch(100% 0 0 / 0.12);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.2);
+}
+
+.shell-mark svg,
+.shell-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Στο κινητό φαίνονται μόνο λογότυπο και χρήστης. */
+.shell-nav,
+.shell-cta,
+.shell-fields,
+.shell-farm,
+.shell-rows {
+  display: none;
+}
+
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.shell-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: oklch(80% 0.16 145);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.shell-name {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  color: oklch(90% 0.02 150);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-logout {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid oklch(100% 0 0 / 0.25);
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+}
+
+.shell-logout:hover:not(:disabled) {
+  background: oklch(100% 0 0 / 0.1);
+}
+
+.shell-eyebrow {
+  color: oklch(80% 0.1 150);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shell-main {
+  min-width: 0;
+}
+
+@media (min-width: 560px) {
+  .shell-name {
+    display: block;
+  }
+}
+
+@media (min-width: 960px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .shell-side {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    height: 100dvh;
+    padding: 22px 16px 16px;
+    box-shadow: 8px 0 30px -18px oklch(20% 0.05 150 / 0.6);
+  }
+
+  .shell-side > :not(.shell-rows) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .shell-brand {
+    padding: 0 8px;
+    font-size: 20px;
+  }
+
+  .shell-nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  .shell-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: oklch(87% 0.035 150);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s var(--ease), color 0.2s;
+  }
+
+  .shell-link:hover {
+    background: oklch(100% 0 0 / 0.08);
+    color: #fff;
+  }
+
+  .shell-link[aria-current='page'] {
+    background: oklch(100% 0 0 / 0.14);
+    box-shadow: inset 3px 0 0 oklch(80% 0.16 145);
+    color: #fff;
+  }
+
+  .shell-link[aria-current='page'] .shell-icon {
+    color: oklch(84% 0.15 145);
+  }
+
+  .shell-cta {
+    display: block;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: oklch(80% 0.16 145);
+    box-shadow: 0 10px 24px -12px oklch(70% 0.18 145 / 0.6);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .shell-cta:hover:not(:disabled) {
+    background: oklch(85% 0.15 145);
+  }
+
+  .shell-fields {
+    display: grid;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .shell-fields .shell-eyebrow {
+    padding: 0 12px;
+  }
+
+  .shell-fields ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shell-fields li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 12px;
+    color: oklch(90% 0.02 150);
+    font-size: 14px;
+  }
+
+  .shell-fields li i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--c) 25%, transparent);
+  }
+
+  .shell-fields li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shell-fields li b {
+    color: oklch(80% 0.03 150);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .shell-farm {
+    display: grid;
+    gap: 6px;
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid oklch(100% 0 0 / 0.12);
+    border-radius: 14px;
+    background: oklch(100% 0 0 / 0.07);
+  }
+
+  .shell-bar {
+    display: flex;
+    gap: 2px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 99px;
+  }
+
+  .shell-bar i {
+    display: block;
+    height: 100%;
+  }
+
+  .shell-user {
+    flex-wrap: wrap;
+    margin-left: 0;
+    padding: 0 4px;
+  }
+
+  .shell-logout {
+    flex-basis: 100%;
+  }
+
+  .shell-name {
+    display: block;
+    flex: 1;
+    font-size: 14px;
+  }
+
+  .shell-rows {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 260px;
+    fill: none;
+    stroke: oklch(100% 0 0 / 0.07);
+    stroke-width: 1.3;
+    pointer-events: none;
+  }
+}
