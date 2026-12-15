@@ -1,12 +1,54 @@
-/* Αρχική σελίδα: υπόλοιπο, έσοδα/έξοδα, κατηγορίες, πρόσφατες κινήσεις.
-   Χρησιμοποιεί και κοινά στυλ από το App.css (.page, .page-band, .card, .card-head). */
+/* Αρχική σελίδα, όπως στο πρωτότυπο.
+   Τα κοινά (κάρτες, εικονίδια, λίστα κινήσεων, χωράφια) είναι στο Shared.css. */
 .page-alert {
   width: min(100% - 32px, 1500px);
   margin: 20px auto 0;
 }
 
-/* ---------- Υπόλοιπο μέσα στη μπάντα ---------- */
-/* Όπως στο πρωτότυπο: όχι κουτί, αλλά δεύτερη «στήλη» της μπάντας με λεπτή γραμμή. */
+/* Οι κάρτες εμφανίζονται μαλακά όταν ανοίγει η σελίδα. */
+.home > * {
+  animation: rise 0.45s var(--ease) backwards;
+}
+
+.home > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.home > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.home > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* ---------- Πράσινη μπάντα ---------- */
+/* Στο κινητό πιάνει όλο το πλάτος και «κολλάει» στην επάνω μπάρα. */
+.page-band.home-band {
+  gap: 22px;
+  margin: -20px -16px 0;
+  padding: 26px 20px 64px;
+  border-radius: 0 0 28px 28px;
+  background:
+    radial-gradient(110% 80% at 100% 0, oklch(42% 0.1 150 / 0.9), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, oklch(34% 0.07 120 / 0.6), transparent 70%),
+    linear-gradient(165deg, oklch(31% 0.06 152), oklch(23% 0.045 155));
+  box-shadow: 0 24px 48px -32px oklch(20% 0.05 150 / 0.7);
+}
+
+/* Δύο κλάσεις μαζί, ώστε να κερδίζει το «position: relative» που έχουν τα παιδιά της μπάντας. */
+.page-band .home-rows.home-rows {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: oklch(100% 0 0 / 0.1);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
 .balance {
   display: grid;
   gap: 10px;
@@ -14,9 +56,7 @@
   border-top: 1px solid oklch(100% 0 0 / 0.13);
 }
 
-/* Μεγάλο ποσό με την κανονική γραμματοσειρά (IBM Plex Sans), έντονο και «σφιχτό». */
 .balance-amount {
-  font-family: var(--font);
   font-size: 42px;
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -26,7 +66,7 @@
 
 .balance-amount small {
   margin-left: 2px;
-  color: oklch(86% 0.03 150);
+  color: var(--ink-muted);
   font-size: 24px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -36,11 +76,30 @@
   color: oklch(85% 0.09 28);
 }
 
+.delta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: oklch(100% 0 0 / 0.1);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.delta .icon {
+  width: 14px;
+  height: 14px;
+  color: oklch(82% 0.12 150);
+}
+
 .balance-bar {
   height: 8px;
+  margin-top: 6px;
   overflow: hidden;
   border-radius: 99px;
-  background: oklch(72% 0.13 28);
+  background: oklch(72% 0.13 35);
 }
 
 .balance-bar.is-empty {
@@ -50,66 +109,64 @@
 .balance-bar i {
   display: block;
   height: 100%;
-  background: oklch(80% 0.16 145);
+  background: oklch(76% 0.14 150);
+  transition: width 0.4s var(--ease);
 }
 
 .balance-legend {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: oklch(86% 0.03 150);
+  color: var(--ink-muted);
   font-size: 13px;
 }
 
-/* ---------- Γρήγορα κουμπιά κάτω από τη μπάντα ---------- */
-/* Η μπάντα έχει μεγάλο κενό κάτω (padding-bottom) και τα κουμπιά ανεβαίνουν
-   με αρνητικό margin, ώστε να «πατάνε» πάνω στο πράσινο. */
-.page-band.home-band {
-  padding-bottom: 64px;
+.balance-legend b {
+  color: #fff;
+  font-weight: 600;
 }
 
+/* ---------- Γρήγορα κουμπιά ---------- */
+/* Ανεβαίνουν με αρνητικό margin, ώστε να «πατάνε» πάνω στο πράσινο. */
 .quick {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  /* -(30px επικάλυψη + 20px το κενό ανάμεσα στα κομμάτια της σελίδας) */
   margin-top: -50px;
-  padding: 0 12px;
 }
 
 .quick-btn {
   display: grid;
   justify-items: center;
   gap: 8px;
-  min-height: 0;
   padding: 14px 4px 12px;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 12px 26px -16px oklch(22% 0.04 150 / 0.5);
   color: var(--fg);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
+  text-decoration: none;
   transition:
     transform 0.18s var(--ease),
     box-shadow 0.2s var(--ease),
     border-color 0.2s;
 }
 
-.quick-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
+.quick-btn:hover {
   border-color: var(--border-strong);
-  background: var(--surface);
   box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
 }
 
-.quick-btn:active:not(:disabled) {
+.quick-btn:active {
   transform: scale(0.97);
 }
 
-.quick-icon {
+.quick-ico {
   display: grid;
   place-items: center;
   width: 42px;
@@ -117,26 +174,12 @@
   border-radius: 13px;
 }
 
-.quick-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.quick-out {
-  background: var(--expense-soft);
-  color: var(--expense-ink);
-}
-
-.quick-in {
-  background: var(--income-soft);
-  color: var(--income);
-}
-
 /* ---------- Διάταξη ---------- */
 .home-grid,
 .home-col {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
   min-width: 0;
 }
@@ -150,66 +193,63 @@
 
 .tile {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-.tile-in {
-  background: linear-gradient(165deg, var(--income-soft), var(--surface) 60%);
+.tile-income {
+  background: linear-gradient(165deg, oklch(96% 0.035 155), var(--surface) 55%);
 }
 
-.tile-out {
-  background: linear-gradient(165deg, var(--expense-soft), var(--surface) 60%);
+.tile-expense {
+  background: linear-gradient(165deg, oklch(96.5% 0.025 28), var(--surface) 55%);
 }
 
-.tile-icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 6px;
-  border-radius: 10px;
-}
-
-.tile-in .tile-icon {
-  background: var(--income-soft);
-  color: var(--income);
-}
-
-.tile-out .tile-icon {
-  background: var(--expense-soft);
-  color: var(--expense-ink);
-}
-
-.tile-label {
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   color: var(--muted-strong);
   font-size: 14px;
+  font-weight: 600;
+}
+
+.tile-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.tile-ico .icon {
+  width: 17px;
+  height: 17px;
 }
 
 .tile strong {
-  font-family: var(--font);
-  font-size: clamp(24px, 3vw, 28px);
+  margin-top: 6px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.1;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .tile strong small {
-  margin-left: 1px;
   font-size: 0.65em;
   font-weight: 500;
-  opacity: 0.8;
 }
 
-.tile-in strong {
+.tile-income strong {
   color: var(--income);
 }
 
-.tile-out strong {
+.tile-expense strong {
   color: var(--expense-ink);
 }
 
@@ -218,163 +258,314 @@
   font-size: 13px;
 }
 
-.home-icon {
-  width: 18px;
-  height: 18px;
+.chg {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: oklch(95% 0.006 240);
+  color: var(--muted-strong);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.spark {
+  width: 100%;
+  height: 34px;
+  margin-top: 8px;
+  overflow: visible;
+  background: none;
+}
+
+.spark-area {
+  fill: currentColor;
+  opacity: 0.1;
+}
+
+.spark-line {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.head-icon-out {
-  background: var(--expense-soft);
-  color: var(--expense-ink);
+/* ---------- Ταμειακή ροή ---------- */
+.legend {
+  display: flex;
+  gap: 12px;
+  color: var(--muted-strong);
+  font-size: 13px;
 }
 
-.head-icon-list {
-  background: oklch(95% 0.02 240);
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--income);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.flow-month {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.flow-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 170px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  transition: background 0.2s var(--ease);
+}
+
+.flow-month:hover .flow-bars {
+  background: oklch(97% 0.01 150);
+}
+
+.flow-month[aria-pressed='true'] {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.flow-month[aria-pressed='true'] .flow-bars {
+  background: var(--accent-soft);
+}
+
+.flow-bars i {
+  width: min(16px, 36%);
+  border-radius: 4px 4px 0 0;
+  background: var(--income);
+  transform-origin: bottom;
+  animation: grow 0.7s var(--ease) backwards;
+}
+
+/* Τα έξοδα έχουν και ρίγες, ώστε να ξεχωρίζουν χωρίς να βασιζόμαστε μόνο στο χρώμα. */
+.flow-bars i.is-out,
+.legend i.is-out {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 2px, oklch(100% 0 0 / 0.45) 2px 3.5px),
+    var(--expense);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.flow-name {
+  padding-bottom: 4px;
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.readout div {
+  display: grid;
+  gap: 2px;
+}
+
+.readout span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.readout b {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Παρατήρηση ---------- */
+.insight {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid oklch(89% 0.05 85);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, oklch(97% 0.035 85), oklch(98.5% 0.012 85));
+}
+
+.insight::after {
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 9px,
+    oklch(85% 0.06 85 / 0.35) 9px 10px
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.bulb {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: oklch(100% 0 0 / 0.8);
+  box-shadow: var(--shadow);
+  color: var(--warn-ink);
+}
+
+.insight h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.insight p {
+  margin: 4px 0 0;
   color: var(--muted-strong);
+  font-size: 14px;
+}
+
+.insight .text-link {
+  color: var(--warn-ink);
 }
 
 /* ---------- Έξοδα ανά κατηγορία ---------- */
-.cat-list {
+.cats {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cat-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
+.cats li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
   font-size: 14px;
 }
 
-.cat-row b {
-  font-family: var(--mono);
-  font-weight: 500;
+.cats b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.cat-bar {
+.track {
+  grid-column: 1 / -1;
   height: 8px;
   overflow: hidden;
   border-radius: 99px;
-  background: var(--expense-soft);
+  background: oklch(95% 0.006 240);
 }
 
-.cat-bar i {
+.track i {
   display: block;
   height: 100%;
   border-radius: 99px;
   background: var(--expense);
 }
 
-/* ---------- Πρόσφατες κινήσεις ---------- */
-.entry-list {
+/* ---------- Τα χωράφια σου ---------- */
+.plots {
   display: grid;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.entry-list li {
-  border-top: 1px solid var(--border);
-}
-
-.entry-list li:first-child {
-  border-top: 0;
-}
-
-/* Η γραμμή είναι κουμπί: ακυρώνουμε το πράσινο στυλ των κουμπιών. */
-.entry-row-btn {
+.plot-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-columns: 96px minmax(0, 1fr);
   align-items: center;
-  min-height: 0;
-  margin: 0 -8px;
-  padding: 12px 8px;
-  width: calc(100% + 16px);
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
+  gap: 14px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   color: inherit;
-  font-weight: inherit;
-  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
-.entry-row-btn:hover:not(:disabled) {
-  background: var(--bg);
+.plot-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
 }
 
-.entry-empty {
+.plot-card .plot {
+  height: 72px;
+  border-radius: 10px;
+}
+
+.plot-body {
   display: grid;
-  gap: 12px;
-  justify-items: start;
-}
-
-.entry-empty p {
-  margin: 0;
-}
-
-.entry-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-}
-
-.is-income .entry-icon {
-  background: var(--income-soft);
-  color: var(--income);
-}
-
-.is-expense .entry-icon {
-  background: var(--expense-soft);
-  color: var(--expense-ink);
-}
-
-.entry-text {
-  display: grid;
+  gap: 6px;
   min-width: 0;
 }
 
-.entry-text b {
-  color: var(--ink);
-  font-weight: 600;
+.plot-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.entry-text span {
+.plot-top strong {
   overflow: hidden;
-  color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.entry-text .entry-note {
-  color: var(--muted-strong);
-}
-
-.entry-amount {
+.plot-top span {
+  color: var(--muted);
   font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
-.is-income .entry-amount {
-  color: var(--income);
-}
-
-.is-expense .entry-amount {
-  color: var(--expense-ink);
+.plot-crop {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* ---------- Μεγαλύτερες οθόνες ---------- */
@@ -387,6 +578,9 @@
   .page-band.home-band {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: 28px;
+    margin: 0;
+    padding: 30px 28px 70px;
+    border-radius: 24px;
   }
 
   .balance {
@@ -395,8 +589,12 @@
     border-left: 1px solid oklch(100% 0 0 / 0.13);
   }
 
-  .entry-amount {
-    font-size: 16px;
+  .quick {
+    padding: 0 12px;
+  }
+
+  .plots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -406,12 +604,11 @@
   }
 
   .page-band.home-band {
-    padding-bottom: 76px;
+    padding: 34px 34px 76px;
   }
 
-  /* Στον υπολογιστή: κουμπιά οριζόντια (εικονίδιο αριστερά), σταθερό πλάτος. */
   .quick {
-    grid-template-columns: repeat(2, minmax(0, 210px));
+    grid-template-columns: repeat(3, minmax(0, 210px));
     padding: 0 24px;
   }
 
@@ -422,10 +619,38 @@
     gap: 12px;
     padding: 12px 14px;
   }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .plots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plot-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0;
+  }
+
+  .plot-card .plot {
+    height: 120px;
+    border-radius: 0;
+  }
+
+  .plot-body {
+    padding: 2px 16px 16px;
+  }
 }
 
-@media (min-width: 1100px) {
+/* Μεγάλη οθόνη: η δεξιά στήλη χωρίζεται στα δύο, για να μη μένει κενό. */
+@media (min-width: 1500px) {
   .home-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .home-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

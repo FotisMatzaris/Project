@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createEntry, deleteEntry, updateEntry } from './api'
 import { CATEGORY_LABELS, todayIso } from './entries'
+import Icon from './Icon.jsx'
 import './EntryForm.css'
 
 // Αρχικές τιμές της φόρμας: κενή για νέα καταχώρηση, γεμάτη για επεξεργασία.
@@ -127,7 +128,7 @@ function EntryForm({ entry, kind = 'Expense', fields, onClose, onSaved, onDelete
         <div className="entry-head">
           <h2 id="entry-title">{isEdit ? 'Επεξεργασία καταχώρησης' : 'Νέα καταχώρηση'}</h2>
           <button type="button" className="entry-close" onClick={onClose} aria-label="Κλείσιμο">
-            ×
+            <Icon name="close" />
           </button>
         </div>
 
@@ -173,57 +174,69 @@ function EntryForm({ entry, kind = 'Expense', fields, onClose, onSaved, onDelete
           {errors.amount && <span className="field-error">{errors.amount}</span>}
         </label>
 
-        <div className="entry-row">
-          <label>
-            Ημερομηνία
-            <input
-              name="date"
-              type="date"
-              max={todayIso()}
-              value={form.date}
-              onChange={change}
-              aria-invalid={Boolean(errors.date)}
-            />
-            {errors.date && <span className="field-error">{errors.date}</span>}
-          </label>
-
-          <label>
-            Κατηγορία
-            <select
-              name="category"
-              value={form.category}
-              onChange={change}
-              aria-invalid={Boolean(errors.category)}
-            >
-              <option value="">Διάλεξε…</option>
-              {categories.map(([code, label]) => (
-                <option key={code} value={code}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            {errors.category && <span className="field-error">{errors.category}</span>}
-          </label>
-        </div>
-
         <label>
-          Χωράφι
-          <select
-            name="fieldId"
-            value={form.fieldId}
+          Ημερομηνία
+          <input
+            name="date"
+            type="date"
+            max={todayIso()}
+            value={form.date}
             onChange={change}
-            aria-invalid={Boolean(errors.fieldId)}
-          >
-            <option value="">Γενικό (όλη η εκμετάλλευση)</option>
+            aria-invalid={Boolean(errors.date)}
+          />
+          {errors.date && <span className="field-error">{errors.date}</span>}
+        </label>
+
+        {/* Κουμπάκια αντί για λίστα: βλέπεις όλες τις επιλογές και διαλέγεις με ένα πάτημα.
+            Από κάτω είναι κανονικά radio, οπότε δουλεύουν και με το πληκτρολόγιο. */}
+        <fieldset>
+          <legend>Κατηγορία</legend>
+          <div className="chips">
+            {categories.map(([code, label]) => (
+              <label key={code} className="chip">
+                <input
+                  type="radio"
+                  name="category"
+                  value={code}
+                  checked={form.category === code}
+                  onChange={change}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          {errors.category && <span className="field-error">{errors.category}</span>}
+        </fieldset>
+
+        <fieldset>
+          <legend>Χωράφι</legend>
+          <div className="chips">
+            <label className="chip">
+              <input
+                type="radio"
+                name="fieldId"
+                value=""
+                checked={form.fieldId === ''}
+                onChange={change}
+              />
+              Γενικό
+            </label>
             {fieldOptions.map((f) => (
-              <option key={f.id} value={f.id}>
+              <label key={f.id} className="chip">
+                <input
+                  type="radio"
+                  name="fieldId"
+                  value={f.id}
+                  checked={form.fieldId === String(f.id)}
+                  onChange={change}
+                />
                 {f.name}
                 {f.archivedAt ? ' (αρχειοθετημένο)' : ''}
-              </option>
+              </label>
             ))}
-          </select>
+          </div>
           {errors.fieldId && <span className="field-error">{errors.fieldId}</span>}
-        </label>
+        </fieldset>
 
         <label>
           <span>

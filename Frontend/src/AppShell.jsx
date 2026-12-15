@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
 import { cropColor, num } from './crops'
+import { todayIso } from './entries'
+import Icon from './Icon.jsx'
+import { periodLabel, periodOptions } from './stats'
 import './AppShell.css'
 
 function Logo() {
@@ -11,57 +15,70 @@ function Logo() {
   )
 }
 
-function HomeIcon() {
-  return (
-    <svg className="shell-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 11 12 4l9 7" />
-      <path d="M5 10v10h14V10" />
-      <path d="M10 20v-6h4v6" />
-    </svg>
-  )
+// Οι σελίδες της εφαρμογής: όνομα διαδρομής, διεύθυνση, εικονίδιο, κείμενο.
+const LINKS = [
+  ['home', '#/', 'home', 'Αρχική'],
+  ['moves', '#/moves', 'list', 'Κινήσεις'],
+  ['fields', '#/fields', 'map', 'Χωράφια'],
+  ['reports', '#/reports', 'chart', 'Αναφορές'],
+]
+
+// aria-current="page" σημαίνει «εδώ είσαι τώρα» (το διαβάζουν και οι αναγνώστες οθόνης).
+function NavLinks({ links, route }) {
+  return links.map(([name, href, icon, label]) => (
+    <a
+      key={name}
+      className="shell-link"
+      href={href}
+      aria-current={route === name ? 'page' : undefined}
+    >
+      <Icon name={icon} />
+      {label}
+    </a>
+  ))
 }
 
-function MapIcon() {
+// Μενού περιόδου: οι μήνες που έχουν κινήσεις και ολόκληρες χρονιές.
+function PeriodSelect({ entries, period, onPeriod }) {
   return (
-    <svg className="shell-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" />
-      <path d="M9 4v14M15 6v14" />
-    </svg>
-  )
-}
-
-// Οι σελίδες της εφαρμογής. aria-current="page" σημαίνει «εδώ είσαι τώρα» (το διαβάζουν και οι αναγνώστες οθόνης).
-function NavLinks({ route }) {
-  // Όταν αλλάζεις σελίδα, η νέα σελίδα ξεκινάει από την κορυφή.
-  const toTop = () => window.scrollTo(0, 0)
-
-  return (
-    <>
-      <a
-        className="shell-link"
-        href="#/"
-        aria-current={route === 'home' ? 'page' : undefined}
-        onClick={toTop}
-      >
-        <HomeIcon />
-        Αρχική
-      </a>
-      <a
-        className="shell-link"
-        href="#/fields"
-        aria-current={route === 'fields' ? 'page' : undefined}
-        onClick={toTop}
-      >
-        <MapIcon />
-        Χωράφια
-      </a>
-    </>
+    <select
+      className="shell-period"
+      aria-label="Περίοδος"
+      value={period}
+      onChange={(e) => onPeriod(e.target.value)}
+    >
+      {periodOptions(entries, period, todayIso()).map(({ year, months }) => (
+        <optgroup key={year} label={year}>
+          <option value={year}>{periodLabel(year)}</option>
+          {months.map((m) => (
+            <option key={m} value={m}>
+              {periodLabel(m)}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
   )
 }
 
 // Ο «σκελετός» της εφαρμογής: πράσινη πλαϊνή μπάρα (υπολογιστής) ή πράσινη μπάρα επάνω (κινητό),
 // και δεξιά/κάτω το περιεχόμενο της σελίδας (children).
-function AppShell({ user, onLogout, fields, route, onNewEntry, children }) {
+function AppShell({
+  user,
+  onLogout,
+  fields,
+  route,
+  entries,
+  period,
+  onPeriod,
+  onNewEntry,
+  children,
+}) {
+  // Όταν αλλάζεις σελίδα, η νέα σελίδα ξεκινάει από την κορυφή.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [route])
+
   const total = fields.reduce((sum, f) => sum + f.sizeInStremmata, 0)
 
   return (
@@ -75,11 +92,12 @@ function AppShell({ user, onLogout, fields, route, onNewEntry, children }) {
         </a>
 
         <nav className="shell-nav" aria-label="Κύριο μενού">
-          <NavLinks route={route} />
+          <NavLinks links={LINKS} route={route} />
         </nav>
 
         <button type="button" className="shell-cta" onClick={onNewEntry}>
-          + Νέα καταχώρηση
+          <Icon name="plus" />
+          Νέα καταχώρηση
         </button>
 
         {fields.length > 0 && (
@@ -137,19 +155,25 @@ function AppShell({ user, onLogout, fields, route, onNewEntry, children }) {
         </svg>
       </aside>
 
-      <div className="shell-main">{children}</div>
+      <div className="shell-main">
+        <div className="shell-top">
+          <PeriodSelect entries={entries} period={period} onPeriod={onPeriod} />
+        </div>
+        {children}
+      </div>
 
       {/* Στο κινητό το μενού είναι μια μπάρα στο κάτω μέρος της οθόνης. */}
       <nav className="shell-tabbar" aria-label="Κύριο μενού">
-        <NavLinks route={route} />
+        <NavLinks links={LINKS.slice(0, 2)} route={route} />
         <button
           type="button"
           className="shell-fab"
           onClick={onNewEntry}
           aria-label="Νέα καταχώρηση"
         >
-          +
+          <Icon name="plus" />
         </button>
+        <NavLinks links={LINKS.slice(2)} route={route} />
       </nav>
     </div>
   )

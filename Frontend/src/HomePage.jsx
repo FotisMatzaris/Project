@@ -1,4 +1,21 @@
-import { categoryLabel, eur, shortDate, splitEur, totals } from './entries'
+import { CashFlow, Spark } from './CashFlow.jsx'
+import CardHead from './CardHead.jsx'
+import { num } from './crops'
+import { categoryLabel, eurShort, eurSigned, splitEur, todayIso, totals } from './entries'
+import EntryList from './EntryList.jsx'
+import { FieldPlot, FieldStats } from './FieldPlot.jsx'
+import Icon from './Icon.jsx'
+import {
+  expensesByCategory,
+  fieldResults,
+  inPeriod,
+  lastSixMonths,
+  maxPerStremma,
+  periodAccusative,
+  periodShort,
+  previousPeriod,
+  yearOf,
+} from './stats'
 import './Home.css'
 
 // «Καλημέρα» το πρωί, «Καλησπέρα» μετά το μεσημέρι.
@@ -12,14 +29,6 @@ function firstNameVocative(fullName) {
   return first.endsWith('ς') ? first.slice(0, -1) : first
 }
 
-function Arrow({ up }) {
-  return (
-    <svg className="home-icon" viewBox="0 0 24 24" aria-hidden="true">
-      {up ? <path d="M7 17 17 7M9 7h8v8" /> : <path d="M17 7 7 17M15 17H7V9" />}
-    </svg>
-  )
-}
-
 // Μεγάλο ποσό: τα ευρώ μεγάλα, τα λεπτά και το € μικρότερα (π.χ. 2.879 ,50 €).
 function BigEur({ value }) {
   const { main, rest } = splitEur(value)
@@ -31,209 +40,286 @@ function BigEur({ value }) {
   )
 }
 
-// Αρχική σελίδα: υπόλοιπο της χρονιάς, έσοδα/έξοδα, πρόσφατες κινήσεις, έξοδα ανά κατηγορία.
-function HomePage({ user, entries, fields, loading, onEditEntry, onNewEntry }) {
-  const year = new Date().getFullYear()
-  const yearEntries = entries.filter((e) => e.date.startsWith(String(year)))
-  const { income, expense, net } = totals(yearEntries)
-  const incomeCount = yearEntries.filter((e) => e.kind === 'Income').length
-  const expenseCount = yearEntries.length - incomeCount
+// Κουτάκι Έσοδα ή Έξοδα: ποσό, μεταβολή από την προηγούμενη περίοδο και γραμμή 6 μηνών.
+function Tile({ title, icon, tone, value, before, beforeName, trend }) {
+  // Ποσοστό υπάρχει μόνο αν υπήρχε κάτι πριν: δεν διαιρούμε με το μηδέν.
+  const change = before > 0 ? Math.round(((value - before) / before) * 100) : null
+  const sign = change > 0 ? '+' : change < 0 ? '−' : '±'
+  return (
+    <div className={`tile tile-${tone}`}>
+      <div className="tile-top">
+        {title}
+        <span className={`tile-ico tone-${tone}`}>
+          <Icon name={icon} />
+        </span>
+      </div>
+      <strong>
+        <BigEur value={value} />
+      </strong>
+      <span className="tile-sub">
+        {change === null ? (
+          `Τίποτα ${beforeName}`
+        ) : (
+          <>
+            <span className="chg">
+              {sign}
+              {Math.abs(change)}%
+            </span>{' '}
+            από {beforeName}
+          </>
+        )}
+      </span>
+      <Spark values={trend} tone={tone} />
+    </div>
+  )
+}
 
-  // Όνομα χωραφιού για κάθε καταχώρηση (και για αρχειοθετημένα χωράφια).
-  const fieldName = (id) => fields.find((f) => f.id === id)?.name ?? 'Γενικό'
+// Παρατήρηση από τα δεδομένα: το χωράφι με το μεγαλύτερο κόστος ανά στρέμμα φέτος.
+function Insight({ results, entries, year }) {
+  const top = results.filter((r) => r.costPer > 0).sort((a, b) => b.costPer - a.costPer)[0]
+  if (!top) return null
 
-  // Έξοδα της χρονιάς ανά κατηγορία, από το μεγαλύτερο στο μικρότερο.
-  // Σε λεπτά (ακέραιους), όπως στο totals(), για να μη βγαίνουν λάθη στρογγυλοποίησης.
-  const cents = {}
-  for (const e of yearEntries) {
-    if (e.kind !== 'Expense') continue
-    cents[e.category] = (cents[e.category] ?? 0) + Math.round(e.amount * 100)
-  }
-  const byCategory = Object.entries(cents)
-    .map(([code, c]) => [code, c / 100])
-    .sort((a, b) => b[1] - a[1])
-  const maxCategory = byCategory[0]?.[1] ?? 0
-
-  const recent = entries.slice(0, 6) // το backend τα στέλνει ήδη με τα πιο πρόσφατα πρώτα
-  const today = new Date().toLocaleDateString('el-GR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  })
-  const hasMoney = income + expense > 0
-  const incomeShare = hasMoney ? (income / (income + expense)) * 100 : 0
+  const categories = expensesByCategory(entries.filter((e) => e.fieldId === top.field.id))
+    .slice(0, 2)
+    .map(([code]) => categoryLabel('Expense', code).toLowerCase())
 
   return (
-    <main className="page">
+    <section className="insight">
+      <span className="bulb">
+        <Icon name="bulb" />
+      </span>
+      <div>
+        <h2>
+          Το «{top.field.name}» κοστίζει {eurShort(Math.round(top.costPer * 10) / 10)} το στρέμμα
+        </h2>
+        <p>
+          Το {year} {top.net < 0 ? 'βγαίνει με ζημιά' : 'αφήνει καθαρά'}{' '}
+          {eurShort(Math.abs(top.net))}. Ξόδεψες πιο πολλά σε: {categories.join(' και ')}.
+        </p>
+        <a className="text-link" href="#/reports">
+          Δες την ανάλυση <Icon name="right" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+// Αρχική σελίδα. Η μπάντα, τα κουτάκια και οι κατηγορίες ακολουθούν την περίοδο που διάλεξες επάνω.
+function HomePage({ user, entries, fields, period, loading, onEditEntry, onNewEntry }) {
+  const today = todayIso()
+  const year = yearOf(period)
+  const now = inPeriod(entries, period)
+  const { income, expense, net } = totals(now)
+  const before = totals(inPeriod(entries, previousPeriod(period)))
+  const hadBefore = before.income + before.expense > 0
+  const beforeName = periodAccusative(previousPeriod(period))
+  // Στρογγυλοποίηση σε λεπτά: η αφαίρεση δεκαδικών στη JavaScript αφήνει μικρά λάθη.
+  const difference = Math.round((net - before.net) * 100) / 100
+
+  const months = lastSixMonths(entries, period, today)
+  const byCategory = expensesByCategory(now)
+  const yearEntries = inPeriod(entries, year)
+  const activeFields = fields.filter((f) => !f.archivedAt)
+  const results = fieldResults(activeFields, yearEntries)
+  const maxPer = maxPerStremma(results)
+  const recent = entries.slice(0, 5)
+
+  const hasMoney = income + expense > 0
+  const incomeShare = hasMoney ? Math.round((income / (income + expense)) * 100) : 0
+
+  return (
+    <main className="page home">
       <header className="page-band home-band">
         <div>
-          <span className="eyebrow">{today}</span>
+          <span className="eyebrow">
+            {new Date().toLocaleDateString('el-GR', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+            })}
+          </span>
           <h1>
             {greeting()}, {firstNameVocative(user.fullName)}
           </h1>
-          <p>Η εικόνα της χρονιάς {year} με μια ματιά.</p>
+          <p>Τι σου άφησε η εκμετάλλευση {periodAccusative(period)}.</p>
         </div>
 
         <div className="balance">
-          <span className="eyebrow">Καθαρό αποτέλεσμα {year}</span>
+          <span className="eyebrow">Καθαρό υπόλοιπο · {periodShort(period)}</span>
           <strong className={`balance-amount${net < 0 ? ' is-negative' : ''}`}>
             <BigEur value={net} />
           </strong>
+          {hadBefore && (
+            <span className="delta">
+              <Icon name={difference < 0 ? 'down' : 'up'} />
+              {eurSigned(difference)} από {beforeName}
+            </span>
+          )}
           <div
             className={`balance-bar${hasMoney ? '' : ' is-empty'}`}
             role="img"
-            aria-label={`Έσοδα ${eur(income)}, έξοδα ${eur(expense)}`}
+            aria-label={`Έσοδα ${eurShort(income)}, έξοδα ${eurShort(expense)}`}
           >
             <i style={{ width: `${incomeShare}%` }} />
           </div>
-          <div className="balance-legend">
-            <span>Έσοδα {eur(income)}</span>
-            <span>Έξοδα {eur(expense)}</span>
-          </div>
+          {hasMoney ? (
+            <div className="balance-legend">
+              <span>
+                Έσοδα <b>{incomeShare}%</b>
+              </span>
+              <span>
+                Έξοδα <b>{100 - incomeShare}%</b>
+              </span>
+            </div>
+          ) : (
+            <div className="balance-legend">Καμία κίνηση σε αυτή την περίοδο</div>
+          )}
         </div>
 
         <svg
-          className="band-rows"
-          viewBox="0 0 600 200"
-          preserveAspectRatio="none"
+          className="home-rows"
+          viewBox="0 0 400 200"
+          preserveAspectRatio="xMaxYMid slice"
           aria-hidden="true"
         >
-          <path d="M0 160C150 120 300 190 600 120M0 180C160 140 310 205 600 140M0 200C170 160 320 220 600 160" />
+          <path d="M120 210C200 150 300 120 420 110M140 210C220 158 310 132 420 124M160 210C240 166 320 144 420 138M180 210C258 174 330 156 420 152M200 210C276 182 340 168 420 166M220 210C294 190 350 180 420 180M260 -10C300 30 360 50 420 56M240 -10C286 40 352 64 420 72M220 -10C272 50 344 78 420 88" />
         </svg>
       </header>
 
-      {/* Γρήγορα κουμπιά: «πατάνε» πάνω στο κάτω μέρος της μπάντας, όπως στο πρωτότυπο. */}
-      <div className="quick" role="group" aria-label="Γρήγορη καταχώρηση">
+      {/* Γρήγορα κουμπιά: «πατάνε» πάνω στο κάτω μέρος της μπάντας. */}
+      <div className="quick">
         <button type="button" className="quick-btn" onClick={() => onNewEntry('Expense')}>
-          <span className="quick-icon quick-out">
-            <Arrow up />
+          <span className="quick-ico tone-expense">
+            <Icon name="out" />
           </span>
           Έξοδο
         </button>
         <button type="button" className="quick-btn" onClick={() => onNewEntry('Income')}>
-          <span className="quick-icon quick-in">
-            <Arrow />
+          <span className="quick-ico tone-income">
+            <Icon name="in" />
           </span>
           Έσοδο
         </button>
+        <a className="quick-btn" href="#/reports">
+          <span className="quick-ico tone-grape">
+            <Icon name="chart" />
+          </span>
+          Αναφορά
+        </a>
       </div>
 
       <div className="home-grid">
         <div className="home-col">
           <div className="tiles">
-            <div className="tile tile-in">
-              <span className="tile-icon">
-                <Arrow />
-              </span>
-              <span className="tile-label">Έσοδα {year}</span>
-              <strong>
-                <BigEur value={income} />
-              </strong>
-              <span className="tile-sub">
-                {incomeCount} {incomeCount === 1 ? 'καταχώρηση' : 'καταχωρήσεις'}
-              </span>
-            </div>
-            <div className="tile tile-out">
-              <span className="tile-icon">
-                <Arrow up />
-              </span>
-              <span className="tile-label">Έξοδα {year}</span>
-              <strong>
-                <BigEur value={expense} />
-              </strong>
-              <span className="tile-sub">
-                {expenseCount} {expenseCount === 1 ? 'καταχώρηση' : 'καταχωρήσεις'}
-              </span>
-            </div>
+            <Tile
+              title="Έσοδα"
+              icon="in"
+              tone="income"
+              value={income}
+              before={before.income}
+              beforeName={beforeName}
+              trend={months.map((m) => m.income)}
+            />
+            <Tile
+              title="Έξοδα"
+              icon="out"
+              tone="expense"
+              value={expense}
+              before={before.expense}
+              beforeName={beforeName}
+              trend={months.map((m) => m.expense)}
+            />
           </div>
-
-          <section className="card">
-            <div className="card-head">
-              <span className="head-icon head-icon-out" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3v9l7.8 4.5A9 9 0 1 1 12 3z" />
-                  <path d="M15 3.5A9 9 0 0 1 20.5 11H15z" />
-                </svg>
-              </span>
-              <div>
-                <h2>Πού πήγαν τα έξοδα</h2>
-                <p>Ανά κατηγορία, για το {year}</p>
-              </div>
-            </div>
-
-            {byCategory.length === 0 ? (
-              <p className="muted">Δεν υπάρχουν έξοδα για το {year}.</p>
-            ) : (
-              <ul className="cat-list">
-                {byCategory.map(([code, amount]) => (
-                  <li key={code}>
-                    <div className="cat-row">
-                      <span>{categoryLabel('Expense', code)}</span>
-                      <b>{eur(amount)}</b>
-                    </div>
-                    <div className="cat-bar">
-                      <i style={{ width: `${(amount / maxCategory) * 100}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <CashFlow months={months} />
         </div>
 
-        <section className="card">
-          <div className="card-head">
-            <span className="head-icon head-icon-list" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
-              </svg>
-            </span>
-            <div>
-              <h2>Πρόσφατες κινήσεις</h2>
-              <p>Οι τελευταίες καταχωρήσεις σου</p>
-            </div>
-          </div>
+        <div className="home-col home-side">
+          <section className="card line-blue">
+            <CardHead
+              icon="list"
+              tone="neutral"
+              title="Πρόσφατες κινήσεις"
+              subtitle="Οι τελευταίες καταγραφές σου"
+            >
+              <a className="text-link" href="#/moves">
+                Όλες <Icon name="right" />
+              </a>
+            </CardHead>
+            {loading ? (
+              <p className="muted">Φόρτωση…</p>
+            ) : recent.length === 0 ? (
+              <div className="empty-state">
+                <p>Δεν έχεις ακόμα καταχωρήσεις.</p>
+                <button type="button" onClick={() => onNewEntry('Expense')}>
+                  Πρόσθεσε την πρώτη
+                </button>
+              </div>
+            ) : (
+              <EntryList entries={recent} fields={fields} onEdit={onEditEntry} />
+            )}
+          </section>
 
-          {loading ? (
-            <p className="muted">Φόρτωση…</p>
-          ) : recent.length === 0 ? (
-            <div className="entry-empty">
-              <p className="muted">Δεν έχεις ακόμα καταχωρήσεις.</p>
-              <button type="button" onClick={() => onNewEntry('Expense')}>
-                + Πρόσθεσε την πρώτη
-              </button>
-            </div>
-          ) : (
-            <ul className="entry-list">
-              {recent.map((e) => (
-                <li key={e.id}>
-                  {/* Όλη η γραμμή είναι κουμπί: πατώντας την ανοίγει η επεξεργασία. */}
-                  <button
-                    type="button"
-                    className={`entry-row-btn ${e.kind === 'Income' ? 'is-income' : 'is-expense'}`}
-                    onClick={() => onEditEntry(e)}
-                  >
-                    <span className="entry-icon">
-                      <Arrow up={e.kind === 'Expense'} />
-                    </span>
-                    <span className="entry-text">
-                      <b>{categoryLabel(e.kind, e.category)}</b>
-                      <span>
-                        {fieldName(e.fieldId)} · {shortDate(e.date)}
+          <div className="home-col">
+            <Insight results={results} entries={yearEntries} year={year} />
+
+            <section className="card line-red">
+              <CardHead
+                icon="pie"
+                tone="expense"
+                title="Πού πήγαν τα έξοδα"
+                subtitle={`${periodShort(period)} · ${eurShort(expense)}`}
+              />
+              {byCategory.length === 0 ? (
+                <p className="muted">Κανένα έξοδο σε αυτή την περίοδο.</p>
+              ) : (
+                <ul className="cats">
+                  {byCategory.map(([code, amount]) => (
+                    <li key={code}>
+                      <span>{categoryLabel('Expense', code)}</span>
+                      <b>{eurShort(amount)}</b>
+                      <span className="track">
+                        <i style={{ width: `${(amount / byCategory[0][1]) * 100}%` }} />
                       </span>
-                      {e.note && <span className="entry-note">{e.note}</span>}
-                    </span>
-                    <strong className="entry-amount">
-                      {e.kind === 'Income' ? '+' : '−'}
-                      {eur(e.amount)}
-                    </strong>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </div>
       </div>
+
+      {results.length > 0 && (
+        <section>
+          <CardHead
+            icon="map"
+            tone="grape"
+            title="Τα χωράφια σου"
+            subtitle={`Καθαρό αποτέλεσμα για το ${year}`}
+          >
+            <a className="text-link" href="#/fields">
+              Όλα <Icon name="right" />
+            </a>
+          </CardHead>
+          <ul className="plots">
+            {results.slice(0, 6).map((r) => (
+              <li key={r.field.id}>
+                <a className="plot-card" href="#/fields">
+                  <FieldPlot field={r.field} />
+                  <div className="plot-body">
+                    <div className="plot-top">
+                      <strong>{r.field.name}</strong>
+                      <span>{num(r.field.sizeInStremmata)} στρ.</span>
+                    </div>
+                    <span className="plot-crop">{r.field.cropType}</span>
+                    <FieldStats result={r} max={maxPer} />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }

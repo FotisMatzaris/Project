@@ -1,16 +1,21 @@
 import { useState } from 'react'
 import { archiveField, createField, deleteField, restoreField, updateField } from './api'
 import { cropColor, num } from './crops'
+import { FieldPlot, FieldStats } from './FieldPlot.jsx'
+import { fieldResults, inPeriod, maxPerStremma, yearOf } from './stats'
 
 const EMPTY_FORM = { name: '', cropType: '', sizeInStremmata: '' }
 
 // Σελίδα «Τα χωράφια μου». Τα χωράφια τα φορτώνει το App και τα δίνει εδώ (allFields, setFields),
 // ώστε να τα βλέπουν ταυτόχρονα η πλαϊνή μπάρα και η Αρχική.
-function FieldsPage({ fields: allFields, setFields, entries, loading }) {
+function FieldsPage({ fields: allFields, setFields, entries, period, loading }) {
   const fields = allFields.filter((f) => !f.archivedAt) // ενεργά
   const archived = allFields.filter((f) => f.archivedAt)
   // Πόσες καταχωρήσεις έχει κάθε χωράφι. Χωράφι με καταχωρήσεις δεν σβήνεται, αρχειοθετείται.
   const entryCount = (id) => entries.filter((e) => e.fieldId === id).length
+  // Καθαρό αποτέλεσμα κάθε χωραφιού για τη χρονιά που είναι επιλεγμένη επάνω.
+  const results = fieldResults(fields, inPeriod(entries, yearOf(period)))
+  const maxPer = maxPerStremma(results)
 
   const [error, setError] = useState('')
   const [form, setForm] = useState(EMPTY_FORM)
@@ -232,13 +237,13 @@ function FieldsPage({ fields: allFields, setFields, entries, loading }) {
             </div>
           ) : (
             <ul className="field-list">
-              {fields.map((f) => (
+              {results.map(({ field: f, ...result }) => (
                 <li
                   key={f.id}
                   className={`field-card${editingId === f.id ? ' is-editing' : ''}`}
                   style={{ '--c': cropColor(f.cropType) }}
                 >
-                  <div className="field-plot" aria-hidden="true" />
+                  <FieldPlot field={f} />
                   <div className="field-body">
                     <div className="field-top">
                       <h3>{f.name}</h3>
@@ -247,6 +252,7 @@ function FieldsPage({ fields: allFields, setFields, entries, loading }) {
                     <p className="field-size">
                       <b>{num(f.sizeInStremmata)}</b> στρέμματα
                     </p>
+                    <FieldStats result={result} max={maxPer} />
                     <div className="row-actions">
                       <button type="button" className="secondary" onClick={() => handleEdit(f)}>
                         Επεξεργασία

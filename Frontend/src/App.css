@@ -186,7 +186,9 @@ h3 {
   background: var(--surface);
   color: var(--fg);
   font: inherit;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .form input:focus {
@@ -203,7 +205,8 @@ h3 {
 }
 
 /* ---------- Κουμπιά ---------- */
-button {
+/* Το :where() δίνει «μηδενική προτεραιότητα»: οποιαδήποτε κλάση μπορεί να αλλάξει το στυλ ενός κουμπιού. */
+:where(button) {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--accent-strong);
@@ -213,10 +216,13 @@ button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
-button:hover:not(:disabled) {
+:where(button:hover:not(:disabled)) {
   background: var(--accent-hover);
 }
 
@@ -308,7 +314,9 @@ button.danger:hover:not(:disabled) {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  transition:
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
 
 .field-card:hover {
@@ -319,18 +327,6 @@ button.danger:hover:not(:disabled) {
 .field-card.is-editing {
   border-color: var(--accent-strong);
   box-shadow: 0 0 0 3px oklch(58% 0.16 145 / 0.2);
-}
-
-/* Η «κάτοψη» του χωραφιού: σειρές φύτευσης στο χρώμα της καλλιέργειας */
-.field-plot {
-  height: 64px;
-  background:
-    repeating-linear-gradient(
-      -35deg,
-      color-mix(in oklch, var(--c) 70%, transparent) 0 2px,
-      transparent 2px 14px
-    ),
-    color-mix(in oklch, var(--c) 22%, white);
 }
 
 .field-body {

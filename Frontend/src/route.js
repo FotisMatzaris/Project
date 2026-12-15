@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-// Πολύ απλή πλοήγηση με το # της διεύθυνσης: /app/#/ = Αρχική, /app/#/fields = Χωράφια.
+// Πολύ απλή πλοήγηση με το # της διεύθυνσης, π.χ. /app/#/moves = Κινήσεις.
 // Δουλεύει το «Πίσω» του browser και δεν χρειάζεται βιβλιοθήκη.
+const ROUTES = { '#/moves': 'moves', '#/fields': 'fields', '#/reports': 'reports' }
+
+// Οτιδήποτε άγνωστο πηγαίνει στην Αρχική.
 function currentRoute() {
-  return window.location.hash === '#/fields' ? 'fields' : 'home'
+  return ROUTES[window.location.hash] ?? 'home'
 }
 
 function subscribe(callback) {
@@ -11,7 +14,7 @@ function subscribe(callback) {
   return () => window.removeEventListener('hashchange', callback)
 }
 
-// Επιστρέφει 'home' ή 'fields' και ξαναζωγραφίζει τη σελίδα όταν αλλάξει το #.
+// Επιστρέφει 'home', 'moves', 'fields' ή 'reports' και ξαναζωγραφίζει όταν αλλάξει το #.
 export function useRoute() {
   return useSyncExternalStore(subscribe, currentRoute)
 }

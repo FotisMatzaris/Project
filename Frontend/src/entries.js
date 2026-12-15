@@ -44,6 +44,32 @@ export const shortDate = (iso) =>
     year: 'numeric',
   })
 
+// Ποσό χωρίς περιττά μηδενικά: 3000 -> «3.000 €», 120.5 -> «120,50 €»
+export const eurShort = (n) =>
+  n.toLocaleString('el-GR', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })
+
+// Το ίδιο με πρόσημο: «+3.000 €» / «−120,50 €»
+export const eurSigned = (n) => (n < 0 ? '−' : n > 0 ? '+' : '') + eurShort(Math.abs(n))
+
+// Επικεφαλίδα ημέρας: «Σήμερα · 15 Δεκ» ή «Πέμπτη · 10 Δεκ», με χρονιά όταν δεν είναι η φετινή.
+export function dayLabel(iso) {
+  const date = new Date(`${iso}T00:00:00`)
+  const today = todayIso()
+  const name = iso === today ? 'Σήμερα' : date.toLocaleDateString('el-GR', { weekday: 'long' })
+  const sameYear = iso.slice(0, 4) === today.slice(0, 4)
+  const day = date.toLocaleDateString('el-GR', {
+    day: 'numeric',
+    month: 'short',
+    year: sameYear ? undefined : 'numeric',
+  })
+  return `${name} · ${day}`
+}
+
 // Σύνολα εσόδων/εξόδων για μια λίστα καταχωρήσεων.
 // Προσθέτουμε σε λεπτά (ακέραιους), γιατί στη JavaScript 0.1 + 0.2 = 0.30000000000000004.
 export function totals(entries) {
