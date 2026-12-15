@@ -1,0 +1,281 @@
+/* Αρχική σελίδα: υπόλοιπο, έσοδα/έξοδα, κατηγορίες, πρόσφατες κινήσεις.
+   Χρησιμοποιεί και κοινά στυλ από το App.css (.page, .page-band, .card, .card-head). */
+.page-alert {
+  width: min(100% - 32px, 1200px);
+  margin: 20px auto 0;
+}
+
+/* ---------- Υπόλοιπο μέσα στη μπάντα ---------- */
+.balance {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid oklch(100% 0 0 / 0.12);
+  border-radius: 16px;
+  background: oklch(100% 0 0 / 0.07);
+}
+
+.balance-amount {
+  font-family: var(--mono);
+  font-size: clamp(30px, 6vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.balance-amount.is-negative {
+  color: oklch(85% 0.09 28);
+}
+
+.balance-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: oklch(72% 0.13 28);
+}
+
+.balance-bar.is-empty {
+  background: oklch(100% 0 0 / 0.15);
+}
+
+.balance-bar i {
+  display: block;
+  height: 100%;
+  background: oklch(80% 0.16 145);
+}
+
+.balance-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: oklch(86% 0.03 150);
+  font-size: 13px;
+}
+
+/* ---------- Διάταξη ---------- */
+.home-grid,
+.home-col {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ---------- Κουτάκια Έσοδα / Έξοδα ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: grid;
+  gap: 2px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tile-in {
+  background: linear-gradient(165deg, var(--income-soft), var(--surface) 60%);
+}
+
+.tile-out {
+  background: linear-gradient(165deg, var(--expense-soft), var(--surface) 60%);
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+}
+
+.tile-in .tile-icon {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.tile-out .tile-icon {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+}
+
+.tile-label {
+  color: var(--muted-strong);
+  font-size: 14px;
+}
+
+.tile strong {
+  font-family: var(--mono);
+  font-size: clamp(19px, 3vw, 24px);
+  font-weight: 500;
+}
+
+.tile-in strong {
+  color: var(--income);
+}
+
+.tile-out strong {
+  color: var(--expense-ink);
+}
+
+.tile-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.home-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.head-icon-out {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+}
+
+.head-icon-list {
+  background: oklch(95% 0.02 240);
+  color: var(--muted-strong);
+}
+
+/* ---------- Έξοδα ανά κατηγορία ---------- */
+.cat-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.cat-row b {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.cat-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--expense-soft);
+}
+
+.cat-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--expense);
+}
+
+/* ---------- Πρόσφατες κινήσεις ---------- */
+.entry-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.entry-list li:first-child {
+  border-top: 0;
+}
+
+.entry-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.is-income .entry-icon {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.is-expense .entry-icon {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+}
+
+.entry-text {
+  display: grid;
+  min-width: 0;
+}
+
+.entry-text b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.entry-text span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-text .entry-note {
+  color: var(--muted-strong);
+}
+
+.entry-amount {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.is-income .entry-amount {
+  color: var(--income);
+}
+
+.is-expense .entry-amount {
+  color: var(--expense-ink);
+}
+
+/* ---------- Μεγαλύτερες οθόνες ---------- */
+@media (min-width: 640px) {
+  .page-alert {
+    width: min(100% - 48px, 1200px);
+  }
+
+  .entry-amount {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .home-band {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}

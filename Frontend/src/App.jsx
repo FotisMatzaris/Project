@@ -1,25 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
-import { createField, deleteField, getFields, updateField } from './api'
+import { useEffect, useState } from 'react'
+import { getEntries, getFields } from './api'
 import AppShell from './AppShell.jsx'
-import { cropColor, num } from './crops'
+import FieldsPage from './FieldsPage.jsx'
+import HomePage from './HomePage.jsx'
+import { useRoute } from './route'
 import './App.css'
 
-const EMPTY_FORM = { name: '', cropType: '', sizeInStremmata: '' }
-
+// Η εφαρμογή μετά τη σύνδεση: φορτώνει χωράφια και καταχωρήσεις μία φορά
+// και δείχνει τη σελίδα που λέει το # της διεύθυνσης.
 function App({ user, onLogout, notice }) {
-  const [fields, setFields] = useState([])
+  const route = useRoute()
+  const [fields, setFields] = useState([]) // όλα, και τα αρχειοθετημένα
+  const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [form, setForm] = useState(EMPTY_FORM)
-  const [editingId, setEditingId] = useState(null)
-  const [saving, setSaving] = useState(false)
-  const nameInput = useRef(null)
+  const [focusSignal, setFocusSignal] = useState(0)
 
   useEffect(() => {
     let cancelled = false
-    getFields()
-      .then((data) => {
-        if (!cancelled) setFields(data)
+    Promise.all([getFields(true), getEntries()])
+      .then(([fieldData, entryData]) => {
+        if (cancelled) return
+        setFields(fieldData)
+        setEntries(entryData)
       })
       .catch((e) => {
         if (!cancelled) setError(e.message)
@@ -32,242 +35,39 @@ function App({ user, onLogout, notice }) {
     }
   }, [])
 
-  const totalStremmata = fields.reduce((sum, f) => sum + f.sizeInStremmata, 0)
-  // Πόσες διαφορετικές καλλιέργειες (χωρίς να μετράμε «Ελιά» και «ελιά» για δύο)
-  const cropCount = new Set(fields.map((f) => f.cropType.trim().toLowerCase())).size
+  // Στη λίστα και στην πλαϊνή μπάρα φαίνονται μόνο τα ενεργά χωράφια.
+  const activeFields = fields.filter((f) => !f.archivedAt)
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  function resetForm() {
-    setForm(EMPTY_FORM)
-    setEditingId(null)
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
-
-    const payload = {
-      name: form.name.trim(),
-      cropType: form.cropType.trim(),
-      sizeInStremmata: Number(String(form.sizeInStremmata).replace(',', '.')),
-    }
-
-    if (!payload.name || !payload.cropType) {
-      setError('Συμπλήρωσε όνομα και τύπο καλλιέργειας.')
-      return
-    }
-    if (!Number.isFinite(payload.sizeInStremmata) || payload.sizeInStremmata <= 0) {
-      setError('Τα στρέμματα πρέπει να είναι αριθμός μεγαλύτερος από 0.')
-      return
-    }
-
-    setSaving(true)
-    try {
-      if (editingId === null) {
-        const created = await createField(payload)
-        setFields((prev) => [...prev, created])
-      } else {
-        const updated = await updateField(editingId, payload)
-        setFields((prev) => prev.map((f) => (f.id === editingId ? updated : f)))
-      }
-      resetForm()
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  function handleEdit(field) {
-    setError('')
-    setEditingId(field.id)
-    setForm({
-      name: field.name,
-      cropType: field.cropType,
-      sizeInStremmata: String(field.sizeInStremmata),
-    })
-  }
-
-  // «+ Νέο χωράφι» στην πλαϊνή μπάρα: καθαρίζει τη φόρμα και βάζει τον κέρσορα στο όνομα.
+  // «+ Νέο χωράφι»: πάει στη σελίδα Χωράφια και ζητάει κέρσορα στο όνομα.
   function startNewField() {
-    resetForm()
-    nameInput.current?.focus()
-  }
-
-  async function handleDelete(field) {
-    if (!window.confirm(`Διαγραφή του χωραφιού «${field.name}»;`)) return
-    setError('')
-    try {
-      await deleteField(field.id)
-      setFields((prev) => prev.filter((f) => f.id !== field.id))
-      if (editingId === field.id) resetForm()
-    } catch (err) {
-      setError(err.message)
-    }
+    window.location.hash = '#/fields'
+    setFocusSignal((n) => n + 1)
   }
 
   return (
-    <AppShell user={user} onLogout={onLogout} fields={fields} onNewField={startNewField}>
-      <main className="page">
-        <header className="page-band">
-          <div>
-            <span className="eyebrow">Η εκμετάλλευσή μου</span>
-            <h1>Τα χωράφια μου</h1>
-            <p>Όλα τα κτήματά σου σε ένα μέρος.</p>
-          </div>
-          <dl className="band-stats">
-            <div>
-              <dt>Χωράφια</dt>
-              <dd>{fields.length}</dd>
-            </div>
-            <div>
-              <dt>Στρέμματα</dt>
-              <dd>{num(totalStremmata)}</dd>
-            </div>
-            <div>
-              <dt>Καλλιέργειες</dt>
-              <dd>{cropCount}</dd>
-            </div>
-          </dl>
-          <svg
-            className="band-rows"
-            viewBox="0 0 600 200"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0 160C150 120 300 190 600 120M0 180C160 140 310 205 600 140M0 200C170 160 320 220 600 160" />
-          </svg>
-        </header>
+    <AppShell
+      user={user}
+      onLogout={onLogout}
+      fields={activeFields}
+      route={route}
+      onNewField={startNewField}
+    >
+      {(notice || error) && (
+        <p className="alert page-alert" role="alert">
+          {notice || error}
+        </p>
+      )}
 
-        {notice && (
-          <p className="alert" role="alert">
-            {notice}
-          </p>
-        )}
-
-        {error && (
-          <p className="alert" role="alert">
-            {error}
-          </p>
-        )}
-
-        <div className="page-grid">
-          <form className="card form" onSubmit={handleSubmit}>
-            <div className="card-head">
-              <span className="head-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21v-9M12 12c0-4 3-7 7-7h1v1c0 4-3 7-7 7h-1zM12 15c0-3-2-5-5-5H6v1c0 3 2 5 5 5h1z" />
-                </svg>
-              </span>
-              <div>
-                <h2>{editingId === null ? 'Νέο χωράφι' : 'Επεξεργασία χωραφιού'}</h2>
-                <p>
-                  {editingId === null
-                    ? 'Πρόσθεσε ένα κτήμα στη λίστα σου.'
-                    : 'Άλλαξε ό,τι χρειάζεται και αποθήκευσε.'}
-                </p>
-              </div>
-            </div>
-
-            <label>
-              Όνομα / τοποθεσία
-              <input
-                ref={nameInput}
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                maxLength={100}
-                placeholder="π.χ. Χωράφι Νάουσα"
-              />
-            </label>
-
-            <label>
-              Καλλιέργεια
-              <input
-                name="cropType"
-                value={form.cropType}
-                onChange={handleChange}
-                maxLength={100}
-                placeholder="π.χ. Ροδάκινα"
-              />
-            </label>
-
-            <label>
-              Στρέμματα
-              <input
-                name="sizeInStremmata"
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="any"
-                value={form.sizeInStremmata}
-                onChange={handleChange}
-                placeholder="π.χ. 12.5"
-              />
-            </label>
-
-            <div className="actions">
-              <button type="submit" disabled={saving}>
-                {saving ? 'Αποθήκευση…' : editingId === null ? 'Προσθήκη' : 'Αποθήκευση αλλαγών'}
-              </button>
-              {editingId !== null && (
-                <button type="button" className="secondary" onClick={resetForm}>
-                  Ακύρωση
-                </button>
-              )}
-            </div>
-          </form>
-
-          <section className="fields-area" aria-labelledby="fields-title">
-            <div className="section-title">
-              <h2 id="fields-title">Λίστα χωραφιών</h2>
-            </div>
-
-            {loading ? (
-              <p className="card muted">Φόρτωση…</p>
-            ) : fields.length === 0 ? (
-              <div className="card empty">
-                <p>
-                  <b>Δεν έχεις προσθέσει ακόμα κανένα χωράφι.</b>
-                </p>
-                <p className="muted">Ξεκίνα από τη φόρμα: όνομα, καλλιέργεια και στρέμματα.</p>
-              </div>
-            ) : (
-              <ul className="field-list">
-                {fields.map((f) => (
-                  <li
-                    key={f.id}
-                    className={`field-card${editingId === f.id ? ' is-editing' : ''}`}
-                    style={{ '--c': cropColor(f.cropType) }}
-                  >
-                    <div className="field-plot" aria-hidden="true" />
-                    <div className="field-body">
-                      <div className="field-top">
-                        <h3>{f.name}</h3>
-                        <span className="crop-chip">{f.cropType}</span>
-                      </div>
-                      <p className="field-size">
-                        <b>{num(f.sizeInStremmata)}</b> στρέμματα
-                      </p>
-                      <div className="row-actions">
-                        <button type="button" className="secondary" onClick={() => handleEdit(f)}>
-                          Επεξεργασία
-                        </button>
-                        <button type="button" className="danger" onClick={() => handleDelete(f)}>
-                          Διαγραφή
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-      </main>
+      {route === 'fields' ? (
+        <FieldsPage
+          fields={activeFields}
+          setFields={setFields}
+          loading={loading}
+          focusSignal={focusSignal}
+        />
+      ) : (
+        <HomePage user={user} entries={entries} fields={fields} loading={loading} />
+      )}
     </AppShell>
   )
 }

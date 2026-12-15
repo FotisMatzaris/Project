@@ -11,6 +11,16 @@ function Logo() {
   )
 }
 
+function HomeIcon() {
+  return (
+    <svg className="shell-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 11 12 4l9 7" />
+      <path d="M5 10v10h14V10" />
+      <path d="M10 20v-6h4v6" />
+    </svg>
+  )
+}
+
 function MapIcon() {
   return (
     <svg className="shell-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -20,9 +30,38 @@ function MapIcon() {
   )
 }
 
+// Οι σελίδες της εφαρμογής. aria-current="page" σημαίνει «εδώ είσαι τώρα» (το διαβάζουν και οι αναγνώστες οθόνης).
+function NavLinks({ route }) {
+  // Όταν αλλάζεις σελίδα, η νέα σελίδα ξεκινάει από την κορυφή.
+  const toTop = () => window.scrollTo(0, 0)
+
+  return (
+    <>
+      <a
+        className="shell-link"
+        href="#/"
+        aria-current={route === 'home' ? 'page' : undefined}
+        onClick={toTop}
+      >
+        <HomeIcon />
+        Αρχική
+      </a>
+      <a
+        className="shell-link"
+        href="#/fields"
+        aria-current={route === 'fields' ? 'page' : undefined}
+        onClick={toTop}
+      >
+        <MapIcon />
+        Χωράφια
+      </a>
+    </>
+  )
+}
+
 // Ο «σκελετός» της εφαρμογής: πράσινη πλαϊνή μπάρα (υπολογιστής) ή πράσινη μπάρα επάνω (κινητό),
 // και δεξιά/κάτω το περιεχόμενο της σελίδας (children).
-function AppShell({ user, onLogout, fields, onNewField, children }) {
+function AppShell({ user, onLogout, fields, route, onNewField, children }) {
   const total = fields.reduce((sum, f) => sum + f.sizeInStremmata, 0)
 
   return (
@@ -36,10 +75,7 @@ function AppShell({ user, onLogout, fields, onNewField, children }) {
         </a>
 
         <nav className="shell-nav" aria-label="Κύριο μενού">
-          <a className="shell-link" href="/app/" aria-current="page">
-            <MapIcon />
-            Χωράφια
-          </a>
+          <NavLinks route={route} />
         </nav>
 
         <button type="button" className="shell-cta" onClick={onNewField}>
@@ -102,6 +138,11 @@ function AppShell({ user, onLogout, fields, onNewField, children }) {
       </aside>
 
       <div className="shell-main">{children}</div>
+
+      {/* Στο κινητό το μενού είναι μια μπάρα στο κάτω μέρος της οθόνης. */}
+      <nav className="shell-tabbar" aria-label="Κύριο μενού">
+        <NavLinks route={route} />
+      </nav>
     </div>
   )
 }

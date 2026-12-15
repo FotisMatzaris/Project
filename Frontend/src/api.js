@@ -1,5 +1,6 @@
 const FIELDS = '/api/fields'
 const AUTH = '/api/auth'
+const ENTRIES = '/api/entries'
 
 // Τι θα γίνει όταν λήξει η σύνδεση όσο ο χρήστης είναι μέσα. Το ορίζει το AuthGate.
 let onUnauthorized = () => {}
@@ -64,9 +65,13 @@ export const logout = () => post(`${AUTH}/logout`)
 // Η σύνδεση με Google δεν είναι fetch: ο browser πηγαίνει ο ίδιος σε αυτή τη διεύθυνση.
 export const googleLoginUrl = (sharedComputer) => `${AUTH}/google?shared=${sharedComputer}`
 
-// Χωράφια
-export const getFields = () => request(FIELDS)
+// Χωράφια. Με includeArchived=true έρχονται και τα αρχειοθετημένα (χρειάζονται για τα ονόματα στις κινήσεις).
+export const getFields = (includeArchived = false) =>
+  request(includeArchived ? `${FIELDS}?includeArchived=true` : FIELDS)
 export const createField = (field) => post(FIELDS, field)
 export const updateField = (id, field) =>
   request(`${FIELDS}/${id}`, { method: 'PUT', body: JSON.stringify(field) })
 export const deleteField = (id) => request(`${FIELDS}/${id}`, { method: 'DELETE' })
+
+// Καταχωρήσεις (έσοδα / έξοδα)
+export const getEntries = () => request(ENTRIES)

@@ -1,0 +1,45 @@
+// Ελληνικά ονόματα για τους κωδικούς κατηγοριών του backend (Backend/Models/Entry.cs).
+export const CATEGORY_LABELS = {
+  Income: {
+    sale: 'Πώληση παραγωγής',
+    subsidy: 'Επιδότηση',
+    other: 'Άλλο έσοδο',
+  },
+  Expense: {
+    fertilizer: 'Λιπάσματα',
+    pesticide: 'Φυτοφάρμακα',
+    fuel: 'Καύσιμα',
+    labor: 'Εργατικά',
+    utilities: 'Νερό / Ρεύμα',
+    machinery: 'Μηχανήματα / Επισκευές',
+    seeds: 'Σπόροι / Φυτά',
+    other: 'Άλλο έξοδο',
+  },
+}
+
+export const categoryLabel = (kind, code) => CATEGORY_LABELS[kind]?.[code] ?? code
+
+// Ποσό σε ευρώ, ελληνικά: 1.234,50 €
+export const eur = (n) =>
+  n.toLocaleString('el-GR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 })
+
+// Ημερομηνία "2026-12-10" -> "10 Δεκ 2026"
+export const shortDate = (iso) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString('el-GR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+
+// Σύνολα εσόδων/εξόδων για μια λίστα καταχωρήσεων.
+// Προσθέτουμε σε λεπτά (ακέραιους), γιατί στη JavaScript 0.1 + 0.2 = 0.30000000000000004.
+export function totals(entries) {
+  let income = 0
+  let expense = 0
+  for (const e of entries) {
+    const cents = Math.round(e.amount * 100)
+    if (e.kind === 'Income') income += cents
+    else expense += cents
+  }
+  return { income: income / 100, expense: expense / 100, net: (income - expense) / 100 }
+}
