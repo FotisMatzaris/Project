@@ -144,7 +144,15 @@ builder.Services.AddRateLimiter(options =>
             PermitLimit = 20,
             Window = TimeSpan.FromMinutes(1)
         }));
-        // Όριο: 5 εγγραφές στο newsletter ανά 15 λεπτά ανά διεύθυνση IP (κάθε εγγραφή = ένα email επιβεβαίωσης).
+    // Όριο: 5 αιτήματα παρουσίασης ανά 15 λεπτά ανά διεύθυνση IP (κάθε αίτημα = ένα email σε σένα).
+    options.AddPolicy("contact", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(15)
+        }));
+    // Όριο: 5 εγγραφές στο newsletter ανά 15 λεπτά ανά διεύθυνση IP (κάθε εγγραφή = ένα email επιβεβαίωσης).
     options.AddPolicy("newsletter", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions
