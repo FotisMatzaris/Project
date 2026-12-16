@@ -1,6 +1,7 @@
 const FIELDS = '/api/fields'
 const AUTH = '/api/auth'
 const ENTRIES = '/api/entries'
+const TASKS = '/api/tasks'
 
 // Τι θα γίνει όταν λήξει η σύνδεση όσο ο χρήστης είναι μέσα. Το ορίζει το AuthGate.
 let onUnauthorized = () => {}
@@ -46,8 +47,7 @@ function messageFor(status, data) {
   return `Το αίτημα απέτυχε (${status}).`
 }
 
-const post = (url, body) =>
-  request(url, { method: 'POST', body: body && JSON.stringify(body) })
+const post = (url, body) => request(url, { method: 'POST', body: body && JSON.stringify(body) })
 
 // Λογαριασμοί
 export async function getMe() {
@@ -81,3 +81,12 @@ export const createEntry = (entry) => post(ENTRIES, entry)
 export const updateEntry = (id, entry) =>
   request(`${ENTRIES}/${id}`, { method: 'PUT', body: JSON.stringify(entry) })
 export const deleteEntry = (id) => request(`${ENTRIES}/${id}`, { method: 'DELETE' })
+
+// Εργασίες («Να μην ξεχάσεις»)
+export const getTasks = () => request(TASKS)
+export const createTask = (task) => post(TASKS, task)
+export const updateTask = (id, task) =>
+  request(`${TASKS}/${id}`, { method: 'PUT', body: JSON.stringify(task) })
+export const completeTask = (id) => post(`${TASKS}/${id}/complete`)
+export const reopenTask = (id) => post(`${TASKS}/${id}/reopen`)
+export const deleteTask = (id) => request(`${TASKS}/${id}`, { method: 'DELETE' })

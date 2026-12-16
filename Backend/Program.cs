@@ -196,5 +196,6 @@ app.MapFieldEndpoints();
 app.MapContactEndpoints();
 app.MapNewsletterEndpoints();
 app.MapEntryEndpoints();
+app.MapTaskEndpoints();
 
 app.Run();

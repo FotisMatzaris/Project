@@ -1,0 +1,175 @@
+/* Κάρτα «Να μην ξεχάσεις» */
+.count-badge {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  animation: badge-bump 0.2s var(--ease);
+}
+
+.count-badge.is-clear {
+  background: var(--accent-strong);
+}
+
+@keyframes badge-bump {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.todos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 58px;
+}
+
+.todo + .todo {
+  border-top: 1px solid var(--border);
+}
+
+/* Το κουτάκι φαίνεται 24px, αλλά πατιέται σε όλο το 44×44. */
+.todo-check {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  cursor: pointer;
+}
+
+.todo-check input {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.todo-check input:active {
+  transform: scale(0.88);
+}
+
+.todo-check input:checked {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.todo-check input:checked::after {
+  width: 10px;
+  height: 5px;
+  border: solid #fff;
+  border-width: 0 0 2.4px 2.4px;
+  transform: translateY(-1px) rotate(-45deg);
+  content: '';
+}
+
+.todo-text {
+  display: grid;
+  min-height: 48px;
+  padding: 4px 8px 4px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg);
+  font-weight: 400;
+  text-align: left;
+}
+
+.todo-text:hover strong {
+  text-decoration: underline;
+}
+
+.todo-text strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.todo-text span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.todo.is-done strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.due {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: oklch(96% 0.006 240);
+  color: var(--muted-strong);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.due.soon {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.due.late {
+  background: var(--expense-soft);
+  color: var(--expense-ink);
+}
+
+.todo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: 8px;
+}
+
+.todo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.todo-link:hover {
+  text-decoration: underline;
+}
+
+.todo-link .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.todo-finished summary {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  cursor: pointer;
+}

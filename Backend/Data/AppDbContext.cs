@@ -12,6 +12,7 @@ public class AppDbContext : IdentityUserContext<AppUser>
 
     public DbSet<Field> Fields { get; set; }
     public DbSet<Entry> Entries { get; set; }
+    public DbSet<FarmTask> Tasks { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -52,6 +53,24 @@ public class AppDbContext : IdentityUserContext<AppUser>
 
             // Οι καταχωρήσεις διαβάζονται πάντα ανά χρήστη και ταξινομημένες κατά ημερομηνία.
             entry.HasIndex(e => new { e.UserId, e.Date });
+        });
+
+        builder.Entity<FarmTask>(task =>
+        {
+            task.Property(t => t.Title).HasMaxLength(100);
+
+            // Κάθε εργασία ανήκει υποχρεωτικά σε έναν χρήστη.
+            task.HasOne<AppUser>()
+                .WithMany()
+                .HasForeignKey(t => t.UserId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Αν διαγραφεί το χωράφι, η εργασία μένει και γίνεται γενική (FieldId = κενό).
+            task.HasOne<Field>()
+                .WithMany()
+                .HasForeignKey(t => t.FieldId)
+                .OnDelete(DeleteBehavior.SetNull);
         });
     }
 }

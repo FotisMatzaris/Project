@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createEntry, deleteEntry, updateEntry } from './api'
 import { CATEGORY_LABELS, todayIso } from './entries'
+import FieldChips from './FieldChips.jsx'
 import Icon from './Icon.jsx'
 import './EntryForm.css'
 
@@ -36,9 +37,6 @@ function EntryForm({ entry, kind = 'Expense', fields, onClose, onSaved, onDelete
     dialog.current?.showModal()
     amountInput.current?.focus()
   }, [])
-
-  // Στη λίστα χωραφιών: τα ενεργά, και αν επεξεργαζόμαστε κίνηση αρχειοθετημένου χωραφιού, κι αυτό.
-  const fieldOptions = fields.filter((f) => !f.archivedAt || f.id === entry?.fieldId)
 
   function change(e) {
     const { name, value } = e.target
@@ -208,35 +206,13 @@ function EntryForm({ entry, kind = 'Expense', fields, onClose, onSaved, onDelete
           {errors.category && <span className="field-error">{errors.category}</span>}
         </fieldset>
 
-        <fieldset>
-          <legend>Χωράφι</legend>
-          <div className="chips">
-            <label className="chip">
-              <input
-                type="radio"
-                name="fieldId"
-                value=""
-                checked={form.fieldId === ''}
-                onChange={change}
-              />
-              Γενικό
-            </label>
-            {fieldOptions.map((f) => (
-              <label key={f.id} className="chip">
-                <input
-                  type="radio"
-                  name="fieldId"
-                  value={f.id}
-                  checked={form.fieldId === String(f.id)}
-                  onChange={change}
-                />
-                {f.name}
-                {f.archivedAt ? ' (αρχειοθετημένο)' : ''}
-              </label>
-            ))}
-          </div>
-          {errors.fieldId && <span className="field-error">{errors.fieldId}</span>}
-        </fieldset>
+        <FieldChips
+          fields={fields}
+          value={form.fieldId}
+          currentId={entry?.fieldId}
+          onChange={change}
+          error={errors.fieldId}
+        />
 
         <label>
           <span>

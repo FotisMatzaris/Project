@@ -39,6 +39,11 @@
   color: var(--wheat);
 }
 
+.tone-warn {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
 .tone-neutral {
   background: oklch(95% 0.02 240);
   color: var(--muted-strong);
@@ -99,6 +104,10 @@
 
 .line-blue {
   --line: oklch(70% 0.03 240);
+}
+
+.line-warn {
+  --line: oklch(75% 0.13 75);
 }
 
 .line-wheat {

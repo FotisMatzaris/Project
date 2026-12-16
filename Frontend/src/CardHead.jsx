@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx'
 
 // Επικεφαλίδα κάρτας: χρωματιστό εικονίδιο, τίτλος, υπότιτλος και (προαιρετικά) κάτι δεξιά.
-// tone = το χρώμα του εικονιδίου: income, expense, grape, wheat ή neutral (βλ. Shared.css).
+// tone = το χρώμα του εικονιδίου: income, expense, grape, wheat, warn ή neutral (βλ. Shared.css).
 function CardHead({ icon, tone, title, subtitle, children }) {
   return (
     <div className="head">

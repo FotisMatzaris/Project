@@ -5,6 +5,7 @@ import { categoryLabel, eurShort, eurSigned, splitEur, todayIso, totals } from '
 import EntryList from './EntryList.jsx'
 import { FieldPlot, FieldStats } from './FieldPlot.jsx'
 import Icon from './Icon.jsx'
+import TasksCard from './TasksCard.jsx'
 import {
   expensesByCategory,
   fieldResults,
@@ -105,7 +106,19 @@ function Insight({ results, entries, year }) {
 }
 
 // Αρχική σελίδα. Η μπάντα, τα κουτάκια και οι κατηγορίες ακολουθούν την περίοδο που διάλεξες επάνω.
-function HomePage({ user, entries, fields, period, loading, onEditEntry, onNewEntry }) {
+function HomePage({
+  user,
+  entries,
+  fields,
+  tasks,
+  period,
+  loading,
+  onEditEntry,
+  onNewEntry,
+  onToggleTask,
+  onEditTask,
+  onNewTask,
+}) {
   const today = todayIso()
   const year = yearOf(period)
   const now = inPeriod(entries, period)
@@ -234,30 +247,40 @@ function HomePage({ user, entries, fields, period, loading, onEditEntry, onNewEn
         </div>
 
         <div className="home-col home-side">
-          <section className="card line-blue">
-            <CardHead
-              icon="list"
-              tone="neutral"
-              title="Πρόσφατες κινήσεις"
-              subtitle="Οι τελευταίες καταγραφές σου"
-            >
-              <a className="text-link" href="#/moves">
-                Όλες <Icon name="right" />
-              </a>
-            </CardHead>
-            {loading ? (
-              <p className="muted">Φόρτωση…</p>
-            ) : recent.length === 0 ? (
-              <div className="empty-state">
-                <p>Δεν έχεις ακόμα καταχωρήσεις.</p>
-                <button type="button" onClick={() => onNewEntry('Expense')}>
-                  Πρόσθεσε την πρώτη
-                </button>
-              </div>
-            ) : (
-              <EntryList entries={recent} fields={fields} onEdit={onEditEntry} />
-            )}
-          </section>
+          <div className="home-col">
+            <TasksCard
+              tasks={tasks}
+              fields={fields}
+              loading={loading}
+              onToggle={onToggleTask}
+              onEdit={onEditTask}
+              onNew={onNewTask}
+            />
+            <section className="card line-blue">
+              <CardHead
+                icon="list"
+                tone="neutral"
+                title="Πρόσφατες κινήσεις"
+                subtitle="Οι τελευταίες καταγραφές σου"
+              >
+                <a className="text-link" href="#/moves">
+                  Όλες <Icon name="right" />
+                </a>
+              </CardHead>
+              {loading ? (
+                <p className="muted">Φόρτωση…</p>
+              ) : recent.length === 0 ? (
+                <div className="empty-state">
+                  <p>Δεν έχεις ακόμα καταχωρήσεις.</p>
+                  <button type="button" onClick={() => onNewEntry('Expense')}>
+                    Πρόσθεσε την πρώτη
+                  </button>
+                </div>
+              ) : (
+                <EntryList entries={recent} fields={fields} onEdit={onEditEntry} />
+              )}
+            </section>
+          </div>
 
           <div className="home-col">
             <Insight results={results} entries={yearEntries} year={year} />
